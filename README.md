@@ -1,0 +1,35 @@
+# MYTHOS — Mitologias do Mundo
+
+Site interativo com um repositório das principais mitologias do mundo: panteões, histórias marcantes, glossário e comparador entre tradições.
+
+## Destaques
+
+- **Globo 3D interativo** (Three.js) no lugar de um mapa estático — arraste para girar, `ctrl+scroll` para aproximar, clique num pino para abrir a mitologia.
+- **Fundo generativo** (SVG + canvas) com um motivo geométrico celeste e campo de estrelas, no lugar de uma imagem estática.
+- **Três mitologias completas** — Greco-Romana, Suméria/Mesopotâmica e Nórdica — com genealogia expandida, ~14–15 histórias cada e páginas de leitura individuais.
+- **Sete mitologias com selo "Em breve"** — Egípcia, Celta, Hindu/Védica, Japonesa, Chinesa, Africana (Yorubá) e Mesoamericana.
+- **Glossário** com busca e **comparador** lado a lado entre quaisquer duas tradições.
+
+## Stack
+
+HTML, CSS e JavaScript puros (sem build step), com [Three.js](https://threejs.org/) via CDN para o globo. Roteamento client-side via hash (`#/...`), sem necessidade de servidor além de arquivos estáticos.
+
+## Rodando localmente
+
+Basta servir a pasta como arquivos estáticos (abrir `index.html` diretamente via `file://` não funciona por causa dos `fetch`/módulos — use um servidor local simples), por exemplo:
+
+```bash
+npx serve .
+```
+
+## Estrutura
+
+```
+index.html
+assets/
+  css/style.css     — design system e layout
+  js/data.js        — conteúdo (mitologias, histórias, glossário)
+  js/app.js         — roteador e renderização das páginas
+  js/globe.js       — globo 3D interativo (Three.js)
+  js/background.js  — fundo generativo (SVG + canvas)
+```
