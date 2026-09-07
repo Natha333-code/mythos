@@ -1,8 +1,8 @@
 /*
  * Globo terrestre 3D interativo (substitui o mapa-múndi de pontos do mockup).
- * Renderizado com Three.js: esfera com textura de continentes gerada em canvas,
- * grade de coordenadas, atmosfera sutil e pinos coloridos por mitologia.
- * Arraste para girar, use a roda do mouse para aproximar, clique num pino para
+ * Renderizado com Three.js: esfera com contornos de continentes e nomes,
+ * na própria paleta sóbria do site, com pinos discretos (anel + ponto, sem halo).
+ * Arraste para girar, ctrl+scroll para aproximar, clique num pino para
  * abrir a mitologia correspondente.
  */
 (function () {
@@ -18,113 +18,182 @@
     );
   }
 
+  // reads the site's own design tokens so the globe matches the page exactly
+  function themeColors() {
+    const s = getComputedStyle(document.documentElement);
+    const v = (name, fallback) => (s.getPropertyValue(name).trim() || fallback);
+    return {
+      ocean0: v("--bg-950", "#0c0908"),
+      ocean1: v("--bg-900", "#14100e"),
+      land: v("--bg-800", "#241d19"),
+      landLine: v("--accent", "#c9793f"),
+      graticule: v("--border", "rgba(230,200,175,0.12)"),
+      label: v("--text-secondary", "#b7a89d"),
+    };
+  }
+
   // ---- procedural world texture (no external image download needed) ----
-  function buildEarthTexture() {
+  // Sober, line-art rendering in the site's own palette: dark ground, thin
+  // copper coastlines, faint graticule, small-caps continent labels.
+  function buildEarthTexture(fontReady) {
     const w = 2048, h = 1024;
     const canvas = document.createElement("canvas");
     canvas.width = w; canvas.height = h;
     const ctx = canvas.getContext("2d");
+    const C = themeColors();
 
-    // ocean
+    // ground
     const ocean = ctx.createLinearGradient(0, 0, 0, h);
-    ocean.addColorStop(0, "#0c2230");
-    ocean.addColorStop(0.5, "#0a2b38");
-    ocean.addColorStop(1, "#0c2230");
+    ocean.addColorStop(0, C.ocean1);
+    ocean.addColorStop(0.5, C.ocean0);
+    ocean.addColorStop(1, C.ocean1);
     ctx.fillStyle = ocean;
     ctx.fillRect(0, 0, w, h);
 
-    // lat/lon graticule
-    ctx.strokeStyle = "rgba(120,170,180,0.10)";
+    // lat/lon graticule — sparse and faint
+    ctx.strokeStyle = C.graticule;
     ctx.lineWidth = 1;
-    for (let lon = -180; lon <= 180; lon += 20) {
+    for (let lon = -180; lon <= 180; lon += 30) {
       const x = ((lon + 180) / 360) * w;
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
     }
-    for (let lat = -80; lat <= 80; lat += 20) {
+    for (let lat = -60; lat <= 60; lat += 30) {
       const y = ((90 - lat) / 180) * h;
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
     }
+    const equatorY = h / 2;
+    ctx.strokeStyle = C.graticule;
+    ctx.beginPath(); ctx.moveTo(0, equatorY); ctx.lineTo(w, equatorY); ctx.stroke();
 
-    // very simplified continent silhouettes, hand-placed polygons
-    // coordinates in [lon(-180..180), lat(-90..90)]
+    // continent / country silhouettes — coastline strokes over a subtle fill
+    // coordinates in [lon(-180..180), lat(-90..90)], deliberately simplified
     function project(lon, lat) {
       return [((lon + 180) / 360) * w, ((90 - lat) / 180) * h];
     }
-    function blob(points, fill) {
+    function landmass(points) {
       ctx.beginPath();
       points.forEach(([lon, lat], i) => {
         const [x, y] = project(lon, lat);
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       });
       ctx.closePath();
-      ctx.fillStyle = fill;
+      ctx.fillStyle = C.land;
       ctx.fill();
+      ctx.strokeStyle = C.landLine;
+      ctx.lineWidth = 1.6;
+      ctx.globalAlpha = 0.55;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
     }
-
-    const land = "#3a4a34";
-    const landLight = "#46583e";
+    // a few internal borders drawn as plain strokes, for a "país" outline feel
+    function borderLine(points) {
+      ctx.beginPath();
+      points.forEach(([lon, lat], i) => {
+        const [x, y] = project(lon, lat);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = C.landLine;
+      ctx.lineWidth = 0.75;
+      ctx.globalAlpha = 0.28;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
 
     // North America
-    blob([[-165,68],[-150,70],[-130,70],[-95,68],[-80,50],[-70,45],[-65,42],
+    landmass([[-165,68],[-150,70],[-130,70],[-95,68],[-80,50],[-70,45],[-65,42],
       [-75,30],[-82,25],[-97,18],[-105,20],[-117,32],[-124,40],[-124,49],
-      [-130,55],[-140,60],[-155,60],[-165,60]], land);
+      [-130,55],[-140,60],[-155,60],[-165,60]]);
+    borderLine([[-105,20],[-105,49]]); // rough US/Canada + Mexico divide
     // Greenland
-    blob([[-55,83],[-20,82],[-20,70],[-45,60],[-55,65]], landLight);
+    landmass([[-55,83],[-20,82],[-20,70],[-45,60],[-55,65]]);
     // South America
-    blob([[-80,12],[-77,5],[-70,-4],[-70,-18],[-72,-30],[-70,-45],[-68,-55],
-      [-63,-55],[-58,-38],[-48,-25],[-40,-10],[-50,0],[-60,5],[-70,10]], land);
+    landmass([[-80,12],[-77,5],[-70,-4],[-70,-18],[-72,-30],[-70,-45],[-68,-55],
+      [-63,-55],[-58,-38],[-48,-25],[-40,-10],[-50,0],[-60,5],[-70,10]]);
+    borderLine([[-70,-18],[-58,-18],[-58,-38]]); // Brazil/Argentina rough divide
     // Africa
-    blob([[-17,15],[-5,5],[8,4],[10,-5],[13,-15],[18,-28],[20,-35],[32,-30],
+    landmass([[-17,15],[-5,5],[8,4],[10,-5],[13,-15],[18,-28],[20,-35],[32,-30],
       [40,-15],[42,-2],[48,10],[42,15],[38,18],[32,25],[25,32],[10,37],
-      [-6,35],[-10,30],[-17,25]], landLight);
+      [-6,35],[-10,30],[-17,25]]);
+    borderLine([[20,25],[20,-35]]); // rough west/east divide
     // Europe
-    blob([[-10,44],[-9,36],[3,38],[15,38],[19,42],[27,42],[30,46],[28,52],
-      [22,55],[12,55],[5,52],[-2,50],[-8,48],[-10,44]], land);
+    landmass([[-10,44],[-9,36],[3,38],[15,38],[19,42],[27,42],[30,46],[28,52],
+      [22,55],[12,55],[5,52],[-2,50],[-8,48],[-10,44]]);
+    borderLine([[2,42],[2,55]]);
     // Scandinavia
-    blob([[5,58],[10,63],[20,70],[28,70],[24,60],[13,55],[8,57]], landLight);
+    landmass([[5,58],[10,63],[20,70],[28,70],[24,60],[13,55],[8,57]]);
     // Asia (broad landmass)
-    blob([[27,42],[40,40],[55,40],[68,38],[78,32],[88,28],[92,22],[100,22],
+    landmass([[27,42],[40,40],[55,40],[68,38],[78,32],[88,28],[92,22],[100,22],
       [105,10],[110,5],[103,2],[97,15],[92,18],[80,18],[70,25],[60,30],
-      [50,38],[40,44],[30,46]], land);
+      [50,38],[40,44],[30,46]]);
+    borderLine([[68,38],[68,8]]); // rough Middle East/South Asia divide
+    borderLine([[97,42],[97,10]]); // rough South/East Asia divide
     // Siberia / North Asia
-    blob([[55,50],[65,55],[85,60],[110,65],[140,68],[160,65],[170,66],
-      [150,55],[130,48],[110,45],[90,48],[70,50]], landLight);
+    landmass([[55,50],[65,55],[85,60],[110,65],[140,68],[160,65],[170,66],
+      [150,55],[130,48],[110,45],[90,48],[70,50]]);
     // India
-    blob([[68,24],[73,20],[76,12],[80,9],[85,15],[88,22],[80,28],[72,26]], land);
+    landmass([[68,24],[73,20],[76,12],[80,9],[85,15],[88,22],[80,28],[72,26]]);
     // China / East Asia
-    blob([[98,25],[105,22],[115,22],[122,30],[123,35],[128,40],[120,42],
-      [110,40],[100,35],[95,30]], landLight);
+    landmass([[98,25],[105,22],[115,22],[122,30],[123,35],[128,40],[120,42],
+      [110,40],[100,35],[95,30]]);
     // SE Asia islands
-    blob([[95,15],[102,12],[105,5],[112,2],[118,5],[110,10],[100,15]], land);
+    landmass([[95,15],[102,12],[105,5],[112,2],[118,5],[110,10],[100,15]]);
     // Japan
-    blob([[130,32],[133,35],[139,36],[141,40],[143,44],[140,45],[135,38],[131,34]], landLight);
+    landmass([[130,32],[133,35],[139,36],[141,40],[143,44],[140,45],[135,38],[131,34]]);
     // Australia
-    blob([[113,-22],[123,-17],[133,-12],[142,-11],[148,-19],[153,-27],
-      [150,-35],[140,-38],[130,-32],[115,-33],[113,-25]], land);
+    landmass([[113,-22],[123,-17],[133,-12],[142,-11],[148,-19],[153,-27],
+      [150,-35],[140,-38],[130,-32],[115,-33],[113,-25]]);
     // Britain/Ireland
-    blob([[-8,52],[-6,55],[-3,58],[0,53],[-5,50]], land);
+    landmass([[-8,52],[-6,55],[-3,58],[0,53],[-5,50]]);
 
-    // subtle noise / texture speckle
-    for (let i = 0; i < 3000; i++) {
-      const x = Math.random() * w, y = Math.random() * h;
-      ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.02})`;
-      ctx.fillRect(x, y, 1, 1);
+    // continent name labels — small caps, letter-spaced, muted
+    function label(text, lon, lat, size) {
+      const [x, y] = project(lon, lat);
+      ctx.save();
+      ctx.font = `${size}px ${fontReady ? '"Playfair Display", ' : ""}Georgia, serif`;
+      ctx.fillStyle = C.label;
+      ctx.globalAlpha = 0.85;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      // manual letter-spacing
+      const spaced = text.toUpperCase().split("").join(String.fromCharCode(0x2009));
+      ctx.fillText(spaced, x, y);
+      ctx.restore();
     }
+    label("América do Norte", -100, 48, 15);
+    label("América do Sul", -62, -16, 15);
+    label("Europa", 18, 56, 14);
+    label("África", 20, 4, 15);
+    label("Ásia", 88, 50, 16);
+    label("Oceania", 135, -27, 14);
 
     return canvas;
   }
 
-  function buildGlowSprite(color) {
-    const size = 128;
+  // crisp ring + solid center — no soft halo
+  function buildPinSprite(color) {
+    const size = 128, c = size / 2;
     const canvas = document.createElement("canvas");
     canvas.width = size; canvas.height = size;
     const ctx = canvas.getContext("2d");
-    const grad = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
-    grad.addColorStop(0, color);
-    grad.addColorStop(0.25, color);
-    grad.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, size, size);
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.globalAlpha = 0.85;
+    ctx.beginPath();
+    ctx.arc(c, c, size * 0.34, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.globalAlpha = 0.35;
+    ctx.beginPath();
+    ctx.arc(c, c, size * 0.44, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(c, c, size * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+
     return new THREE.CanvasTexture(canvas);
   }
 
@@ -145,20 +214,26 @@
 
     const R = 2.2;
 
-    // sphere with procedural earth texture
-    const earthTexture = new THREE.CanvasTexture(buildEarthTexture());
+    // sphere with procedural, sober earth texture (matte, no gloss)
+    const fontReady = document.fonts && document.fonts.check('16px "Playfair Display"');
+    const earthTexture = new THREE.CanvasTexture(buildEarthTexture(fontReady));
     earthTexture.anisotropy = 4;
     const sphereGeo = new THREE.SphereGeometry(R, 64, 64);
-    const sphereMat = new THREE.MeshPhongMaterial({
-      map: earthTexture,
-      shininess: 6,
-      specular: new THREE.Color(0x1a2a30),
-    });
+    const sphereMat = new THREE.MeshLambertMaterial({ map: earthTexture });
     const sphere = new THREE.Mesh(sphereGeo, sphereMat);
     globeGroup.add(sphere);
 
-    // atmosphere glow (backside shell)
-    const atmoGeo = new THREE.SphereGeometry(R * 1.035, 48, 48);
+    // redraw with the web font once it finishes loading, for crisp labels
+    if (document.fonts && !fontReady) {
+      document.fonts.load('16px "Playfair Display"').then(() => {
+        sphereMat.map = new THREE.CanvasTexture(buildEarthTexture(true));
+        sphereMat.map.anisotropy = 4;
+        sphereMat.needsUpdate = true;
+      }).catch(() => {});
+    }
+
+    // very subtle atmosphere glow (backside shell), toned down for a sober look
+    const atmoGeo = new THREE.SphereGeometry(R * 1.03, 48, 48);
     const atmoMat = new THREE.ShaderMaterial({
       uniforms: { glowColor: { value: new THREE.Color(0xc9793f) } },
       vertexShader: `
@@ -172,7 +247,7 @@
         uniform vec3 glowColor;
         void main() {
           float intensity = pow(0.62 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0);
-          gl_FragColor = vec4(glowColor, intensity * 0.55);
+          gl_FragColor = vec4(glowColor, intensity * 0.22);
         }`,
       side: THREE.BackSide,
       blending: THREE.AdditiveBlending,
@@ -180,39 +255,28 @@
     });
     globeGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
 
-    // thin wireframe shell for a "star-chart" feel
-    const wireGeo = new THREE.SphereGeometry(R * 1.001, 24, 16);
-    const wireMat = new THREE.MeshBasicMaterial({ color: 0xc9793f, wireframe: true, transparent: true, opacity: 0.06 });
-    globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
-
-    // lights
-    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    const key = new THREE.DirectionalLight(0xfff2e6, 1.1);
+    // lights — soft and neutral, matte matches the site's sober palette
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const key = new THREE.DirectionalLight(0xf3ebe4, 0.65);
     key.position.set(4, 3, 5);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xc9793f, 0.4);
+    const rim = new THREE.DirectionalLight(0xc9793f, 0.18);
     rim.position.set(-5, -2, -3);
     scene.add(rim);
 
-    // pins
+    // pins — a crisp ring + dot per tradition, no soft halo
     const pinMeshes = [];
     const spriteCache = {};
     points.forEach((p) => {
       const pos = latLonToVec3(p.lat, p.lon, R * 1.012);
-      if (!spriteCache[p.color]) spriteCache[p.color] = buildGlowSprite(p.color);
-      const material = new THREE.SpriteMaterial({ map: spriteCache[p.color], transparent: true, depthWrite: false });
+      if (!spriteCache[p.color]) spriteCache[p.color] = buildPinSprite(p.color);
+      const material = new THREE.SpriteMaterial({ map: spriteCache[p.color], transparent: true, depthWrite: false, sizeAttenuation: true });
       const sprite = new THREE.Sprite(material);
       sprite.position.copy(pos);
-      sprite.scale.set(0.34, 0.34, 1);
+      sprite.scale.set(0.16, 0.16, 1);
       sprite.userData = p;
       globeGroup.add(sprite);
       pinMeshes.push(sprite);
-
-      const coreGeo = new THREE.SphereGeometry(0.028, 12, 12);
-      const coreMat = new THREE.MeshBasicMaterial({ color: p.color });
-      const core = new THREE.Mesh(coreGeo, coreMat);
-      core.position.copy(pos);
-      globeGroup.add(core);
     });
 
     // initial orientation: face the Atlantic-ish so several pins are visible
@@ -226,7 +290,7 @@
     let idleTimer = null;
 
     const raycaster = new THREE.Raycaster();
-    raycaster.params.Sprite = { threshold: 0.12 };
+    raycaster.params.Sprite = { threshold: 0.16 };
     const mouseNDC = new THREE.Vector2();
 
     function setIdleTimer() {
@@ -350,8 +414,8 @@
       }
       camera.position.z += (zoom - camera.position.z) * 0.08;
       pinMeshes.forEach((s, i) => {
-        const t = performance.now() * 0.002 + i;
-        s.scale.setScalar(0.34 + Math.sin(t) * 0.03);
+        const t = performance.now() * 0.0015 + i;
+        s.scale.setScalar(0.16 + Math.sin(t) * 0.012);
       });
       renderer.render(scene, camera);
     }
