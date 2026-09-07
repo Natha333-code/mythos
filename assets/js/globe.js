@@ -137,6 +137,7 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.domElement.id = "globe-canvas";
     container.appendChild(renderer.domElement);
 
     const globeGroup = new THREE.Group();
@@ -328,7 +329,7 @@
 
     function resize() {
       const w = container.clientWidth, h = container.clientHeight;
-      renderer.setSize(w, h, false);
+      renderer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
     }

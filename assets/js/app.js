@@ -32,7 +32,6 @@
       </section>
       <div class="globe-panel">
         <div class="globe-frame" id="globe-frame">
-          <canvas id="globe-canvas"></canvas>
           <div class="globe-tooltip" id="globe-tooltip"></div>
           <div class="globe-caption">globo interativo — arraste para girar, clique num pino</div>
           <div class="globe-hint" id="globe-zoom-hint">ctrl+scroll para aproximar</div>
@@ -202,7 +201,8 @@
   function renderCompare(aSlug, bSlug) {
     const order = DATA.order;
     const a = aSlug && DATA.mythologies[aSlug] ? aSlug : order[0];
-    const b = bSlug && DATA.mythologies[bSlug] ? bSlug : order[2];
+    let b = bSlug && DATA.mythologies[bSlug] ? bSlug : order.find((s) => s !== a && DATA.mythologies[s].complete) || order.find((s) => s !== a);
+    if (b === a) b = order.find((s) => s !== a);
 
     const options = (selected) => order.map((slug) => {
       const m = DATA.mythologies[slug];
