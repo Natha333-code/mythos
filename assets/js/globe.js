@@ -32,122 +32,72 @@
     };
   }
 
-  // ---- procedural world texture (no external image download needed) ----
-  // Sober, line-art rendering in the site's own palette: dark ground, thin
-  // copper coastlines, faint graticule, small-caps continent labels.
-  function buildEarthTexture(fontReady) {
+  // ---- real-world coastlines & borders (Natural Earth via world-atlas) ----
+  // Fetched once and cached; d3-geo projects it exactly like a normal D3 map,
+  // just onto a canvas that becomes the sphere's texture.
+  const WORLD_ATLAS_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
+  let worldTopologyPromise = null;
+  function loadWorldTopology() {
+    if (!worldTopologyPromise) {
+      worldTopologyPromise = fetch(WORLD_ATLAS_URL).then((r) => r.json());
+    }
+    return worldTopologyPromise;
+  }
+
+  // Sober, line-art rendering in the site's own palette: dark ground, real
+  // coastlines and country borders, faint graticule, small-caps continent labels.
+  function buildEarthTexture(topology, fontReady) {
     const w = 2048, h = 1024;
     const canvas = document.createElement("canvas");
     canvas.width = w; canvas.height = h;
     const ctx = canvas.getContext("2d");
     const C = themeColors();
 
+    const projection = d3.geoEquirectangular().fitSize([w, h], { type: "Sphere" });
+    const path = d3.geoPath(projection, ctx);
+
     // ground
     const ocean = ctx.createLinearGradient(0, 0, 0, h);
     ocean.addColorStop(0, C.ocean1);
     ocean.addColorStop(0.5, C.ocean0);
     ocean.addColorStop(1, C.ocean1);
+    ctx.beginPath(); path({ type: "Sphere" });
     ctx.fillStyle = ocean;
-    ctx.fillRect(0, 0, w, h);
+    ctx.fill();
 
     // lat/lon graticule — sparse and faint
+    ctx.beginPath();
+    path(d3.geoGraticule().step([30, 30])());
     ctx.strokeStyle = C.graticule;
     ctx.lineWidth = 1;
-    for (let lon = -180; lon <= 180; lon += 30) {
-      const x = ((lon + 180) / 360) * w;
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-    }
-    for (let lat = -60; lat <= 60; lat += 30) {
-      const y = ((90 - lat) / 180) * h;
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-    }
-    const equatorY = h / 2;
-    ctx.strokeStyle = C.graticule;
-    ctx.beginPath(); ctx.moveTo(0, equatorY); ctx.lineTo(w, equatorY); ctx.stroke();
+    ctx.stroke();
 
-    // continent / country silhouettes — coastline strokes over a subtle fill
-    // coordinates in [lon(-180..180), lat(-90..90)], deliberately simplified
-    function project(lon, lat) {
-      return [((lon + 180) / 360) * w, ((90 - lat) / 180) * h];
-    }
-    function landmass(points) {
-      ctx.beginPath();
-      points.forEach(([lon, lat], i) => {
-        const [x, y] = project(lon, lat);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
-      ctx.closePath();
+    if (topology && topology.objects) {
+      const land = topojson.feature(topology, topology.objects.land);
+      const borders = topojson.mesh(topology, topology.objects.countries, (a, b) => a !== b);
+
+      // landmass fill + true coastline
+      ctx.beginPath(); path(land);
       ctx.fillStyle = C.land;
       ctx.fill();
       ctx.strokeStyle = C.landLine;
-      ctx.lineWidth = 1.6;
-      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 1.1;
+      ctx.globalAlpha = 0.6;
       ctx.stroke();
       ctx.globalAlpha = 1;
-    }
-    // a few internal borders drawn as plain strokes, for a "país" outline feel
-    function borderLine(points) {
-      ctx.beginPath();
-      points.forEach(([lon, lat], i) => {
-        const [x, y] = project(lon, lat);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
-      ctx.strokeStyle = C.landLine;
-      ctx.lineWidth = 0.75;
-      ctx.globalAlpha = 0.28;
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-    }
 
-    // North America
-    landmass([[-165,68],[-150,70],[-130,70],[-95,68],[-80,50],[-70,45],[-65,42],
-      [-75,30],[-82,25],[-97,18],[-105,20],[-117,32],[-124,40],[-124,49],
-      [-130,55],[-140,60],[-155,60],[-165,60]]);
-    borderLine([[-105,20],[-105,49]]); // rough US/Canada + Mexico divide
-    // Greenland
-    landmass([[-55,83],[-20,82],[-20,70],[-45,60],[-55,65]]);
-    // South America
-    landmass([[-80,12],[-77,5],[-70,-4],[-70,-18],[-72,-30],[-70,-45],[-68,-55],
-      [-63,-55],[-58,-38],[-48,-25],[-40,-10],[-50,0],[-60,5],[-70,10]]);
-    borderLine([[-70,-18],[-58,-18],[-58,-38]]); // Brazil/Argentina rough divide
-    // Africa
-    landmass([[-17,15],[-5,5],[8,4],[10,-5],[13,-15],[18,-28],[20,-35],[32,-30],
-      [40,-15],[42,-2],[48,10],[42,15],[38,18],[32,25],[25,32],[10,37],
-      [-6,35],[-10,30],[-17,25]]);
-    borderLine([[20,25],[20,-35]]); // rough west/east divide
-    // Europe
-    landmass([[-10,44],[-9,36],[3,38],[15,38],[19,42],[27,42],[30,46],[28,52],
-      [22,55],[12,55],[5,52],[-2,50],[-8,48],[-10,44]]);
-    borderLine([[2,42],[2,55]]);
-    // Scandinavia
-    landmass([[5,58],[10,63],[20,70],[28,70],[24,60],[13,55],[8,57]]);
-    // Asia (broad landmass)
-    landmass([[27,42],[40,40],[55,40],[68,38],[78,32],[88,28],[92,22],[100,22],
-      [105,10],[110,5],[103,2],[97,15],[92,18],[80,18],[70,25],[60,30],
-      [50,38],[40,44],[30,46]]);
-    borderLine([[68,38],[68,8]]); // rough Middle East/South Asia divide
-    borderLine([[97,42],[97,10]]); // rough South/East Asia divide
-    // Siberia / North Asia
-    landmass([[55,50],[65,55],[85,60],[110,65],[140,68],[160,65],[170,66],
-      [150,55],[130,48],[110,45],[90,48],[70,50]]);
-    // India
-    landmass([[68,24],[73,20],[76,12],[80,9],[85,15],[88,22],[80,28],[72,26]]);
-    // China / East Asia
-    landmass([[98,25],[105,22],[115,22],[122,30],[123,35],[128,40],[120,42],
-      [110,40],[100,35],[95,30]]);
-    // SE Asia islands
-    landmass([[95,15],[102,12],[105,5],[112,2],[118,5],[110,10],[100,15]]);
-    // Japan
-    landmass([[130,32],[133,35],[139,36],[141,40],[143,44],[140,45],[135,38],[131,34]]);
-    // Australia
-    landmass([[113,-22],[123,-17],[133,-12],[142,-11],[148,-19],[153,-27],
-      [150,-35],[140,-38],[130,-32],[115,-33],[113,-25]]);
-    // Britain/Ireland
-    landmass([[-8,52],[-6,55],[-3,58],[0,53],[-5,50]]);
+      // real political borders between countries
+      ctx.beginPath(); path(borders);
+      ctx.strokeStyle = C.landLine;
+      ctx.lineWidth = 0.5;
+      ctx.globalAlpha = 0.32;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
 
     // continent name labels — small caps, letter-spaced, muted
     function label(text, lon, lat, size) {
-      const [x, y] = project(lon, lat);
+      const [x, y] = projection([lon, lat]);
       ctx.save();
       ctx.font = `${size}px ${fontReady ? '"Playfair Display", ' : ""}Georgia, serif`;
       ctx.fillStyle = C.label;
@@ -199,6 +149,7 @@
 
   function initGlobe(container, points, onSelect) {
     if (!window.THREE) return null;
+    const hasGeoLibs = !!(window.d3 && window.d3.geoPath && window.topojson);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
@@ -214,22 +165,41 @@
 
     const R = 2.2;
 
-    // sphere with procedural, sober earth texture (matte, no gloss)
-    const fontReady = document.fonts && document.fonts.check('16px "Playfair Display"');
-    const earthTexture = new THREE.CanvasTexture(buildEarthTexture(fontReady));
-    earthTexture.anisotropy = 4;
+    // sphere with real coastlines/borders in the site's sober palette (matte, no gloss)
+    let destroyed = false;
+    let worldTopology = null;
+    let fontReady = !!(document.fonts && document.fonts.check('16px "Playfair Display"'));
+
+    const C = themeColors();
     const sphereGeo = new THREE.SphereGeometry(R, 64, 64);
-    const sphereMat = new THREE.MeshLambertMaterial({ map: earthTexture });
+    const sphereMat = hasGeoLibs
+      ? new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(buildEarthTexture(null, fontReady)) })
+      : new THREE.MeshLambertMaterial({ color: new THREE.Color(C.ocean0) });
+    if (sphereMat.map) sphereMat.map.anisotropy = 4;
     const sphere = new THREE.Mesh(sphereGeo, sphereMat);
     globeGroup.add(sphere);
 
-    // redraw with the web font once it finishes loading, for crisp labels
-    if (document.fonts && !fontReady) {
-      document.fonts.load('16px "Playfair Display"').then(() => {
-        sphereMat.map = new THREE.CanvasTexture(buildEarthTexture(true));
-        sphereMat.map.anisotropy = 4;
-        sphereMat.needsUpdate = true;
+    function redrawTexture() {
+      if (destroyed || !hasGeoLibs) return;
+      sphereMat.map = new THREE.CanvasTexture(buildEarthTexture(worldTopology, fontReady));
+      sphereMat.map.anisotropy = 4;
+      sphereMat.needsUpdate = true;
+    }
+
+    if (hasGeoLibs) {
+      // fill in real coastlines/borders once the (cached) world data arrives
+      loadWorldTopology().then((topo) => {
+        worldTopology = topo;
+        redrawTexture();
       }).catch(() => {});
+
+      // redraw with the web font once it finishes loading, for crisp labels
+      if (document.fonts && !fontReady) {
+        document.fonts.load('16px "Playfair Display"').then(() => {
+          fontReady = true;
+          redrawTexture();
+        }).catch(() => {});
+      }
     }
 
     // very subtle atmosphere glow (backside shell), toned down for a sober look
@@ -423,6 +393,7 @@
 
     return {
       destroy() {
+        destroyed = true;
         cancelAnimationFrame(raf);
         window.removeEventListener("resize", resize);
         window.removeEventListener("mouseup", onUp);
