@@ -63,6 +63,28 @@ if (!D) {
   }
   for (const key of Object.keys(D.mythologies)) if (!D.order.includes(key)) err(key, "existe em mythologies mas não está em order");
 
+  const NOW = new Date().getFullYear();
+  const TL = D.timeline || {};
+  for (const slug of D.order) {
+    const t = TL[slug];
+    const scope = `timeline:${slug}`;
+    if (!t) { err(scope, "linha do tempo ausente"); continue; }
+    const s = t.span || {};
+    if (typeof s.from !== "number" || typeof s.to !== "number" || s.from >= s.to) err(scope, "span.from/to inválidos");
+    if (s.from < -3500 || s.to > NOW) err(scope, `span fora de -3500..${NOW}`);
+    if (!nonEmpty(s.fromLabel) || !nonEmpty(s.toLabel)) err(scope, "span.fromLabel/toLabel ausente");
+    const ev = t.events || [];
+    if (ev.length < 4 || ev.length > 9) err(scope, `${ev.length} marcos (esperado 4–9)`);
+    const stories = new Set(((D.mythologies[slug] || {}).stories || []).map((x) => x.slug));
+    ev.forEach((e, i) => {
+      if (typeof e.year !== "number" || e.year < -3500 || e.year > NOW) err(scope, `evento ${i}: year inválido`);
+      if (!nonEmpty(e.when) || !nonEmpty(e.text)) err(scope, `evento ${i}: when/text ausente`);
+      if (e.story && !stories.has(e.story)) err(scope, `evento ${i}: história inexistente "${e.story}"`);
+      if (i > 0 && e.year < ev[i - 1].year) err(scope, `evento ${i}: fora de ordem cronológica`);
+    });
+  }
+  for (const key of Object.keys(TL)) if (!D.order.includes(key)) err(`timeline:${key}`, "não está em order");
+
   const terms = new Set();
   D.glossary.forEach((t) => {
     if (t.myth !== null && !D.mythologies[t.myth]) err("glossary", `${t.term}: myth inexistente "${t.myth}"`);

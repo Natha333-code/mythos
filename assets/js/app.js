@@ -130,6 +130,7 @@
       ${storiesHtml}
       <div class="detail-actions" style="--myth-color:${m.color}">
         <a class="btn btn-accent" href="#/comparar/${slug}">Comparar com outra mitologia</a>
+        <a class="btn" href="#/linha-do-tempo/${slug}">Ver na linha do tempo</a>
         <a class="btn" href="#/">&larr; Voltar ao mapa</a>
       </div>
     `;
@@ -253,6 +254,132 @@
     selB.addEventListener("change", () => { location.hash = `#/comparar/${selA.value}/${selB.value}`; });
   }
 
+  // ------------------------------------------------------------ TIMELINE
+  const TL_START = -3500;
+  const TL_END = Math.max(2026, new Date().getFullYear());
+  const tlPct = (y) => (((y - TL_START) / (TL_END - TL_START)) * 100).toFixed(3);
+  const tlYear = (y) => (y < 0 ? `${-y} a.C.` : y === 0 ? "1 d.C." : `${y} d.C.`);
+
+  // Marcos muito próximos na mesma faixa sobem/descem um nível para não se sobreporem.
+  function tlLevels(events) {
+    const OFFSETS = [0, -1, 1];
+    const last = OFFSETS.map(() => -Infinity);
+    return events.map((e) => {
+      const p = Number(tlPct(e.year));
+      let lvl = OFFSETS.findIndex((_, i) => p - last[i] >= 1.6);
+      if (lvl < 0) lvl = 0;
+      last[lvl] = p;
+      return OFFSETS[lvl];
+    });
+  }
+
+  function renderTimeline(selected) {
+    const ticks = [];
+    for (let y = TL_START; y <= 2000; y += 500) ticks.push(y);
+
+    const rows = DATA.order.map((slug) => {
+      const m = DATA.mythologies[slug];
+      const t = DATA.timeline[slug];
+      const s = t.span;
+      const levels = tlLevels(t.events);
+      const markers = t.events.map((e, i) => `
+        <button class="tl-event" style="left:${tlPct(e.year)}%;--lvl:${levels[i]}" data-tl-select="${slug}" data-tl-event="${i}"
+          title="${esc(e.when)} — ${esc(e.text)}" aria-label="${esc(m.name)}, ${esc(e.when)}: ${esc(e.text)}"></button>`).join("");
+      return `
+        <div class="tl-row" data-tl-row="${slug}" style="--myth-color:${m.color}">
+          <button class="tl-label" data-tl-select="${slug}"><span class="tl-code">${m.code}</span>${esc(m.name)}</button>
+          <div class="tl-track">
+            <button class="tl-bar${s.living ? " is-living" : ""}${s.fuzzyStart ? " is-fuzzy" : ""}" data-tl-select="${slug}"
+              style="left:${tlPct(s.from)}%;width:${(tlPct(s.to) - tlPct(s.from)).toFixed(3)}%"
+              aria-label="${esc(m.name)}: ${esc(s.fromLabel)} até ${esc(s.toLabel)}"></button>
+            ${markers}
+          </div>
+        </div>`;
+    }).join("");
+
+    app.innerHTML = `
+      <div class="page-head page-enter">
+        <h1>Linha do tempo</h1>
+        <p>Quando cada tradição foi praticada e quando seus mitos foram registrados. Clique numa faixa ou num marco para ver os detalhes.</p>
+      </div>
+      <div class="tl-legend">
+        <span><i class="tl-key-bar"></i>período em que a tradição foi praticada</span>
+        <span><i class="tl-key-event"></i>marco ou fonte escrita</span>
+        <span><i class="tl-key-living"></i>tradição viva até hoje</span>
+        <span><i class="tl-key-fuzzy"></i>origem incerta</span>
+      </div>
+      <div class="tl-scroll">
+        <div class="tl-chart">
+          <div class="tl-grid" aria-hidden="true">${ticks.map((y) => `<i style="left:${tlPct(y)}%"></i>`).join("")}</div>
+          <div class="tl-row tl-axis">
+            <div class="tl-label tl-label-spacer"></div>
+            <div class="tl-track">
+              ${ticks.map((y) => `<span class="tl-tick" style="left:${tlPct(y)}%"><span>${tlYear(y)}</span></span>`).join("")}
+            </div>
+          </div>
+          ${rows}
+        </div>
+      </div>
+      <div class="tl-panel" id="tl-panel" aria-live="polite"></div>
+    `;
+    tlSelect(DATA.mythologies[selected] ? selected : null, null, false);
+  }
+
+  function tlSelect(slug, eventIdx, scroll) {
+    const panel = document.getElementById("tl-panel");
+    if (!panel) return;
+    document.querySelectorAll(".tl-chart").forEach((c) => c.classList.toggle("has-selection", !!slug));
+    document.querySelectorAll("[data-tl-row]").forEach((r) => r.classList.toggle("is-selected", r.dataset.tlRow === slug));
+    document.querySelectorAll(".tl-event").forEach((b) =>
+      b.classList.toggle("is-active", b.dataset.tlSelect === slug && Number(b.dataset.tlEvent) === eventIdx));
+
+    if (!slug) {
+      panel.innerHTML = `<p class="tl-panel-empty">Selecione uma tradição para ver seus marcos.</p>`;
+      return;
+    }
+    const m = DATA.mythologies[slug];
+    const t = DATA.timeline[slug];
+    const titleOf = (s) => (m.stories.find((x) => x.slug === s) || {}).title;
+    panel.style.setProperty("--myth-color", m.color);
+    panel.innerHTML = `
+      <div class="tl-panel-head">
+        <div class="detail-badge">${m.code}</div>
+        <div>
+          <h2>${esc(m.name)}</h2>
+          <p class="tl-span">${esc(t.span.fromLabel)} → ${esc(t.span.toLabel)}</p>
+        </div>
+        <a class="btn btn-accent" href="#/mitologia/${slug}">Abrir mitologia</a>
+      </div>
+      <ol class="tl-list">
+        ${t.events.map((e, i) => `
+          <li class="tl-item${i === eventIdx ? " is-active" : ""}">
+            <span class="tl-when">${esc(e.when)}</span>
+            <span class="tl-text">${esc(e.text)}${e.story && titleOf(e.story)
+              ? ` <a class="story-link" href="#/mitologia/${slug}/${e.story}">Ler: ${esc(titleOf(e.story))} &rarr;</a>` : ""}</span>
+          </li>`).join("")}
+      </ol>`;
+    history.replaceState(null, "", `#/linha-do-tempo/${slug}`);
+    tlRevealBar(slug);
+    if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  // Em telas estreitas o gráfico rola na horizontal: leva a faixa selecionada para a vista.
+  function tlRevealBar(slug) {
+    const scroller = document.querySelector(".tl-scroll");
+    const bar = document.querySelector(`[data-tl-row="${slug}"] .tl-bar`);
+    const label = document.querySelector(`[data-tl-row="${slug}"] .tl-label`);
+    if (!scroller || !bar || !label || scroller.scrollWidth <= scroller.clientWidth) return;
+    const barLeft = bar.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft;
+    scroller.scrollLeft = Math.max(0, barLeft - label.offsetWidth - 24);
+  }
+
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-tl-select]");
+    if (!el) return;
+    const idx = el.dataset.tlEvent !== undefined ? Number(el.dataset.tlEvent) : null;
+    tlSelect(el.dataset.tlSelect, idx, true);
+  });
+
   function renderNotFound() {
     app.innerHTML = `
       <div class="page-head page-enter">
@@ -289,6 +416,8 @@
       renderGlossary();
     } else if (parts[0] === "comparar") {
       renderCompare(parts[1], parts[2]);
+    } else if (parts[0] === "linha-do-tempo") {
+      renderTimeline(parts[1]);
     } else {
       renderNotFound();
     }
