@@ -74,7 +74,7 @@
           <h2>Divindades principais</h2>
           <div class="deity-cards">
             ${pt.deities.map((d) => `
-              <div class="deity-card">
+              <div class="deity-card" id="divindade-${window.MythosSearch.slugify(d.name)}">
                 ${mythosIcon(d.icon, "deity-icon")}
                 <div>
                   <h3>${esc(d.name)}</h3>
@@ -510,12 +510,25 @@
       </div>`;
   }
 
+  // Leva o leitor ao cartão da divindade (vindo da busca) e o destaca por um instante.
+  function focusDeity(deitySlug) {
+    const card = deitySlug && document.getElementById(`divindade-${deitySlug}`);
+    if (!card) return;
+    card.scrollIntoView({ block: "center", behavior: "instant" });
+    card.classList.add("is-highlight");
+    setTimeout(() => card.classList.remove("is-highlight"), 2400);
+  }
+
   // ------------------------------------------------------------ TÍTULOS
   function pageTitle(parts) {
     const SITE = "MYTHOS";
     const m = parts[1] && DATA.mythologies[parts[1]];
     if (!parts.length) return `${SITE} — Mitologias do Mundo`;
     if (parts[0] === "mitologia" && m) {
+      if (parts[2] === "divindade") {
+        const pd = ((DATA.pantheon[parts[1]] || {}).deities || []).find((d) => window.MythosSearch.slugify(d.name) === parts[3]);
+        if (pd) return `${pd.name} · ${m.name} — ${SITE}`;
+      }
       const st = parts[2] && m.stories.find((x) => x.slug === parts[2]);
       return st ? `${st.title} · ${m.name} — ${SITE}` : `Mitologia ${m.name} — ${SITE}`;
     }
@@ -651,6 +664,15 @@
     if (!open && e.key === "/" && !typing) { e.preventDefault(); openSearch(); return; }
     if (!open) return;
     const items = document.querySelectorAll("#search-results .search-item");
+    if (e.key === "Tab") {
+      // Mantém o foco dentro da janela de busca (o conteúdo atrás dela está inativo).
+      const f = Array.from(ov.querySelectorAll(".search-box input, .search-box button, .search-box a[href]"));
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!ov.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      return;
+    }
     if (e.key === "Escape") { e.preventDefault(); closeSearch(); }
     else if (e.key === "ArrowDown" && items.length) { e.preventDefault(); searchActive = (searchActive + 1) % items.length; markActive(); }
     else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); searchActive = (searchActive - 1 + items.length) % items.length; markActive(); }
@@ -686,6 +708,8 @@
       renderHome();
     } else if (parts[0] === "mitologia" && parts[1] && !parts[2]) {
       renderMythology(parts[1]);
+    } else if (parts[0] === "mitologia" && parts[1] && parts[2] === "divindade") {
+      renderMythology(parts[1]);
     } else if (parts[0] === "mitologia" && parts[1] && parts[2]) {
       renderStory(parts[1], parts[2]);
     } else if (parts[0] === "glossario") {
@@ -701,7 +725,8 @@
     }
     updateNav();
     document.title = pageTitle(parts);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" }); // instantâneo: não compete com a rolagem até a divindade
+    if (parts[0] === "mitologia" && parts[2] === "divindade") focusDeity(parts[3]);
   }
 
   // story accordion (event delegation)

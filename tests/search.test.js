@@ -52,7 +52,9 @@ test("agrupa por tipo, na ordem fixa, respeitando o limite", () => {
 test("encontra divindade, arquétipo e termo do glossário com links corretos", () => {
   const deity = find("mjolnir").find((g) => g.type === "deity").items[0];
   assert.equal(deity.title, "Thor");
-  assert.equal(deity.url, "#/mitologia/norse");
+  assert.equal(deity.url, "#/mitologia/norse/divindade/thor");
+  const twins = find("xbalanque").find((g) => g.type === "deity").items[0];
+  assert.equal(twins.url, "#/mitologia/mesoamerican/divindade/hunahpu-e-xbalanque");
   const ar = find("diluvio").find((g) => g.type === "archetype").items[0];
   assert.equal(ar.url, "#/arquetipos/diluvio");
   const gl = find("valquiria").find((g) => g.type === "glossary").items[0];

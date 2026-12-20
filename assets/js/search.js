@@ -21,6 +21,8 @@
     return { src, n, map };
   }
   const norm = (s) => fold(s).n;
+  // "Hunahpú e Xbalanqué" → "hunahpu-e-xbalanque" (usado nos links de divindades).
+  const slugify = (s) => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   const isWordChar = (c) => /[a-z0-9]/.test(c || "");
 
@@ -46,7 +48,7 @@
         { text: m.name, w: 10, title: true }, { text: m.tagline, w: 4 }, { text: m.region, w: 3 }, { text: m.summary, w: 1 },
       ]);
       ((D.pantheon || {})[slug] || { deities: [] }).deities.forEach((d) => {
-        add("deity", d.name, m.name, `#/mitologia/${slug}`, m.color, [
+        add("deity", d.name, m.name, `#/mitologia/${slug}/divindade/${slugify(d.name)}`, m.color, [
           { text: d.name, w: 10, title: true }, { text: d.role, w: 4 }, { text: d.symbol, w: 3 },
         ]);
       });
@@ -135,5 +137,5 @@
     }).filter((g) => g.total > 0);
   }
 
-  window.MythosSearch = { buildIndex, search, norm };
+  window.MythosSearch = { buildIndex, search, norm, slugify };
 })();

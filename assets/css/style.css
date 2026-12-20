@@ -706,6 +706,8 @@ main { flex: 1; }
   background: rgba(255, 255, 255, 0.015); transition: border-color .2s;
 }
 .deity-card:hover { border-color: var(--myth-color); }
+.deity-card { scroll-margin-top: 100px; transition: border-color .2s, background .6s; }
+.deity-card.is-highlight { border-color: var(--myth-color); background: var(--accent-dim); }
 .deity-icon { flex-shrink: 0; width: 52px; height: 52px; color: var(--myth-color); }
 .deity-card h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 2px; }
 .deity-role { margin: 0 0 6px; font-size: 14px; color: var(--text-secondary); }
