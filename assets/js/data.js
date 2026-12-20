@@ -540,20 +540,6 @@ window.MYTHOS_DATA = {
     // ======================================================================
     // "EM BREVE" — fichas básicas
     // ======================================================================
-    celtic: {
-      code: "CE", name: "Celta", region: "Irlanda, Escócia, Gales e Bretanha", era: "Tradição oral, registrada a partir do séc. VIII d.C.",
-      color: "var(--c-celtic)", lat: 53.3, lon: -7.9, complete: false,
-      tagline: "Espíritos da floresta e heróis de outro mundo",
-      supreme: { name: "Dagda", note: "pai-deus, senhor da abundância" },
-      creationTheme: "Sucessivas ondas de povos míticos (Tuatha Dé Danann) chegam e disputam a Irlanda.",
-      afterlife: "O Outro Mundo — reino paralelo de juventude eterna, acessível por montes e névoa.",
-      summary: "Um mundo povoado por deuses da natureza, heróis semidivinos e o Outro Mundo — reino paralelo acessível através de montes, lagos e névoa.",
-      deities: [
-        { name: "Dagda", role: "pai-deus, senhor da abundância e da sabedoria" },
-        { name: "Morrígan", role: "deusa da guerra, do destino e da soberania" },
-        { name: "Lugh", role: "deus multifacetado, mestre de todas as artes" },
-      ],
-    },
     african: {
       code: "AF", name: "Africana (Yorubá)", region: "África Ocidental", era: "Tradição oral, praticada até hoje",
       color: "var(--c-africa)", lat: 9.0, lon: 8.0, complete: false,
