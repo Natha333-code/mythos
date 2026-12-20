@@ -1,4 +1,4 @@
-/* Emblemas em traço (SVG, viewBox 0 0 48 48) das divindades e tradições do MYTHOS. Gerado por gen.py. */
+/* Emblemas em traço (SVG, viewBox 0 0 48 48) das divindades e tradições do MYTHOS. Gerado por tools/gen_icons.py — edite lá, não aqui. */
 window.MYTHOS_ICONS = {
  "coluna": "<path d=\"M9 10h30M11 13h26\"/><circle cx=\"13\" cy=\"16.5\" r=\"3\"/><circle cx=\"35\" cy=\"16.5\" r=\"3\"/><path d=\"M16 20v19M21 20v19M27 20v19M32 20v19M13 41h22M10 44h28\"/>",
  "raio": "<path d=\"M28 4 L15 26 h9 L20 44 L34 20 h-9 L31 4 Z\"/>",
