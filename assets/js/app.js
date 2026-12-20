@@ -441,51 +441,110 @@
       </div>`;
   }
 
-  function renderArchetypes(selected) {
-    const head = DATA.order.map((slug) => {
+  // "Carta celeste": temas na borda, tradições no anel interno, arcos ligando os que se encontram.
+  function arChartSvg() {
+    const W = 1300, H = 1040, cx = 650, cy = 520, RA = 380, RT = 196;
+    const pol = (r, deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)];
+    const nA = DATA.archetypes.length, nT = DATA.order.length;
+    const angA = (i) => -90 + (i * 360) / nA;
+    const angT = (j) => -90 + 18 + (j * 360) / nT;
+    const f = (v) => v.toFixed(1);
+
+    let rings = `<circle cx="${cx}" cy="${cy}" r="${RA}" class="ar-ring"/><circle cx="${cx}" cy="${cy}" r="${RA - 14}" class="ar-ring ar-ring-thin"/>
+      <circle cx="${cx}" cy="${cy}" r="${(RA + RT) / 2}" class="ar-ring ar-ring-dash"/><circle cx="${cx}" cy="${cy}" r="${RT - 44}" class="ar-ring ar-ring-thin"/>`;
+    for (let k = 0; k < 120; k++) {
+      const [x1, y1] = pol(RA, k * 3), [x2, y2] = pol(RA - (k % 5 ? 5 : 12), k * 3);
+      rings += `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}" class="ar-tick"/>`;
+    }
+    // rosa dos ventos no centro
+    rings += `<path d="M${cx} ${cy - 70}L${cx + 9} ${cy}L${cx} ${cy + 70}L${cx - 9} ${cy}Z M${cx - 70} ${cy}L${cx} ${cy - 9}L${cx + 70} ${cy}L${cx} ${cy + 9}Z" class="ar-rose"/>`;
+
+    const tPos = {};
+    DATA.order.forEach((slug, j) => { tPos[slug] = pol(RT, angT(j)); });
+
+    let links = "", stars = "", labels = "";
+    DATA.archetypes.forEach((a, i) => {
+      const ang = angA(i);
+      const [ax, ay] = pol(RA - 14, ang);
+      [...arMyths(a)].forEach((slug) => {
+        const [tx, ty] = tPos[slug];
+        const [qx, qy] = pol((RA + RT) / 2 - 40, ang);
+        links += `<path d="M${f(ax)} ${f(ay)}Q${f(qx)} ${f(qy)} ${f(tx)} ${f(ty)}" class="ar-link" data-a="${a.slug}" data-t="${slug}" style="--myth-color:${DATA.mythologies[slug].color}"/>`;
+      });
+      const [sx, sy] = pol(RA, ang);
+      stars += `<g class="ar-star" data-ar-select="${a.slug}" data-a="${a.slug}" tabindex="0" role="button" aria-label="${esc(a.name)}, ${arMyths(a).size} tradições">
+        <circle cx="${f(sx)}" cy="${f(sy)}" r="22" class="ar-hit"/><path d="M${f(sx)} ${f(sy - 9)}L${f(sx + 2.6)} ${f(sy - 2.6)}L${f(sx + 9)} ${f(sy)}L${f(sx + 2.6)} ${f(sy + 2.6)}L${f(sx)} ${f(sy + 9)}L${f(sx - 2.6)} ${f(sy + 2.6)}L${f(sx - 9)} ${f(sy)}L${f(sx - 2.6)} ${f(sy - 2.6)}Z" class="ar-star-shape"/></g>`;
+      // rótulo do lado de fora, quebrado em até duas linhas
+      const [lx, ly] = pol(RA + 34, ang);
+      const cos = Math.cos(ang * Math.PI / 180);
+      const anchor = Math.abs(cos) < 0.2 ? "middle" : cos > 0 ? "start" : "end";
+      const words = a.name.split(" ");
+      let l1 = "", l2 = "";
+      words.forEach((w) => { if ((l1 + " " + w).trim().length <= 15 && !l2) l1 = (l1 + " " + w).trim(); else l2 = (l2 + " " + w).trim(); });
+      const dy = l2 ? -12 : 9;
+      labels += `<text x="${f(lx)}" y="${f(ly + dy)}" text-anchor="${anchor}" class="ar-label" data-ar-select="${a.slug}" data-a="${a.slug}">
+        <tspan x="${f(lx)}">${esc(l1)}</tspan>${l2 ? `<tspan x="${f(lx)}" dy="34">${esc(l2)}</tspan>` : ""}</text>`;
+    });
+
+    let trads = "";
+    DATA.order.forEach((slug) => {
       const m = DATA.mythologies[slug];
-      return `<div class="ar-col" style="--myth-color:${m.color}" title="${esc(m.name)}"><span class="tl-code">${m.code}</span></div>`;
-    }).join("");
+      const [tx, ty] = tPos[slug];
+      trads += `<g class="ar-trad" data-t="${slug}" style="--myth-color:${m.color}" tabindex="0" role="button" aria-label="${esc(m.name)}">
+        <title>${esc(m.name)}</title>
+        <circle cx="${f(tx)}" cy="${f(ty)}" r="38" class="ar-trad-disc"/>
+        <svg x="${f(tx - 25)}" y="${f(ty - 25)}" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${window.MYTHOS_ICONS[DATA.pantheon[slug].emblem]}</svg></g>`;
+    });
 
-    const rows = DATA.archetypes.map((a) => {
-      const cells = DATA.order.map((slug) => {
-        const m = DATA.mythologies[slug];
-        const n = a.refs.filter((r) => r.myth === slug).length;
-        return n
-          ? `<button class="ar-cell has-dot" style="--myth-color:${m.color}" data-ar-select="${a.slug}" data-ar-myth="${slug}"
-               aria-label="${esc(a.name)} na mitologia ${esc(m.name)}: ${n} ${n > 1 ? "histórias" : "história"}"><i>${n}</i></button>`
-          : `<span class="ar-cell" aria-hidden="true"><i></i></span>`;
-      }).join("");
-      return `
-        <div class="ar-row" data-ar-row="${a.slug}">
-          <button class="ar-name" data-ar-select="${a.slug}">${esc(a.name)}<span>${arMyths(a).size} tradições</span></button>
-          ${cells}
-        </div>`;
-    }).join("");
+    return `<svg class="ar-chart" id="ar-chart" viewBox="0 0 ${W} ${H}" role="group" aria-label="Carta dos arquétipos: temas na borda, tradições no centro">
+      ${rings}<g class="ar-links">${links}</g>${trads}${stars}${labels}</svg>`;
+  }
 
+  function renderArchetypes(selected) {
     app.innerHTML = `
       <div class="page-head page-enter">
-        <h1>Mapa de arquétipos</h1>
-        <p>Histórias de povos que nunca se encontraram repetem as mesmas estruturas. Cada ponto mostra quantas histórias de uma tradição seguem aquele tema — clique para comparar as versões.</p>
+        <h1>Arquétipos</h1>
+        <p>Povos que nunca se encontraram contaram histórias com a mesma estrutura. Escolha um tema para ver quais tradições o contam e comparar as versões.</p>
       </div>
-      <div class="tl-scroll">
-        <div class="ar-grid" role="grid">
-          <div class="ar-row ar-head"><div class="ar-name ar-name-spacer"></div>${head}</div>
-          ${rows}
+      <div class="ar-layout">
+        <div class="ar-chart-wrap">${arChartSvg()}</div>
+        <div class="ar-mobile-list" role="list">
+          ${DATA.archetypes.map((a) => `<button class="ar-chip-btn" role="listitem" data-ar-select="${a.slug}">${esc(a.name)} <span>${arMyths(a).size}</span></button>`).join("")}
         </div>
+        <div class="ar-side" id="ar-panel" aria-live="polite"></div>
       </div>
-      <div class="tl-panel" id="ar-panel" aria-live="polite"></div>
     `;
+    const chart = document.getElementById("ar-chart");
+    const hl = (attr, val) => {
+      chart.classList.toggle("is-hover", !!val);
+      chart.querySelectorAll(".ar-link").forEach((l) => l.classList.toggle("is-hover", !!val && l.dataset[attr] === val));
+    };
+    chart.addEventListener("mouseover", (e) => {
+      const t = e.target.closest(".ar-trad"), a = e.target.closest("[data-a]");
+      if (t) hl("t", t.dataset.t); else if (a) hl("a", a.dataset.a);
+    });
+    chart.addEventListener("mouseleave", () => hl("a", null));
+    chart.addEventListener("keydown", (e) => {
+      const g = e.target.closest(".ar-star");
+      if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); arSelect(g.dataset.a, null, true); }
+    });
     arSelect(arBySlug(selected) ? selected : null, null, false);
   }
 
   function arSelect(slug, mythSlug, scroll) {
     const panel = document.getElementById("ar-panel");
     if (!panel) return;
-    document.querySelectorAll(".ar-grid").forEach((g) => g.classList.toggle("has-selection", !!slug));
-    document.querySelectorAll("[data-ar-row]").forEach((r) => r.classList.toggle("is-selected", r.dataset.arRow === slug));
+    const chart = document.getElementById("ar-chart");
+    if (chart) {
+      chart.classList.toggle("has-selection", !!slug);
+      chart.querySelectorAll(".ar-link").forEach((l) => l.classList.toggle("is-on", l.dataset.a === slug));
+      chart.querySelectorAll(".ar-star, .ar-label").forEach((g) => g.classList.toggle("is-on", g.dataset.a === slug));
+      const on = slug ? arMyths(arBySlug(slug)) : new Set();
+      chart.querySelectorAll(".ar-trad").forEach((t) => t.classList.toggle("is-on", on.has(t.dataset.t)));
+    }
+    document.querySelectorAll(".ar-chip-btn").forEach((b) => b.classList.toggle("is-on", b.dataset.arSelect === slug));
     if (!slug) {
-      panel.innerHTML = `<p class="tl-panel-empty">Selecione um tema para ver as histórias de cada tradição.</p>`;
+      panel.innerHTML = `<p class="ar-empty">Escolha um tema na borda da carta. As linhas mostram quais tradições o contam; aqui aparecem as histórias de cada uma.</p>`;
       return;
     }
     const a = arBySlug(slug);
@@ -497,7 +556,7 @@
       }).join("");
       return `
         <div class="ar-group${ms === mythSlug ? " is-active" : ""}" style="--myth-color:${m.color}" id="ar-group-${ms}">
-          <div class="ar-group-head"><span class="tl-code">${m.code}</span>${esc(m.name)}</div>
+          <div class="ar-group-head">${mythosIcon(DATA.pantheon[ms].emblem, "ar-group-icon")}${esc(m.name)}</div>
           <ul>${items}</ul>
         </div>`;
     }).join("");
@@ -509,7 +568,7 @@
       </div>
       <div class="ar-groups">${groups}</div>`;
     history.replaceState(null, "", `#/arquetipos/${slug}`);
-    if (scroll) {
+    if (scroll && window.innerWidth < 900) {
       const target = (mythSlug && document.getElementById(`ar-group-${mythSlug}`)) || panel;
       target.scrollIntoView({ behavior: "smooth", block: mythSlug ? "center" : "start" });
     }
