@@ -284,129 +284,147 @@
   }
 
   // ------------------------------------------------------------ TIMELINE
-  const TL_START = -3500;
-  const TL_END = Math.max(2026, new Date().getFullYear());
-  const tlPct = (y) => (((y - TL_START) / (TL_END - TL_START)) * 100).toFixed(3);
-  const tlYear = (y) => (y < 0 ? `${-y} a.C.` : y === 0 ? "1 d.C." : `${y} d.C.`);
-
-  // Marcos muito próximos na mesma faixa sobem/descem um nível para não se sobreporem.
-  function tlLevels(events) {
-    const OFFSETS = [0, -1, 1];
-    const last = OFFSETS.map(() => -Infinity);
-    return events.map((e) => {
-      const p = Number(tlPct(e.year));
-      let lvl = OFFSETS.findIndex((_, i) => p - last[i] >= 1.6);
-      if (lvl < 0) lvl = 0;
-      last[lvl] = p;
-      return OFFSETS[lvl];
-    });
+  // "Correntes da história": régua vertical com uma faixa por tradição e os marcos
+  // anotados à direita, ligados por linhas-guia. Escala por trechos: mais espaço onde há mais registros.
+  const RT_END = Math.max(2026, new Date().getFullYear());
+  const RT_SEGMENTS = [[-3500, 0.2], [-1500, 0.42], [0, 0.72]]; // [início do trecho, px por ano]
+  function rtY(year) {
+    let y = 0;
+    for (let k = 0; k < RT_SEGMENTS.length; k++) {
+      const [start, rate] = RT_SEGMENTS[k];
+      const end = k + 1 < RT_SEGMENTS.length ? RT_SEGMENTS[k + 1][0] : RT_END;
+      if (year <= start) break;
+      y += (Math.min(year, end) - start) * rate;
+    }
+    return Math.round(y) + 24;
   }
+  const rtYearLabel = (y) => (y < 0 ? `${-y} a.C.` : y === 0 ? "1 d.C." : `${y}`);
+  let rtSelected = null;
 
   function renderTimeline(selected) {
-    const ticks = [];
-    for (let y = TL_START; y <= 2000; y += 500) ticks.push(y);
-
-    const rows = DATA.order.map((slug) => {
-      const m = DATA.mythologies[slug];
-      const t = DATA.timeline[slug];
-      const s = t.span;
-      const levels = tlLevels(t.events);
-      const markers = t.events.map((e, i) => `
-        <button class="tl-event" style="left:${tlPct(e.year)}%;--lvl:${levels[i]}" data-tl-select="${slug}" data-tl-event="${i}"
-          title="${esc(e.when)} — ${esc(e.text)}" aria-label="${esc(m.name)}, ${esc(e.when)}: ${esc(e.text)}"></button>`).join("");
-      return `
-        <div class="tl-row" data-tl-row="${slug}" style="--myth-color:${m.color}">
-          <button class="tl-label" data-tl-select="${slug}"><span class="tl-code">${m.code}</span>${esc(m.name)}</button>
-          <div class="tl-track">
-            <button class="tl-bar${s.living ? " is-living" : ""}${s.fuzzyStart ? " is-fuzzy" : ""}" data-tl-select="${slug}"
-              style="left:${tlPct(s.from)}%;width:${(tlPct(s.to) - tlPct(s.from)).toFixed(3)}%"
-              aria-label="${esc(m.name)}: ${esc(s.fromLabel)} até ${esc(s.toLabel)}"></button>
-            ${markers}
-          </div>
-        </div>`;
-    }).join("");
-
+    rtSelected = DATA.mythologies[selected] ? selected : null;
     app.innerHTML = `
       <div class="page-head page-enter">
         <h1>Linha do tempo</h1>
-        <p>Quando cada tradição foi praticada e quando seus mitos foram registrados. Clique numa faixa ou num marco para ver os detalhes.</p>
+        <p>Cada faixa é uma tradição, do período em que foi praticada até o seu fim ou até hoje; cada losango, um marco ou uma fonte escrita. A escala se alarga nos séculos com mais registros.</p>
       </div>
-      <div class="tl-legend">
-        <span><i class="tl-key-bar"></i>período em que a tradição foi praticada</span>
-        <span><i class="tl-key-event"></i>marco ou fonte escrita</span>
-        <span><i class="tl-key-living"></i>tradição viva até hoje</span>
-        <span><i class="tl-key-fuzzy"></i>origem incerta</span>
-      </div>
-      <div class="tl-scroll">
-        <div class="tl-chart">
-          <div class="tl-grid" aria-hidden="true">${ticks.map((y) => `<i style="left:${tlPct(y)}%"></i>`).join("")}</div>
-          <div class="tl-row tl-axis">
-            <div class="tl-label tl-label-spacer"></div>
-            <div class="tl-track">
-              ${ticks.map((y) => `<span class="tl-tick" style="left:${tlPct(y)}%"><span>${tlYear(y)}</span></span>`).join("")}
-            </div>
-          </div>
-          ${rows}
-        </div>
-      </div>
-      <div class="tl-panel" id="tl-panel" aria-live="polite"></div>
-    `;
-    tlSelect(DATA.mythologies[selected] ? selected : null, null, false);
+      <div class="rt-heads" id="rt-heads" role="toolbar" aria-label="Escolher tradição"></div>
+      <div class="rt-wrap"><div class="rt-chart" id="rt-chart"></div></div>`;
+    rtLayout();
+    // as alturas das anotações dependem das fontes: refaz o arranjo quando elas carregarem
+    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => rtLayout());
   }
 
-  function tlSelect(slug, eventIdx, scroll) {
-    const panel = document.getElementById("tl-panel");
-    if (!panel) return;
-    document.querySelectorAll(".tl-chart").forEach((c) => c.classList.toggle("has-selection", !!slug));
-    document.querySelectorAll("[data-tl-row]").forEach((r) => r.classList.toggle("is-selected", r.dataset.tlRow === slug));
-    document.querySelectorAll(".tl-event").forEach((b) =>
-      b.classList.toggle("is-active", b.dataset.tlSelect === slug && Number(b.dataset.tlEvent) === eventIdx));
+  function rtLayout() {
+    const chart = document.getElementById("rt-chart");
+    const heads = document.getElementById("rt-heads");
+    if (!chart) return;
+    const W = chart.clientWidth;
+    const narrow = W < 720;
+    // no celular: uma tradição de cada vez
+    if (narrow && !rtSelected) rtSelected = DATA.order[0];
+    const lanes = narrow ? [rtSelected] : DATA.order;
+    const compact = !rtSelected; // visão geral: uma linha por marco; ao escolher, texto completo
+    const G = narrow ? 64 : 104;               // coluna dos anos
+    const LANE = narrow ? 28 : 34;             // largura de cada faixa
+    const lanesW = lanes.length * LANE;
+    const X0 = G + lanesW + (narrow ? 22 : 44); // início das anotações
+    const NOTE_W = Math.max(160, W - X0);
+    const H = rtY(RT_END) + 40;
+    const laneX = (i) => G + i * LANE + LANE / 2;
 
-    if (!slug) {
-      panel.innerHTML = `<p class="tl-panel-empty">Selecione uma tradição para ver seus marcos.</p>`;
-      return;
-    }
-    const m = DATA.mythologies[slug];
-    const t = DATA.timeline[slug];
-    const titleOf = (s) => (m.stories.find((x) => x.slug === s) || {}).title;
-    panel.style.setProperty("--myth-color", m.color);
-    panel.innerHTML = `
-      <div class="tl-panel-head">
-        <div class="detail-badge">${m.code}</div>
-        <div>
-          <h2>${esc(m.name)}</h2>
-          <p class="tl-span">${esc(t.span.fromLabel)} → ${esc(t.span.toLabel)}</p>
-        </div>
-        <a class="btn btn-accent" href="#/mitologia/${slug}">Abrir mitologia</a>
-      </div>
-      <ol class="tl-list">
-        ${t.events.map((e, i) => `
-          <li class="tl-item${i === eventIdx ? " is-active" : ""}">
-            <span class="tl-when">${esc(e.when)}</span>
-            <span class="tl-text">${esc(e.text)}${e.story && titleOf(e.story)
-              ? ` <a class="story-link" href="#/mitologia/${slug}/${e.story}">Ler: ${esc(titleOf(e.story))} &rarr;</a>` : ""}</span>
-          </li>`).join("")}
-      </ol>`;
-    history.replaceState(null, "", `#/linha-do-tempo/${slug}`);
-    tlRevealBar(slug);
-    if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    heads.innerHTML = DATA.order.map((slug) => {
+      const m = DATA.mythologies[slug];
+      const on = rtSelected === slug;
+      return `<button class="rt-head${on ? " is-on" : ""}" data-rt-sel="${slug}" style="--myth-color:${m.color}" aria-pressed="${on}" title="${esc(m.name)}">
+        ${mythosIcon(DATA.pantheon[slug].emblem)}<span>${esc(m.name)}</span></button>`;
+    }).join("") + (rtSelected ? `
+      <div class="rt-info" style="--myth-color:${DATA.mythologies[rtSelected].color}">
+        <b>${esc(DATA.mythologies[rtSelected].name)}</b>
+        <a href="#/mitologia/${rtSelected}">Abrir mitologia</a>
+        ${narrow ? "" : `<button type="button" data-rt-all>Ver todas</button>`}
+      </div>` : `<div class="rt-info"><span>Escolha um emblema para ler os marcos de uma tradição.</span></div>`);
+    heads.style.setProperty("--rt-g", `${G}px`);
+    heads.style.setProperty("--rt-lane", `${LANE}px`);
+    heads.classList.toggle("is-narrow", narrow);
+
+    const ticks = [];
+    for (let y = -3500; y <= 2000; y += 500) ticks.push(y);
+    const tickHtml = ticks.map((y) => `
+      <div class="rt-tick" style="top:${rtY(y)}px;width:${G + lanesW}px"><span>${rtYearLabel(y)}</span></div>`).join("")
+      + `<div class="rt-tick rt-today" style="top:${rtY(RT_END)}px;width:${G + lanesW}px"><span>hoje</span></div>`;
+
+    const bars = [], dots = [], notes = [];
+    lanes.forEach((slug, i) => {
+      const m = DATA.mythologies[slug];
+      const t = DATA.timeline[slug];
+      const x = laneX(i);
+      const dim = rtSelected && rtSelected !== slug ? " is-dim" : "";
+      bars.push(`<button class="rt-bar${t.span.living ? " is-living" : ""}${t.span.fuzzyStart ? " is-fuzzy" : ""}${dim}"
+        data-rt-sel="${slug}" style="--myth-color:${m.color};left:${x - 4}px;top:${rtY(t.span.from)}px;height:${rtY(t.span.to) - rtY(t.span.from)}px"
+        aria-label="${esc(m.name)}: ${esc(t.span.fromLabel)} até ${esc(t.span.toLabel)}"></button>`);
+      t.events.forEach((e, k) => {
+        const st = e.story && m.stories.find((x2) => x2.slug === e.story);
+        dots.push(`<span class="rt-dot${dim}" style="--myth-color:${m.color};left:${x}px;top:${rtY(e.year)}px"></span>`);
+        if (dim) return; // com uma tradição escolhida, só as anotações dela
+        notes.push({ slug, x, y: rtY(e.year), dim, html: compact ? `
+          <button class="rt-note is-compact" style="--myth-color:${m.color};width:${NOTE_W}px" data-rt-sel="${slug}"
+            title="${esc(m.name)}, ${esc(e.when)}: ${esc(e.text)}">
+            <span class="rt-when">${esc(e.when)}</span><span class="rt-short">${esc(e.text)}</span>
+          </button>` : `
+          <div class="rt-note" style="--myth-color:${m.color};width:${NOTE_W}px">
+            <span class="rt-when">${esc(e.when)}</span><span class="rt-who">${esc(m.name)}</span>
+            <p>${esc(e.text)}${st ? ` <a class="story-link" href="#/mitologia/${slug}/${e.story}">${esc(st.title)}</a>` : ""}</p>
+          </div>` });
+      });
+    });
+    notes.sort((a, b) => a.y - b.y);
+
+    chart.classList.toggle("is-narrow", narrow);
+    chart.style.height = `${H}px`;
+    chart.innerHTML = `${tickHtml}${bars.join("")}<svg class="rt-leaders" width="${W}" height="${H}" aria-hidden="true"></svg>${dots.join("")}
+      <div class="rt-notes" style="left:${X0}px">${notes.map((n) => n.html).join("")}</div>`;
+
+    // posiciona as anotações sem sobreposição e desenha as linhas-guia
+    const els = chart.querySelectorAll(".rt-note");
+    let floor = 0;
+    const paths = [];
+    notes.forEach((n, k) => {
+      const el = els[k];
+      const top = Math.max(n.y - (compact ? 11 : 12), floor);
+      el.style.top = `${top}px`;
+      floor = top + el.offsetHeight + (compact ? 4 : 10);
+      const ty = top + (compact ? 11 : 12);
+      const xa = G + lanesW + 8;
+      paths.push(`<path d="M${n.x + 6} ${n.y} H${xa} L${X0 - 10} ${ty} H${X0 - 2}" style="stroke:${DATA.mythologies[n.slug].color}" class="${n.dim.trim()}"/>`);
+    });
+    const needed = Math.max(H, floor + 20);
+    chart.style.height = `${needed}px`;
+    const svg = chart.querySelector(".rt-leaders");
+    svg.setAttribute("height", needed);
+    svg.innerHTML = paths.join("");
   }
 
-  // Em telas estreitas o gráfico rola na horizontal: leva a faixa selecionada para a vista.
-  function tlRevealBar(slug) {
-    const scroller = document.querySelector(".tl-scroll");
-    const bar = document.querySelector(`[data-tl-row="${slug}"] .tl-bar`);
-    const label = document.querySelector(`[data-tl-row="${slug}"] .tl-label`);
-    if (!scroller || !bar || !label || scroller.scrollWidth <= scroller.clientWidth) return;
-    const barLeft = bar.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft;
-    scroller.scrollLeft = Math.max(0, barLeft - label.offsetWidth - 24);
+  function rtSelect(slug) {
+    const narrow = (document.getElementById("rt-chart") || {}).clientWidth < 720;
+    rtSelected = rtSelected === slug && !narrow ? null : slug;
+    history.replaceState(null, "", rtSelected ? `#/linha-do-tempo/${rtSelected}` : "#/linha-do-tempo");
+    rtLayout();
   }
 
   document.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-tl-select]");
-    if (!el) return;
-    const idx = el.dataset.tlEvent !== undefined ? Number(el.dataset.tlEvent) : null;
-    tlSelect(el.dataset.tlSelect, idx, true);
+    const el = e.target.closest("[data-rt-sel]");
+    if (el) rtSelect(el.dataset.rtSel);
+    if (e.target.closest("[data-rt-all]")) {
+      rtSelected = null;
+      history.replaceState(null, "", "#/linha-do-tempo");
+      rtLayout();
+    }
+  });
+  let rtResize = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(rtResize);
+    rtResize = setTimeout(() => { if (document.getElementById("rt-chart")) rtLayout(); }, 150);
   });
 
   // ---------------------------------------------------------- ARCHETYPES

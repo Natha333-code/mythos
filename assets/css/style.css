@@ -405,6 +405,77 @@ main { flex: 1; }
 .tl-text .story-link { white-space: nowrap; }
 
 /* ==========================================================================
+   Linha do tempo — correntes da história (régua vertical)
+   ========================================================================== */
+.rt-heads {
+  position: sticky; top: 76px; z-index: 30;
+  max-width: var(--container); margin: 24px auto 0; padding: 12px 40px 12px calc(40px + var(--rt-g, 104px));
+  display: flex; background: rgba(14, 26, 51, 0.94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.rt-head {
+  width: var(--rt-lane, 34px); flex-shrink: 0; display: flex; justify-content: center;
+  background: none; border: none; padding: 0; color: var(--myth-color);
+}
+.rt-head svg { width: 26px; height: 26px; opacity: .55; transition: opacity .2s, transform .2s; }
+.rt-head span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.rt-head:hover svg, .rt-head.is-on svg { opacity: 1; transform: scale(1.12); }
+.rt-info { margin-left: auto; display: flex; align-items: baseline; gap: 18px; font-size: 15px; color: var(--text-muted); padding-left: 24px; }
+.rt-info b { font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--myth-color); }
+.rt-info a { color: var(--text-secondary); border-bottom: 1px solid var(--border-strong); }
+.rt-info a:hover { color: var(--text-primary); }
+.rt-info button { background: none; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--text-secondary); font-size: 14px; padding: 3px 12px; }
+.rt-info button:hover { border-color: var(--latao); color: var(--text-primary); }
+.rt-heads.is-narrow .rt-info { display: none; }
+.rt-heads.is-narrow { padding-left: 22px; padding-right: 22px; gap: 4px; overflow-x: auto; }
+.rt-heads.is-narrow .rt-head { width: auto; padding: 6px; border-radius: 999px; border: 1px solid transparent; }
+.rt-heads.is-narrow .rt-head.is-on { border-color: var(--myth-color); }
+
+.rt-wrap { max-width: var(--container); margin: 0 auto 40px; padding: 0 40px; }
+.rt-chart { position: relative; }
+
+.rt-tick { position: absolute; left: 0; border-top: 1px solid var(--border); }
+.rt-tick span {
+  position: absolute; top: -0.62em; left: 0; padding-right: 10px; background: var(--lapis);
+  font-family: var(--serif); font-size: 21px; line-height: 1; color: var(--text-muted);
+}
+.rt-today { border-top-color: var(--border-strong); }
+.rt-today span { font-style: italic; color: var(--latao); }
+
+.rt-bar {
+  position: absolute; width: 8px; padding: 0; border: none; border-radius: 4px;
+  background: var(--myth-color); opacity: .8; transition: opacity .2s;
+}
+.rt-bar.is-fuzzy { background: linear-gradient(180deg, transparent, var(--myth-color) 22%); }
+.rt-bar.is-living { border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--myth-color) 88%, transparent); }
+.rt-bar.is-fuzzy.is-living { background: linear-gradient(180deg, transparent, var(--myth-color) 14%, var(--myth-color) 88%, transparent); }
+.rt-bar:hover { opacity: 1; }
+.rt-dot {
+  position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; transform: rotate(45deg);
+  background: var(--lapis); border: 2px solid var(--myth-color); pointer-events: none;
+}
+.rt-bar.is-dim, .rt-dot.is-dim { opacity: .22; }
+
+.rt-leaders { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.rt-leaders path { fill: none; stroke-width: 1; opacity: .45; }
+.rt-leaders path.is-dim { opacity: .1; }
+
+.rt-notes { position: absolute; top: 0; right: 0; }
+.rt-note { position: absolute; left: 0; }
+.rt-when { font-family: var(--serif); font-size: 20px; color: var(--myth-color); margin-right: 10px; }
+.rt-who { font-size: 14px; font-style: italic; color: var(--text-muted); }
+.rt-note p { margin: 2px 0 0; font-size: 16px; line-height: 1.5; color: var(--text-secondary); max-width: 52ch; }
+.rt-note .story-link { white-space: nowrap; }
+.rt-chart.is-narrow .rt-who { display: none; }
+.rt-note.is-compact {
+  display: block; height: 22px; padding: 0; background: none; border: none; text-align: left;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary);
+}
+.rt-note.is-compact .rt-when { font-size: 16px; margin-right: 8px; }
+.rt-note.is-compact .rt-short { font-size: 15px; }
+.rt-note.is-compact:hover .rt-short { color: var(--text-primary); }
+
+/* ==========================================================================
    Archetypes
    ========================================================================== */
 .ar-grid { min-width: 760px; padding-bottom: 8px; }
@@ -589,7 +660,10 @@ body.search-open { overflow: hidden; }
   .compare-label { padding-top: 10px; }
   .breadcrumb, .detail-header, .detail-section, .story-list, .detail-actions, .divider,
   .page-head, .glossary-search, .glossary-list, .compare-selects, .compare-table, .story-page,
-  .tl-legend, .tl-scroll, .tl-panel { padding-left: 22px; padding-right: 22px; }
+  .tl-legend, .tl-scroll, .tl-panel, .rt-wrap { padding-left: 22px; padding-right: 22px; }
+  .rt-heads { top: 60px; }
+  .rt-tick span { font-size: 16px; }
+  .rt-when { font-size: 18px; }
   .detail-emblem { width: 110px; height: 110px; right: 22px; top: 70px; }
 }
 @media (max-width: 640px) {
