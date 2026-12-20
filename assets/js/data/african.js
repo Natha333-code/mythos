@@ -21,7 +21,6 @@ window.MYTHOS_DATA.mythologies.african = {
     { parents: "Nanã", children: ["Obaluaê (Omolu)", "Oxumarê"] },
     { parents: "Odudua", children: ["Oraniã, fundador de Oyó"] },
     { parents: "Oraniã", children: ["Xangô, terceiro alafim de Oyó"] },
-    { parents: "Xangô — esposas", children: ["Oiá (Iansã)", "Oxum", "Obá"] },
     { parents: "Oxum & Oxóssi (tradição afro-brasileira)", children: ["Logunedé"] },
   ],
   stories: [
@@ -102,7 +101,7 @@ window.MYTHOS_DATA.mythologies.african = {
       body: [
         "Quando os orixás chegaram à terra, os orixás masculinos se reuniram para organizar o mundo e excluíram das decisões a única mulher entre eles, Oxum, a senhora das águas doces, da fertilidade e da beleza.",
         "Oxum não protestou: simplesmente se retirou. A partir daí, nada do que os orixás planejavam funcionava. As chuvas pararam, os rios secaram, as mulheres não engravidavam e as plantações não davam frutos. Sem saber o que fazer, os orixás foram até Olodumare pedir ajuda.",
-        "Olodumare perguntou quantos eles eram no começo e quantos estavam ali. Ao perceber que Oxum fora deixada de fora, ordenou que fossem pedir desculpas e a incluíssem em todas as decisões. Assim que isso aconteceu, a vida voltou a fluir. Em Oxogbo, na Nigéria, o bosque sagrado de Oxum é Patrimônio Mundial da UNESCO e recebe um grande festival anual.",
+        "Olodumare perguntou quantos eles eram no começo e quantos estavam ali. Ao perceber que Oxum fora deixada de fora, ordenou que fossem pedir desculpas e a incluíssem em todas as decisões. Assim que isso aconteceu, a vida voltou a fluir. Em Osogbo, na Nigéria, o bosque sagrado de Oxum é Patrimônio Mundial da UNESCO e recebe um grande festival anual.",
       ],
     },
     {

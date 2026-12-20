@@ -20,7 +20,8 @@ window.MYTHOS_DATA.mythologies.celtic = {
     { parents: "Balor (fomoriano)", children: ["Ethniu"] },
     { parents: "Cian & Ethniu", children: ["Lugh"] },
     { parents: "Lugh & Deichtine", children: ["Cú Chulainn"] },
-    { parents: "Lir", children: ["Manannán mac Lir", "Fionnuala", "Aodh", "Fiachra", "Conn"] },
+    { parents: "Ler (deus do mar)", children: ["Manannán mac Lir"] },
+    { parents: "Lir & Aobh", children: ["Fionnuala", "Aodh", "Fiachra", "Conn"] },
     { parents: "Dôn (tradição galesa)", children: ["Gwydion", "Arianrhod", "Gilfaethwy"] },
     { parents: "Arianrhod", children: ["Lleu Llaw Gyffes"] },
   ],
@@ -132,7 +133,7 @@ window.MYTHOS_DATA.mythologies.celtic = {
       body: [
         "Num lago à beira do rio Boyne vivia um salmão que comera as nove avelãs caídas da árvore da sabedoria; quem comesse sua carne receberia todo o conhecimento do mundo. O poeta Finnegas passou sete anos tentando pescá-lo, pois uma profecia dizia que um homem chamado Fionn comeria o peixe.",
         "Quando finalmente o pescou, Finnegas pediu a seu jovem aprendiz, Deimne, que o assasse, mas que não provasse nem um pedaço. Enquanto virava o peixe, o rapaz queimou o polegar numa bolha da pele e, por reflexo, levou o dedo à boca.",
-        "Ao ver o brilho nos olhos do jovem, Finnegas perguntou se ele havia comido o salmão. Deimne contou o que acontecera e revelou que seu nome de infância era Fionn. O poeta entendeu que a profecia se cumprira e lhe deu o peixe inteiro. Daí em diante, bastava a Fionn mac Cumhaill pôr o polegar na boca para saber o que precisava. Ele se tornou o líder dos Fianna, o lendário bando de guerreiros.",
+        "Ao ver o brilho nos olhos do jovem, Finnegas perguntou se ele havia comido o salmão. Deimne contou o que acontecera; o poeta perguntou seu nome e, ao ouvir que também o chamavam de Fionn, 'o louro', entendeu que a profecia se cumprira e lhe deu o peixe inteiro. Daí em diante, bastava a Fionn mac Cumhaill pôr o polegar na boca para saber o que precisava. Ele se tornou o líder dos Fianna, o lendário bando de guerreiros.",
       ],
     },
     {

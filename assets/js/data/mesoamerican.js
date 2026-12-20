@@ -17,7 +17,6 @@ window.MYTHOS_DATA.mythologies.mesoamerican = {
   genealogy: [
     { parents: "Ometecuhtli & Omecihuatl (Ometeotl, asteca)", children: ["Xipe Totec", "Tezcatlipoca", "Quetzalcóatl", "Huitzilopochtli"] },
     { parents: "Coatlicue (asteca)", children: ["Huitzilopochtli", "Coyolxauhqui", "Os Centzon Huitznahua"] },
-    { parents: "Mictlantecuhtli & Mictecacihuatl (asteca)", children: ["Senhores de Mictlán"] },
     { parents: "Xpiyacoc & Xmucane (maia k'iche')", children: ["Hun Hunahpú", "Vucub Hunahpú"] },
     { parents: "Hun Hunahpú & Xquic", children: ["Hunahpú", "Xbalanqué"] },
     { parents: "Hun Hunahpú & Xbaquiyaló", children: ["Hun Batz", "Hun Chouen"] },
@@ -126,7 +125,7 @@ window.MYTHOS_DATA.mythologies.mesoamerican = {
     },
     {
       slug: "os-homens-de-barro-de-madeira-e-de-milho", title: "Os Homens de Barro, de Madeira e de Milho",
-      hook: "Os deuses tentam criar a humanidade três vezes e falham — até descobrirem o material certo.",
+      hook: "Os deuses tentam criar a humanidade duas vezes e falham — até descobrirem o material certo.",
       tags: ["Maia", "Criação da Humanidade", "Dilúvio"],
       body: [
         "Na primeira tentativa, segundo o Popol Vuh, os deuses fizeram um ser de barro. Mas ele se desfazia, não conseguia virar a cabeça, falava sem sentido e se dissolvia na água. Os criadores o desmancharam.",

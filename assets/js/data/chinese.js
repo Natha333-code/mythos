@@ -16,13 +16,14 @@ window.MYTHOS_DATA.mythologies.chinese = {
   genealogy: [
     { parents: "Pangu (corpo transformado)", children: ["Céu e Terra", "Sol e Lua", "Montanhas e Rios"] },
     { parents: "Nüwa (barro amarelo)", children: ["A humanidade"] },
-    { parents: "Os Três Augustos", children: ["Fuxi", "Nüwa", "Shennong"] },
-    { parents: "Os Cinco Imperadores", children: ["Huangdi", "Zhuanxu", "Ku", "Yao", "Shun"] },
+    { parents: "Huangdi (Imperador Amarelo)", children: ["Changyi", "Shaohao"] },
+    { parents: "Changyi", children: ["Zhuanxu"] },
+    { parents: "Di Ku", children: ["Yao"] },
     { parents: "Di Jun & Xihe", children: ["Os Dez Sóis"] },
     { parents: "Di Jun & Changxi", children: ["As Doze Luas"] },
     { parents: "Yandi (Imperador Flamejante)", children: ["Jingwei"] },
+    { parents: "Zhuanxu", children: ["Gun"] },
     { parents: "Gun", children: ["Yu, o Grande"] },
-    { parents: "Corte do Imperador de Jade", children: ["Rainha Mãe do Oeste", "Erlang Shen", "Nezha", "Os Reis Dragões"] },
   ],
   stories: [
     {

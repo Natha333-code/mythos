@@ -19,7 +19,7 @@ window.MYTHOS_DATA.mythologies.egyptian = {
     { parents: "Geb & Nut", children: ["Osíris", "Ísis", "Set", "Néftis", "Hórus, o Velho"] },
     { parents: "Osíris & Ísis", children: ["Hórus"] },
     { parents: "Osíris & Néftis", children: ["Anúbis"] },
-    { parents: "Rá (o Olho de Rá)", children: ["Hathor", "Sekhmet", "Ma'at"] },
+    { parents: "Rá", children: ["Hathor", "Sekhmet", "Ma'at"] },
     { parents: "Ptah & Sekhmet", children: ["Nefertum"] },
     { parents: "Amon & Mut", children: ["Khonsu"] },
   ],
@@ -59,9 +59,9 @@ window.MYTHOS_DATA.mythologies.egyptian = {
       hook: "Proibida de dar à luz em qualquer dia do ano, a deusa do céu recebe ajuda de uma aposta com a Lua.",
       tags: ["Astúcia", "Tempo", "Nascimento"],
       body: [
-        "Segundo o relato preservado por Plutarco, Rá descobriu que Nut, a deusa do céu, esperava filhos de Geb, e, temendo que um deles o destronasse, decretou que ela não poderia dar à luz em nenhum dia de nenhum mês do ano. O ano tinha então 360 dias, e todos estavam proibidos.",
-        "Thoth, o deus da sabedoria, que amava Nut, encontrou uma saída: desafiou Khonsu, a Lua, para uma partida de senet e, rodada após rodada, ganhou pequenas porções de sua luz. Somadas, elas formaram cinco dias novos, que não pertenciam a nenhum mês e, portanto, escapavam ao decreto de Rá.",
-        "Em cada um desses dias nasceu um filho de Nut: Osíris, Hórus, o Velho, Set, Ísis e Néftis. Os egípcios mantinham esses cinco dias epagômenos ao fim do calendário como festas de aniversário dos deuses — e, desde então, a Lua já não brilha inteira todas as noites.",
+        "Segundo o relato preservado por Plutarco, o deus Sol descobriu que Nut, a deusa do céu, havia se unido em segredo a Geb e, furioso, amaldiçoou-a: ela não poderia dar à luz em nenhum dia de nenhum mês do ano. O ano tinha então 360 dias, e todos estavam proibidos.",
+        "Thoth, o deus da sabedoria, que amava Nut, encontrou uma saída: desafiou a Lua (Selene, em Plutarco; associada a Khonsu em recontos modernos) para uma partida de tabuleiro e, rodada após rodada, ganhou pequenas porções de sua luz. Somadas, elas formaram cinco dias novos, que não pertenciam a nenhum mês e, portanto, escapavam ao decreto de Rá.",
+        "Em cada um desses dias nasceu um filho de Nut: Osíris, Hórus, o Velho, Set, Ísis e Néftis. Os egípcios mantinham esses cinco dias epagômenos ao fim do calendário como festas de aniversário dos deuses. Em recontos posteriores, acrescenta-se que, desde então, a Lua já não brilha inteira todas as noites.",
       ],
     },
     {

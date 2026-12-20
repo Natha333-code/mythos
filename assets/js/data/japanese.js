@@ -92,7 +92,7 @@ window.MYTHOS_DATA.mythologies.japanese = {
       body: [
         "Banido do céu, Susanoo desceu à região de Izumo e encontrou um casal de idosos chorando ao lado da filha, Kushinada-hime. Eles tinham tido oito filhas, e a cada ano Yamata no Orochi, uma serpente com oito cabeças e oito caudas, tão grande que cobria oito vales e oito colinas, vinha devorar uma delas. Agora era a vez da última.",
         "Susanoo prometeu matar o monstro em troca da mão da moça. Transformou-a num pente, que prendeu ao próprio cabelo, e mandou preparar um saquê oito vezes refinado, que foi colocado em oito tonéis, cada um atrás de um portão numa cerca.",
-        "A serpente chegou, enfiou cada cabeça num tonel, bebeu tudo e adormeceu embriagada. Susanoo a retalhou com a espada. Ao cortar a cauda do meio, sua lâmina lascou: dentro dela havia outra espada, a Kusanagi-no-Tsurugi. Susanoo a ofereceu a Amaterasu como reconciliação, e ela se tornou o segundo dos três tesouros imperiais.",
+        "A serpente chegou, enfiou cada cabeça num tonel, bebeu tudo e adormeceu embriagada. Susanoo a retalhou com a espada. Ao cortar a cauda do meio, sua lâmina lascou: dentro dela havia outra espada, a Ame-no-Murakumo-no-Tsurugi, mais tarde chamada Kusanagi. Susanoo a ofereceu a Amaterasu como reconciliação, e ela se tornou o segundo dos três tesouros imperiais.",
       ],
     },
     {
