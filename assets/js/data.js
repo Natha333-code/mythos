@@ -536,24 +536,7 @@ window.MYTHOS_DATA = {
         },
       ],
     },
-
-    // ======================================================================
-    // "EM BREVE" — fichas básicas
-    // ======================================================================
-    mesoamerican: {
-      code: "MA", name: "Mesoamericana", region: "Povos Maia e Asteca", era: "c. 2000 a.C. – 1521 d.C.",
-      color: "var(--c-mesoam)", lat: 19.4, lon: -99.1, complete: false,
-      tagline: "Sóis que nascem e morrem para sustentar o mundo",
-      supreme: { name: "Quetzalcóatl / Kukulkán", note: "a serpente emplumada, associada à criação e ao saber" },
-      creationTheme: "O mundo atual é a era do 'Quinto Sol', erguida após a destruição de quatro eras anteriores.",
-      afterlife: "O destino da alma depende do tipo de morte, não da conduta em vida.",
-      summary: "Civilizações que acreditavam viver na era de um 'quinto sol', mantido em movimento por rituais e sacrifícios, sob deuses-serpente emplumados e senhores da noite.",
-      deities: [
-        { name: "Quetzalcóatl / Kukulkán", role: "a serpente emplumada, deus do vento e do saber" },
-        { name: "Tezcatlipoca", role: "o espelho fumegante, senhor do destino e da noite" },
-        { name: "Huitzilopochtli", role: "deus asteca da guerra e do sol" },
-      ],
-    },
+    // Demais mitologias: assets/js/data/<slug>.js
   },
 
   glossary: [
