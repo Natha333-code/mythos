@@ -9,7 +9,7 @@ const vm = require("vm");
 
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-const srcs = [...html.matchAll(/<script\s+src="(assets\/js\/data[^"]*\.js)"/g)].map((m) => m[1]);
+const srcs = [...html.matchAll(/<script\s+src="(assets\/js\/(?:data[^"]*|icons)\.js)"/g)].map((m) => m[1]);
 
 const errors = [];
 const err = (scope, msg) => errors.push(`[${scope}] ${msg}`);
@@ -108,6 +108,22 @@ if (!D) {
       seenRef.add(k);
     });
   });
+
+  const ICONS = ctx.window.MYTHOS_ICONS || {};
+  const PT = D.pantheon || {};
+  for (const slug of D.order) {
+    const p = PT[slug];
+    const scope = `pantheon:${slug}`;
+    if (!p) { err(scope, "panteão ilustrado ausente"); continue; }
+    if (!ICONS[p.emblem]) err(scope, `emblema inexistente: ${p.emblem}`);
+    if (!nonEmpty(p.emblemNote)) err(scope, "emblemNote ausente");
+    const ds = p.deities || [];
+    if (ds.length < 4 || ds.length > 6) err(scope, `${ds.length} divindades (esperado 4–6)`);
+    ds.forEach((d) => {
+      for (const f of ["name", "role", "symbol"]) if (!nonEmpty(d[f])) err(scope, `${d.name || "?"}: ${f} ausente`);
+      if (!ICONS[d.icon]) err(scope, `${d.name}: ícone inexistente "${d.icon}"`);
+    });
+  }
 
   const terms = new Set();
   D.glossary.forEach((t) => {

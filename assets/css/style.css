@@ -682,6 +682,36 @@ main { flex: 1; }
 .ar-chip:hover { border-color: var(--myth-color, var(--accent)); }
 
 /* ==========================================================================
+   Emblems
+   ========================================================================== */
+.trad-card { position: relative; }
+.trad-emblem {
+  position: absolute; top: 16px; right: 16px; width: 40px; height: 40px;
+  color: var(--card-color); opacity: .55; transition: opacity .25s, transform .25s;
+}
+.trad-card:hover .trad-emblem { opacity: 1; transform: rotate(-6deg) scale(1.06); }
+.trad-emblem svg { width: 100%; height: 100%; }
+
+.detail-header { position: relative; }
+.detail-emblem {
+  position: absolute; top: 12px; right: 28px; width: 150px; height: 150px;
+  color: var(--myth-color); opacity: .22; pointer-events: auto;
+}
+.detail-emblem svg { width: 100%; height: 100%; stroke-width: 1.1; }
+
+.deity-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 8px; }
+.deity-card {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.015); transition: border-color .2s;
+}
+.deity-card:hover { border-color: var(--myth-color); }
+.deity-icon { flex-shrink: 0; width: 52px; height: 52px; color: var(--myth-color); }
+.deity-card h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 2px; }
+.deity-role { margin: 0 0 6px; font-size: 14px; color: var(--text-secondary); }
+.deity-symbol { margin: 0; font-size: 12.5px; color: var(--text-muted); }
+
+/* ==========================================================================
    Responsive
    ========================================================================== */
 @media (max-width: 860px) {
@@ -709,6 +739,8 @@ main { flex: 1; }
   .ar-groups { grid-template-columns: 1fr; }
   .ar-row { grid-template-columns: 150px repeat(10, 1fr); }
   .ar-grid { min-width: 600px; }
+  .detail-emblem { width: 90px; height: 90px; right: 16px; }
+  .deity-cards { grid-template-columns: 1fr; }
 }
 
 /* fade-in on route change */

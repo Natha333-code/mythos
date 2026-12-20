@@ -17,6 +17,7 @@
       return `
         <a class="trad-card" href="#/mitologia/${slug}" style="--card-color:${m.color}">
           ${!m.complete ? '<span class="soon-badge">Em breve</span>' : ""}
+          <span class="trad-emblem">${mythosIcon(DATA.pantheon[slug].emblem)}</span>
           <div class="trad-badge">${m.code}</div>
           <h3>${esc(m.name)}</h3>
           <div class="trad-region">${esc(m.region)}</div>
@@ -66,6 +67,24 @@
     if (!m) return renderNotFound();
 
     let genealogyHtml, storiesHtml;
+
+    const pt = DATA.pantheon[slug];
+    const deitiesHtml = pt ? `
+        <div class="detail-section" style="--myth-color:${m.color}">
+          <h2>Divindades principais</h2>
+          <div class="deity-cards">
+            ${pt.deities.map((d) => `
+              <div class="deity-card">
+                ${mythosIcon(d.icon, "deity-icon")}
+                <div>
+                  <h3>${esc(d.name)}</h3>
+                  <p class="deity-role">${esc(d.role)}</p>
+                  <p class="deity-symbol">Símbolo: ${esc(d.symbol)}</p>
+                </div>
+              </div>`).join("")}
+          </div>
+        </div>
+        <div class="divider"><hr></div>` : "";
 
     if (m.complete) {
       genealogyHtml = `
@@ -117,6 +136,7 @@
     app.innerHTML = `
       <div class="breadcrumb page-enter"><a href="#/">Mapa</a> / ${esc(m.name)}</div>
       <div class="detail-header" style="--myth-color:${m.color}">
+        ${pt ? `<span class="detail-emblem" title="${esc(pt.emblemNote)}">${mythosIcon(pt.emblem)}</span>` : ""}
         <div class="detail-badge-row">
           <div class="detail-badge">${m.code}</div>
           <div class="detail-meta"><b>${esc(m.region)}</b> · ${esc(m.era)}</div>
@@ -126,6 +146,7 @@
         <p class="detail-summary">${esc(m.summary)}</p>
       </div>
       <div class="divider"><hr></div>
+      ${deitiesHtml}
       ${genealogyHtml}
       ${storiesHtml}
       <div class="detail-actions" style="--myth-color:${m.color}">
