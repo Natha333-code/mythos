@@ -554,20 +554,6 @@ window.MYTHOS_DATA = {
         { name: "Lugh", role: "deus multifacetado, mestre de todas as artes" },
       ],
     },
-    japanese: {
-      code: "JA", name: "Japonesa", region: "Japão", era: "Registrada no Kojiki e Nihon Shoki, 712–720 d.C.",
-      color: "var(--c-japan)", lat: 36.2, lon: 138.3, complete: false,
-      tagline: "Espíritos que habitam cada pedra, rio e floresta",
-      supreme: { name: "Amaterasu", note: "deusa do sol, ancestral da linhagem imperial" },
-      creationTheme: "Izanagi e Izanami criam as ilhas do Japão mexendo o oceano primordial com uma lança.",
-      afterlife: "Yomi, o reino sombrio subterrâneo dos mortos.",
-      summary: "A tradição xintoísta povoa o mundo de kami — espíritos e divindades presentes na natureza — enquanto mitos de origem explicam o nascimento das ilhas japonesas.",
-      deities: [
-        { name: "Amaterasu", role: "deusa do sol, ancestral da linhagem imperial" },
-        { name: "Susanoo", role: "deus das tempestades e do mar" },
-        { name: "Izanagi e Izanami", role: "casal criador das ilhas do Japão" },
-      ],
-    },
     chinese: {
       code: "CH", name: "Chinesa", region: "China", era: "Mitos transmitidos desde c. 1600 a.C.",
       color: "var(--c-china)", lat: 35.0, lon: 103.0, complete: false,
