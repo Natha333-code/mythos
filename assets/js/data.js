@@ -540,20 +540,6 @@ window.MYTHOS_DATA = {
     // ======================================================================
     // "EM BREVE" — fichas básicas
     // ======================================================================
-    egyptian: {
-      code: "EG", name: "Egípcia", region: "Egito Antigo", era: "c. 3100 a.C. – 30 a.C.",
-      color: "var(--c-egypt)", lat: 30.0, lon: 31.2, complete: false,
-      tagline: "Ordem cósmica sob o olhar do sol",
-      supreme: { name: "Rá", note: "deus do sol, viaja pelo céu em sua barca solar" },
-      creationTheme: "O mundo emerge das águas primordiais de Nun, com o surgimento da primeira colina.",
-      afterlife: "Julgamento perante Osíris: o coração é pesado contra a pena de Ma'at.",
-      summary: "Ao longo do Nilo, deuses com cabeça de animal mantêm o equilíbrio entre a ordem (Ma'at) e o caos, enquanto os faraós governam como intermediários entre os mundos dos vivos, dos deuses e dos mortos.",
-      deities: [
-        { name: "Rá", role: "deus do sol, viaja pelo céu em sua barca solar" },
-        { name: "Osíris", role: "senhor dos mortos e do renascimento" },
-        { name: "Ísis", role: "deusa da magia e da maternidade" },
-      ],
-    },
     celtic: {
       code: "CE", name: "Celta", region: "Irlanda, Escócia, Gales e Bretanha", era: "Tradição oral, registrada a partir do séc. VIII d.C.",
       color: "var(--c-celtic)", lat: 53.3, lon: -7.9, complete: false,
