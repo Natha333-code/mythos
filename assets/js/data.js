@@ -554,20 +554,6 @@ window.MYTHOS_DATA = {
         { name: "Lugh", role: "deus multifacetado, mestre de todas as artes" },
       ],
     },
-    hindu: {
-      code: "HI", name: "Hindu / Védica", region: "Subcontinente Indiano", era: "c. 1500 a.C. até hoje",
-      color: "var(--c-hindu)", lat: 22.0, lon: 79.0, complete: false,
-      tagline: "O ciclo eterno de criação, preservação e destruição",
-      supreme: { name: "Brahma, Vishnu e Shiva", note: "a Trimurti — criação, preservação e destruição" },
-      creationTheme: "O universo se expande e se recolhe em ciclos cósmicos infinitos (kalpas).",
-      afterlife: "Samsara — o ciclo de nascimento, morte e renascimento, até a libertação (moksha).",
-      summary: "Dos hinos védicos aos grandes épicos, uma cosmologia vastíssima onde deuses, avatares e forças cósmicas giram em ciclos infinitos de tempo.",
-      deities: [
-        { name: "Brahma", role: "o criador do universo" },
-        { name: "Vishnu", role: "o preservador, encarna-se em avatares como Rama e Krishna" },
-        { name: "Shiva", role: "o destruidor e transformador" },
-      ],
-    },
     japanese: {
       code: "JA", name: "Japonesa", region: "Japão", era: "Registrada no Kojiki e Nihon Shoki, 712–720 d.C.",
       color: "var(--c-japan)", lat: 36.2, lon: 138.3, complete: false,
