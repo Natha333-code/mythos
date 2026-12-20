@@ -27,7 +27,7 @@ window.MYTHOS_DATA.pantheon = {
   norse: {
     emblem: "yggdrasil", emblemNote: "Yggdrasil, a árvore que liga os nove mundos",
     deities: [
-      { name: "Odin", role: "pai de todos, deus da sabedoria, da poesia e da guerra", symbol: "a lança Gungnir, que nunca erra o alvo", icon: "lanca-runas" },
+      { name: "Odin", role: "pai de todos, deus da sabedoria, da poesia e da guerra", symbol: "a lança Gungnir, que segundo Snorri nunca se detém no golpe", icon: "lanca-runas" },
       { name: "Thor", role: "deus do trovão e protetor de Midgard", symbol: "o martelo Mjölnir, que sempre volta à sua mão", icon: "mjolnir" },
       { name: "Freyja", role: "deusa do amor, da fertilidade e da magia", symbol: "o colar Brísingamen, forjado por quatro anões", icon: "colar" },
       { name: "Tyr", role: "deus da guerra e da justiça", symbol: "a runa Tiwaz (ᛏ), que leva o seu nome", icon: "tiwaz" },
@@ -52,7 +52,7 @@ window.MYTHOS_DATA.pantheon = {
       { name: "Dagda", role: "o 'deus bom', pai dos Tuatha Dé Danann", symbol: "o caldeirão do qual ninguém saía com fome", icon: "caldeirao" },
       { name: "Lugh", role: "mestre de todas as artes", symbol: "a lança que garantia a vitória, um dos quatro tesouros", icon: "lanca" },
       { name: "Morrígan", role: "deusa da guerra, do destino e da soberania", symbol: "o corvo, forma em que aparece nos campos de batalha", icon: "corvo" },
-      { name: "Brigid", role: "deusa da poesia, da cura e da forja", symbol: "a cruz de Brígida, trançada com juncos no início da primavera", icon: "cruz-brigid" },
+      { name: "Brigid", role: "deusa da poesia, da cura e da forja", symbol: "a cruz de Brígida, trançada com juncos no início da primavera — costume ligado à santa homônima, que muitos veem como herdeira da deusa", icon: "cruz-brigid" },
       { name: "Manannán mac Lir", role: "senhor do mar e guardião do Outro Mundo", symbol: "as ondas, que ele cavalga como se fossem planícies", icon: "ondas" },
     ],
   },
@@ -73,8 +73,8 @@ window.MYTHOS_DATA.pantheon = {
     deities: [
       { name: "Amaterasu", role: "deusa do sol", symbol: "o espelho Yata-no-Kagami, que a atraiu para fora da caverna", icon: "espelho" },
       { name: "Susanoo", role: "deus das tempestades e do mar", symbol: "a espada encontrada na cauda de Yamata no Orochi", icon: "espada" },
-      { name: "Tsukuyomi", role: "deus da lua", symbol: "a lua crescente", icon: "lua-crescente" },
-      { name: "Izanagi e Izanami", role: "casal criador das ilhas do Japão", symbol: "a lança celeste Ame-no-Nuboko, de onde pingaram as primeiras ilhas", icon: "lanca-joias" },
+      { name: "Tsukuyomi", role: "deus da lua", symbol: "a própria lua — as fontes antigas não lhe dão um atributo fixo", icon: "lua-crescente" },
+      { name: "Izanagi e Izanami", role: "casal criador das ilhas do Japão", symbol: "a lança celeste Ame-no-Nuboko, de cuja ponta pingou a primeira ilha, Onogoro", icon: "lanca-joias" },
       { name: "Ninigi", role: "neto de Amaterasu, ancestral dos imperadores", symbol: "a joia Yasakani-no-Magatama, um dos três tesouros imperiais", icon: "magatama" },
     ],
   },
@@ -85,7 +85,7 @@ window.MYTHOS_DATA.pantheon = {
       { name: "Pangu", role: "gigante primordial", symbol: "o machado com que, em representações tardias, separa o céu da terra", icon: "machado" },
       { name: "Nüwa", role: "criadora da humanidade e reparadora do céu", symbol: "o compasso, que segura nos relevos da dinastia Han", icon: "compasso" },
       { name: "Fuxi", role: "primeiro dos soberanos lendários", symbol: "os trigramas (bagua) que ele teria criado", icon: "trigramas" },
-      { name: "Imperador de Jade", role: "governante supremo da corte celestial", symbol: "o disco de jade (bi), antigo símbolo do céu", icon: "disco-bi" },
+      { name: "Imperador de Jade", role: "governante supremo da corte celestial", symbol: "o hu, tábua cerimonial que segura nas imagens, como um imperador em audiência", icon: "hu" },
       { name: "Hou Yi", role: "o arqueiro que derrubou nove sóis", symbol: "o arco vermelho dado por Di Jun", icon: "arco" },
     ],
   },

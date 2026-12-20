@@ -4,13 +4,23 @@
 
   const GROUPS = ["myth", "deity", "story", "archetype", "glossary"];
 
-  // Minúsculas e sem acentos. Mantém o comprimento do texto (NFC → 1 caractere por letra),
-  // para que as posições encontradas valham também no texto original.
-  function norm(s) {
-    return String(s).normalize("NFC").split("")
-      .map((c) => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().charAt(0) || c)
-      .join("");
+  // Minúsculas, sem acentos, e letras nórdicas/latinas especiais desdobradas (æ→ae, þ→th, ð→d, ø→o…).
+  // `fold` devolve também, para cada caractere normalizado, a posição dele no texto original,
+  // para que o destaque caia no lugar certo mesmo quando o comprimento muda.
+  const SPECIAL = { "æ": "ae", "œ": "oe", "ø": "o", "ð": "d", "þ": "th", "ß": "ss", "ł": "l", "đ": "d", "ı": "i" };
+  function fold(s) {
+    const src = String(s).normalize("NFC");
+    let n = "";
+    const map = [];
+    for (let i = 0; i < src.length; i++) {
+      const lower = src[i].toLowerCase();
+      const f = SPECIAL[lower] || lower.normalize("NFD").replace(/[\u0300-\u036f]/g, "") || lower;
+      for (const ch of f) { n += ch; map.push(i); }
+    }
+    map.push(src.length);
+    return { src, n, map };
   }
+  const norm = (s) => fold(s).n;
 
   const isWordChar = (c) => /[a-z0-9]/.test(c || "");
 
@@ -66,33 +76,34 @@
 
   // Escapa o texto e envolve em <mark> cada ocorrência (início de palavra) dos termos.
   function highlight(text, terms) {
-    const n = norm(text);
+    const { src, n, map } = fold(text);
     const ranges = [];
-    terms.forEach((t) => positions(n, t).forEach((p) => ranges.push([p, p + t.length])));
+    terms.forEach((t) => positions(n, t).forEach((p) => ranges.push([map[p], map[p + t.length - 1] + 1])));
     ranges.sort((a, b) => a[0] - b[0]);
     let out = "", at = 0;
     ranges.forEach(([a, b]) => {
       if (a < at) return;
-      out += esc(text.slice(at, a)) + "<mark>" + esc(text.slice(a, b)) + "</mark>";
+      out += esc(src.slice(at, a)) + "<mark>" + esc(src.slice(a, b)) + "</mark>";
       at = b;
     });
-    return out + esc(text.slice(at));
+    return out + esc(src.slice(at));
   }
 
   function snippet(entry, terms) {
     const RADIUS = 70;
     const body = entry.fields.filter((f) => !f.title);
     const hit = body.find((f) => terms.some((t) => positions(f.n, t).length)) || body[0] || entry.fields[0];
-    let text = hit.text;
+    const { src, map } = fold(hit.text);
+    let text = src;
     if (text.length > RADIUS * 2) {
       const first = Math.min(...terms.map((t) => positions(hit.n, t)[0]).filter((p) => p !== undefined), Infinity);
-      const center = first === Infinity ? 0 : first;
+      const center = first === Infinity ? 0 : map[first];
       let start = Math.max(0, center - RADIUS);
       let end = Math.min(text.length, start + RADIUS * 2);
       start = Math.max(0, end - RADIUS * 2);
       if (start > 0) start = text.indexOf(" ", start) + 1 || start;
       if (end < text.length) end = text.lastIndexOf(" ", end) > start ? text.lastIndexOf(" ", end) : end;
-      text = (start > 0 ? "… " : "") + text.slice(start, end).trim() + (end < hit.text.length ? " …" : "");
+      text = (start > 0 ? "… " : "") + text.slice(start, end).trim() + (end < src.length ? " …" : "");
     }
     return highlight(text, terms);
   }

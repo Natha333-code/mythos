@@ -6,7 +6,7 @@ window.MYTHOS_DATA.timeline = {
     span: { from: -1600, to: 392, fromLabel: "c. 1600 a.C. (Grécia micênica)", toLabel: "392 d.C. (proibição dos cultos pagãos)" },
     events: [
       { year: -1400, when: "c. 1400–1200 a.C.", text: "Tábuas micênicas em Linear B já citam Zeus, Hera e Poseidon." },
-      { year: -750, when: "c. 750 a.C.", text: "Os poemas homéricos, Ilíada e Odisseia, ganham forma.", story: "aquiles-e-a-guerra-de-troia" },
+      { year: -750, when: "c. 750 a.C.", text: "Os poemas homéricos, Ilíada e Odisseia, ganham forma." },
       { year: -700, when: "c. 700 a.C.", text: "Hesíodo compõe a Teogonia e Os Trabalhos e os Dias.", story: "prometeu-rouba-o-fogo" },
       { year: -429, when: "c. 429 a.C.", text: "Sófocles leva Édipo Rei ao teatro de Atenas.", story: "edipo" },
       { year: 8, when: "c. 8 d.C.", text: "Ovídio conclui as Metamorfoses, que levam os mitos gregos a Roma.", story: "narciso-e-eco" },
@@ -15,7 +15,7 @@ window.MYTHOS_DATA.timeline = {
   },
 
   mesopotamian: {
-    span: { from: -3500, to: 75, fromLabel: "c. 3500 a.C. (cidades sumérias)", toLabel: "c. 75 d.C. (últimos textos cuneiformes)" },
+    span: { from: -3500, to: 80, fromLabel: "c. 3500 a.C. (cidades sumérias)", toLabel: "c. 80 d.C. (últimos textos cuneiformes)" },
     events: [
       { year: -3200, when: "c. 3200 a.C.", text: "A escrita cuneiforme surge em Uruk." },
       { year: -2334, when: "c. 2334 a.C.", text: "Sargão funda o Império Acádio.", story: "sargao-de-acadia" },
@@ -23,7 +23,7 @@ window.MYTHOS_DATA.timeline = {
       { year: -2000, when: "c. 2100–2000 a.C.", text: "Primeiros poemas sumérios sobre Gilgamesh.", story: "epopeia-de-gilgamesh" },
       { year: -1700, when: "c. 1700 a.C.", text: "O poema de Atrahasis registra o dilúvio.", story: "o-diluvio" },
       { year: -1100, when: "c. séc. XII a.C.", text: "O Enuma Elish exalta Marduk como rei dos deuses.", story: "enuma-elish" },
-      { year: 75, when: "c. 75 d.C.", text: "Último texto cuneiforme datado que se conhece." },
+      { year: 80, when: "c. 79–80 d.C.", text: "Último texto cuneiforme datado que se conhece, um almanaque astronômico de Uruk." },
     ],
   },
 
@@ -45,7 +45,7 @@ window.MYTHOS_DATA.timeline = {
       { year: -2400, when: "c. 2400 a.C.", text: "Os Textos das Pirâmides, os escritos religiosos mais antigos do Egito.", story: "a-colina-primordial" },
       { year: -1900, when: "c. 1900 a.C.", text: "O Conto do Náufrago é escrito no Império Médio.", story: "o-conto-do-naufrago" },
       { year: -1550, when: "c. 1550 a.C.", text: "O Livro dos Mortos se difunde no Império Novo.", story: "a-pesagem-do-coracao" },
-      { year: -1160, when: "c. 1160 a.C.", text: "Um papiro registra a disputa entre Hórus e Set.", story: "horus-contra-set" },
+      { year: -1150, when: "c. 1150 a.C.", text: "Um papiro do reinado de Ramsés V registra a disputa entre Hórus e Set.", story: "horus-contra-set" },
       { year: -700, when: "c. 700 a.C.", text: "A Pedra de Shabaka preserva a teologia de Mênfis.", story: "ptah-cria-pela-palavra" },
       { year: 100, when: "c. 100 d.C.", text: "Plutarco escreve Sobre Ísis e Osíris.", story: "o-assassinato-de-osiris" },
       { year: 537, when: "c. 537 d.C.", text: "O templo de Ísis em Filas, último grande santuário, é fechado." },
@@ -106,7 +106,7 @@ window.MYTHOS_DATA.timeline = {
     events: [
       { year: 1100, when: "c. séc. XII–XV", text: "Apogeu de Ifé, com suas célebres cabeças de bronze e terracota.", story: "a-criacao-da-terra-em-ife" },
       { year: 1500, when: "c. séc. XIV–XVII", text: "Ascensão do Império de Oyó.", story: "xango-rei-de-oyo" },
-      { year: 1830, when: "c. 1830", text: "Fundação da Casa Branca do Engenho Velho, em Salvador, um dos terreiros de Candomblé mais antigos do Brasil.", story: "iemanja-e-o-rio" },
+      { year: 1830, when: "c. 1830", text: "Fundação da Casa Branca do Engenho Velho, em Salvador, um dos terreiros de Candomblé mais antigos do Brasil." },
       { year: 2005, when: "2005", text: "O Bosque Sagrado de Osun-Osogbo torna-se Patrimônio Mundial da UNESCO.", story: "oxum-e-o-conselho-dos-orixas" },
       { year: 2008, when: "2005/2008", text: "O sistema de adivinhação de Ifá é reconhecido como Patrimônio Imaterial da Humanidade.", story: "ori-a-escolha-da-cabeca" },
     ],
@@ -116,7 +116,7 @@ window.MYTHOS_DATA.timeline = {
     span: { from: -2000, to: 1521, fromLabel: "c. 2000 a.C. (primeiras aldeias agrícolas)", toLabel: "1521 (queda de Tenochtitlan)" },
     events: [
       { year: -1200, when: "c. 1200 a.C.", text: "Florescem os olmecas, a 'cultura-mãe' da Mesoamérica." },
-      { year: 100, when: "c. séc. I–II", text: "Teotihuacan ergue as Pirâmides do Sol e da Lua.", story: "nanahuatzin-e-tecciztecatl" },
+      { year: 100, when: "c. séc. I–III", text: "Teotihuacan ergue as Pirâmides do Sol e da Lua.", story: "nanahuatzin-e-tecciztecatl" },
       { year: 250, when: "c. 250–900", text: "Período Clássico maia." },
       { year: 950, when: "c. 950–1150", text: "Apogeu de Tula, capital lendária dos toltecas.", story: "a-queda-de-quetzalcoatl" },
       { year: 1325, when: "c. 1325", text: "Os mexicas fundam Tenochtitlan.", story: "a-fundacao-de-tenochtitlan" },

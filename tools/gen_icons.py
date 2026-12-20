@@ -82,7 +82,7 @@ I["torii"]='<path d="M6 12 q18 -6 36 0 M9 16.5 h30 M15 15 V43 M33 15 V43 M11 23 
 I["machado"]='<path d="M19 8 V44 M19 10 h5 c9 0 14 6 14 13 c-7 0 -11 -2 -14 -5 h-5"/>'
 I["compasso"]='<circle cx="24" cy="9" r="3"/><path d="M22.5 11.5 L12 42 M25.5 11.5 L36 42 M15 33 q9 5 18 0"/>'
 I["trigramas"]='<g stroke-width="3.4"><path d="M10 13 h28 M10 24 h11 M27 24 h11 M10 35 h28"/></g>'
-I["disco-bi"]='<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="6"/>'+dots(12,12,1.3)
+I["hu"]='<path d="M19.5 5 q4.5 -1.5 9 0 l2 36 q-6.5 2 -13 0 Z M24 9 v28 M21 13 h6 M21 33 h6"/>'
 I["arco"]='<path d="M15 5 c15 7 15 31 0 38 M15 5 V43 M7 24 H40 M40 24 l-5 -3 M40 24 l-5 3 M8 24 l-3 -3 M8 24 l-3 3 M11 24 l-3 -3 M11 24 l-3 3"/>'
 I["encruzilhada"]='<circle cx="24" cy="24" r="20"/><path d="M10 10 L38 38 M38 10 L10 38"/><circle cx="24" cy="24" r="4.5" fill="currentColor" stroke="none"/>'+dots(4,13,1.4,0)
 I["facao"]='<path d="M11 33 L33 10 c4 -3 8 1 5 5 L16 38 Z M16 38 l-7 7 M12 36 l4 4"/>'

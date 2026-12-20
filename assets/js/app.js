@@ -219,7 +219,8 @@
           <p class="glossary-def">${esc(g.def)}</p>
         </div>`).join("") : `<div class="glossary-empty">Nenhum termo encontrado para "${esc(filter)}".</div>`;
     }
-    const start = initial ? decodeURIComponent(initial) : "";
+    let start = "";
+    try { start = initial ? decodeURIComponent(initial) : ""; } catch (_) { start = initial; }
     input.value = start;
     paint(start);
     input.addEventListener("input", (e) => paint(e.target.value));
@@ -582,7 +583,9 @@
     return { ov, input: ov.querySelector("#search-input"), results: ov.querySelector("#search-results") };
   }
 
+  let searchLeftFrom = "";
   function openSearch() {
+    searchLeftFrom = location.hash || "#/";
     if (!searchIndex) searchIndex = window.MythosSearch.buildIndex(DATA);
     const { ov, input } = searchEls();
     ov.hidden = false;
@@ -597,6 +600,9 @@
     if (!ov || ov.hidden) return;
     ov.hidden = true;
     document.body.classList.remove("search-open");
+    // Se fechou sem navegar (Esc, clique fora), devolve o foco ao botão que abriu a busca.
+    const trigger = document.getElementById("search-trigger");
+    if (trigger && (location.hash || "#/") === searchLeftFrom) trigger.focus();
   }
 
   function paintSearch(q) {
@@ -612,11 +618,12 @@
       results.innerHTML = `<p class="search-hint">Nada encontrado para “${esc(q)}”.</p>`;
       return;
     }
+    let optId = 0;
     results.innerHTML = groups.map((g) => `
       <div class="search-group">
         <div class="search-group-title">${SEARCH_LABELS[g.type]}${g.total > g.items.length ? ` <span>${g.items.length} de ${g.total}</span>` : ""}</div>
         ${g.items.map((it) => `
-          <a class="search-item" role="option" href="${it.url}" style="--c:${it.color || "var(--accent)"}">
+          <a class="search-item" id="search-opt-${optId++}" role="option" href="${it.url}" style="--c:${it.color || "var(--accent)"}">
             <span class="search-item-title">${esc(it.title)} <small>${esc(it.sub)}</small></span>
             <span class="search-item-snippet">${it.snippet}</span>
           </a>`).join("")}
@@ -626,8 +633,13 @@
 
   function markActive() {
     const items = document.querySelectorAll("#search-results .search-item");
-    items.forEach((el, i) => el.classList.toggle("is-active", i === searchActive));
+    items.forEach((el, i) => {
+      el.classList.toggle("is-active", i === searchActive);
+      el.setAttribute("aria-selected", i === searchActive ? "true" : "false");
+    });
     const cur = items[searchActive];
+    const input = document.getElementById("search-input");
+    if (input) input.setAttribute("aria-activedescendant", cur ? cur.id : "");
     if (cur) cur.scrollIntoView({ block: "nearest" });
   }
 
@@ -642,7 +654,7 @@
     if (e.key === "Escape") { e.preventDefault(); closeSearch(); }
     else if (e.key === "ArrowDown" && items.length) { e.preventDefault(); searchActive = (searchActive + 1) % items.length; markActive(); }
     else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); searchActive = (searchActive - 1 + items.length) % items.length; markActive(); }
-    else if (e.key === "Enter" && items[searchActive]) { e.preventDefault(); location.hash = items[searchActive].getAttribute("href"); closeSearch(); }
+    else if (e.key === "Enter" && items[searchActive] && document.activeElement && document.activeElement.id === "search-input") { e.preventDefault(); location.hash = items[searchActive].getAttribute("href"); closeSearch(); }
   });
 
   document.addEventListener("click", (e) => {

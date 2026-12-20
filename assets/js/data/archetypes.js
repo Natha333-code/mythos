@@ -16,10 +16,10 @@ window.MYTHOS_DATA.archetypes = [
   {
     slug: "corpo-que-vira-mundo", name: "O Corpo que Vira Mundo",
     summary: "O mundo é feito do corpo de um ser primordial: ossos viram montanhas, sangue vira rios, olhos viram astros.",
-    contrast: "O corpo pode ser de um gigante morto com violência (Ymir, Tiamat, Tlaltecuhtli), de um ser oferecido em sacrifício (Purusha) ou de quem se esgota no trabalho (Pangu). Em todos, o mundo é feito de matéria que já foi viva.",
+    contrast: "O corpo pode ser de um ser primordial morto com violência (o gigante Ymir, o mar Tiamat, o monstro Tlaltecuhtli), de um ser oferecido em sacrifício (Purusha) ou de quem se esgota no trabalho (Pangu). Em todos, o mundo é feito de matéria que já foi viva.",
     refs: [
       { myth: "norse", story: "criacao-do-mundo", note: "Odin e os irmãos matam o gigante Ymir e moldam o mundo com seu corpo." },
-      { myth: "chinese", story: "pangu-separa-o-ceu-e-a-terra", note: "Pangu morre exausto e seu corpo vira montanhas, rios, sol e lua." },
+      { myth: "chinese", story: "pangu-separa-o-ceu-e-a-terra", note: "Pangu morre exausto e seu corpo vira vento, trovão, rios, sol e lua." },
       { myth: "hindu", story: "o-sacrificio-de-purusha", note: "O ser cósmico é oferecido em sacrifício; de cada parte nasce algo do mundo." },
       { myth: "mesopotamian", story: "enuma-elish", note: "Marduk parte o corpo de Tiamat em duas metades: o céu e a terra." },
       { myth: "mesoamerican", story: "tlaltecuhtli-e-a-criacao-da-terra", note: "Quetzalcóatl e Tezcatlipoca partem o monstro ao meio: uma metade vira céu, a outra, terra." },
@@ -43,7 +43,7 @@ window.MYTHOS_DATA.archetypes = [
   {
     slug: "descida-ao-submundo", name: "Descida ao Mundo dos Mortos",
     summary: "Um deus ou herói atravessa a fronteira da morte em vida — para resgatar alguém, buscar algo ou enfrentar seus senhores.",
-    contrast: "Quem desce busca algo — um amor, ossos, poder — e o preço é alto. Muitos voltam de mãos vazias (Orfeu, Izanagi); os mais astutos vencem a morte pela palavra (Savitri) ou pela trapaça (os Gêmeos Heróis).",
+    contrast: "Quem desce busca algo — um amor, ossos, poder — e o preço é alto. Muitos voltam de mãos vazias (Orfeu, Izanagi); outros saem transformados (Inanna, que precisa deixar um substituto) ou vencem os senhores da morte pela astúcia (os Gêmeos Heróis).",
     refs: [
       { myth: "greek", story: "orfeu-e-euridice", note: "Orfeu desce ao reino de Hades e comove os mortos com sua música." },
       { myth: "mesopotamian", story: "descida-de-inanna", note: "Inanna perde uma insígnia em cada um dos sete portões do submundo." },
@@ -53,8 +53,6 @@ window.MYTHOS_DATA.archetypes = [
       { myth: "mesoamerican", story: "os-gemeos-herois-em-xibalba", note: "Os gêmeos sobrevivem às casas de provas e vencem os senhores da morte." },
       { myth: "norse", story: "a-morte-de-baldur", note: "Uma missão ao reino de Hel tenta, em vão, trazer Baldur de volta." },
       { myth: "egyptian", story: "a-viagem-noturna-de-ra", note: "O próprio sol atravessa o Duat todas as noites." },
-      { myth: "celtic", story: "pwyll-e-o-rei-de-annwn", note: "Pwyll ocupa por um ano o lugar do rei do Outro Mundo." },
-      { myth: "hindu", story: "savitri-e-yama", note: "Savitri segue o deus da morte e negocia a vida do marido." },
     ],
   },
   {
@@ -75,7 +73,7 @@ window.MYTHOS_DATA.archetypes = [
   {
     slug: "eixo-do-mundo", name: "O Eixo do Mundo",
     summary: "Uma árvore, coluna ou montanha no centro do cosmos sustenta o céu e liga os diferentes mundos.",
-    contrast: "Pode ser uma árvore (Yggdrasil, a amoreira dos dez sóis), uma coluna (o monte Buzhou), um deus de pé (Shu) ou uma construção humana (o zigurate). Em todos os casos, é o que impede o céu de cair — e, quando se rompe, o mundo se desequilibra.",
+    contrast: "Pode ser uma árvore (Yggdrasil), uma coluna (o monte Buzhou), um deus de pé (Shu), um pilar ritual (o de Izanagi e Izanami) ou uma construção humana (o zigurate). Em vários casos, é o que sustenta o céu ou liga os mundos — e, quando se rompe, como o Buzhou, o mundo se desequilibra.",
     refs: [
       { myth: "norse", story: "yggdrasil-e-os-nove-mundos", note: "Um freixo colossal liga os nove mundos." },
       { myth: "chinese", story: "gonggong-derruba-o-monte-buzhou", note: "Um deus derruba a coluna que segurava o céu, e o mundo se inclina." },
@@ -170,7 +168,6 @@ window.MYTHOS_DATA.archetypes = [
     refs: [
       { myth: "celtic", story: "oisin-em-tir-na-nog", note: "Três anos em Tír na nÓg são trezentos na Irlanda." },
       { myth: "japanese", story: "urashima-taro", note: "Três dias no palácio do Rei Dragão são trezentos anos na aldeia." },
-      { myth: "celtic", story: "os-filhos-de-lir", note: "Ao fim de novecentos anos como cisnes, os irmãos encontram outro mundo." },
     ],
   },
   {

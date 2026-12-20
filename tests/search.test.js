@@ -64,3 +64,9 @@ test("trecho destaca o termo encontrado sem quebrar HTML", () => {
   assert.match(item.snippet, /<mark>visco<\/mark>/i);
   assert.doesNotMatch(item.snippet.replace(/<\/?mark>/g, ""), /[<>]/);
 });
+
+test("letras nórdicas (ð, æ, ø, þ, ö) são equivalentes às latinas", () => {
+  assert.ok(all(find("hodr")).some((r) => r.url === "#/mitologia/norse/a-morte-de-baldur"));
+  assert.ok(all(find("aesir")).some((r) => r.title === "Æsir"));
+  assert.ok(all(find("svadilfari")).length > 0);
+});
