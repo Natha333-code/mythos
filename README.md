@@ -10,6 +10,8 @@ Site interativo com um repositório das principais mitologias do mundo: panteõe
 - **Linha do tempo comparativa** — de 3500 a.C. até hoje, com o período de cada tradição e os marcos e fontes escritas, ligados às histórias.
 - **Mapa de arquétipos** — 14 temas (dilúvio, trapaceiro, descida ao submundo, corpo que vira mundo…) cruzados com as 10 tradições, com as histórias de cada versão.
 - **Emblemas em traço (SVG)** — 59 ícones desenhados no código: o atributo de cada divindade principal (raio de Zeus, Mjölnir, wedjat, oxé de Xangô…) e um emblema por tradição.
+- **Busca global** (`Ctrl+K` ou `/`) — tradições, divindades, histórias, arquétipos e glossário, sem diferença de acentos, com navegação por teclado.
+- **Links compartilháveis** — botão de compartilhar em cada história e título de aba por página.
 - **Glossário** com quase 100 termos, com busca, e **comparador** lado a lado entre quaisquer duas tradições.
 
 ## Stack
@@ -36,12 +38,14 @@ assets/
   js/globe.js       — globo 3D interativo (Three.js)
   js/background.js  — fundo generativo (SVG + canvas)
   js/icons.js       — biblioteca de emblemas SVG
+  js/search.js      — índice e ranking da busca global (sem DOM)
 ```
 
 ## Validando o conteúdo
 
 ```bash
-node tests/validate-data.js
+node tests/validate-data.js   # esquema de todo o conteúdo
+node --test tests/             # testes da busca
 ```
 
 Carrega os scripts de dados na ordem do `index.html` e confere o esquema de cada mitologia (campos, histórias, slugs únicos) e do glossário.

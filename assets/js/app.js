@@ -174,6 +174,10 @@
         <span class="eyebrow">${esc(m.name)}</span>
         <h1>${esc(s.title)}</h1>
         <div class="story-tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <button class="share-btn" data-share data-share-title="${esc(s.title)} · ${esc(m.name)}" data-share-text="${esc(s.hook)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8 L15.8 6.2 M8.2 13.2 L15.8 17.8"/></svg>
+          Compartilhar
+        </button>
         <div class="story-text">${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
         ${storyArchetypesHtml(mythSlug, storySlug)}
         <div class="story-nav">
@@ -185,7 +189,7 @@
   }
 
   // ----------------------------------------------------------- GLOSSARY
-  function renderGlossary() {
+  function renderGlossary(initial) {
     app.innerHTML = `
       <div class="page-head page-enter">
         <h1>Glossário</h1>
@@ -206,17 +210,18 @@
     }
 
     function paint(filter) {
-      const q = (filter || "").trim().toLowerCase();
-      const items = DATA.glossary.filter((g) =>
-        !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)
-      );
+      const norm = window.MythosSearch.norm;
+      const q = norm((filter || "").trim());
+      const items = DATA.glossary.filter((g) => !q || norm(g.term).includes(q) || norm(g.def).includes(q));
       list.innerHTML = items.length ? items.map((g) => `
         <div class="glossary-item">
           <p class="glossary-term" style="--term-color:${colorFor(g.myth)}">${esc(g.term)}</p>
           <p class="glossary-def">${esc(g.def)}</p>
         </div>`).join("") : `<div class="glossary-empty">Nenhum termo encontrado para "${esc(filter)}".</div>`;
     }
-    paint("");
+    const start = initial ? decodeURIComponent(initial) : "";
+    input.value = start;
+    paint(start);
     input.addEventListener("input", (e) => paint(e.target.value));
   }
 
@@ -504,6 +509,149 @@
       </div>`;
   }
 
+  // ------------------------------------------------------------ TÍTULOS
+  function pageTitle(parts) {
+    const SITE = "MYTHOS";
+    const m = parts[1] && DATA.mythologies[parts[1]];
+    if (!parts.length) return `${SITE} — Mitologias do Mundo`;
+    if (parts[0] === "mitologia" && m) {
+      const st = parts[2] && m.stories.find((x) => x.slug === parts[2]);
+      return st ? `${st.title} · ${m.name} — ${SITE}` : `Mitologia ${m.name} — ${SITE}`;
+    }
+    const a = parts[0] === "arquetipos" && parts[1] && DATA.archetypes.find((x) => x.slug === parts[1]);
+    if (a) return `${a.name} · Arquétipos — ${SITE}`;
+    const names = { glossario: "Glossário", comparar: "Comparar mitologias", "linha-do-tempo": "Linha do tempo", arquetipos: "Mapa de arquétipos" };
+    return names[parts[0]] ? `${names[parts[0]]} — ${SITE}` : SITE;
+  }
+
+  // -------------------------------------------------------- COMPARTILHAR
+  function toast(msg) {
+    let el = document.getElementById("toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status");
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-share]");
+    if (!btn) return;
+    const url = location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title: btn.dataset.shareTitle, text: btn.dataset.shareText, url }); } catch (_) { /* cancelado */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast("Link copiado");
+    } catch (_) {
+      toast(url);
+    }
+  });
+
+  // --------------------------------------------------------------- BUSCA
+  const SEARCH_LABELS = { myth: "Tradições", deity: "Divindades", story: "Histórias", archetype: "Arquétipos", glossary: "Glossário" };
+  let searchIndex = null;
+  let searchActive = 0;
+
+  function searchEls() {
+    let ov = document.getElementById("search-overlay");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "search-overlay"; ov.className = "search-overlay"; ov.hidden = true;
+      ov.innerHTML = `
+        <div class="search-box" role="dialog" aria-modal="true" aria-label="Buscar no MYTHOS">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+            <input id="search-input" type="search" autocomplete="off" spellcheck="false"
+              placeholder="Buscar deuses, histórias, temas, termos…" aria-controls="search-results">
+            <button class="search-close" data-search-close aria-label="Fechar">Esc</button>
+          </div>
+          <div class="search-results" id="search-results" role="listbox"></div>
+          <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> fechar</span></div>
+        </div>`;
+      document.body.appendChild(ov);
+      ov.addEventListener("click", (e) => { if (e.target === ov || e.target.closest("[data-search-close]")) closeSearch(); });
+      ov.querySelector("#search-input").addEventListener("input", (e) => paintSearch(e.target.value));
+    }
+    return { ov, input: ov.querySelector("#search-input"), results: ov.querySelector("#search-results") };
+  }
+
+  function openSearch() {
+    if (!searchIndex) searchIndex = window.MythosSearch.buildIndex(DATA);
+    const { ov, input } = searchEls();
+    ov.hidden = false;
+    document.body.classList.add("search-open");
+    input.select();
+    input.focus();
+    paintSearch(input.value);
+  }
+
+  function closeSearch() {
+    const ov = document.getElementById("search-overlay");
+    if (!ov || ov.hidden) return;
+    ov.hidden = true;
+    document.body.classList.remove("search-open");
+  }
+
+  function paintSearch(q) {
+    const { results } = searchEls();
+    searchActive = 0;
+    if (!q.trim()) {
+      const ideas = ["dilúvio", "Thor", "serpente", "Oxum", "submundo", "lua", "Quetzalcóatl"];
+      results.innerHTML = `<p class="search-hint">Experimente: ${ideas.map((i) => `<button class="search-idea" data-search-idea="${i}">${i}</button>`).join(" ")}</p>`;
+      return;
+    }
+    const groups = window.MythosSearch.search(searchIndex, q, 6);
+    if (!groups.length) {
+      results.innerHTML = `<p class="search-hint">Nada encontrado para “${esc(q)}”.</p>`;
+      return;
+    }
+    results.innerHTML = groups.map((g) => `
+      <div class="search-group">
+        <div class="search-group-title">${SEARCH_LABELS[g.type]}${g.total > g.items.length ? ` <span>${g.items.length} de ${g.total}</span>` : ""}</div>
+        ${g.items.map((it) => `
+          <a class="search-item" role="option" href="${it.url}" style="--c:${it.color || "var(--accent)"}">
+            <span class="search-item-title">${esc(it.title)} <small>${esc(it.sub)}</small></span>
+            <span class="search-item-snippet">${it.snippet}</span>
+          </a>`).join("")}
+      </div>`).join("");
+    markActive();
+  }
+
+  function markActive() {
+    const items = document.querySelectorAll("#search-results .search-item");
+    items.forEach((el, i) => el.classList.toggle("is-active", i === searchActive));
+    const cur = items[searchActive];
+    if (cur) cur.scrollIntoView({ block: "nearest" });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const ov = document.getElementById("search-overlay");
+    const open = ov && !ov.hidden;
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) || e.target.isContentEditable;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); open ? closeSearch() : openSearch(); return; }
+    if (!open && e.key === "/" && !typing) { e.preventDefault(); openSearch(); return; }
+    if (!open) return;
+    const items = document.querySelectorAll("#search-results .search-item");
+    if (e.key === "Escape") { e.preventDefault(); closeSearch(); }
+    else if (e.key === "ArrowDown" && items.length) { e.preventDefault(); searchActive = (searchActive + 1) % items.length; markActive(); }
+    else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); searchActive = (searchActive - 1 + items.length) % items.length; markActive(); }
+    else if (e.key === "Enter" && items[searchActive]) { e.preventDefault(); location.hash = items[searchActive].getAttribute("href"); closeSearch(); }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#search-trigger")) { openSearch(); return; }
+    const idea = e.target.closest("[data-search-idea]");
+    if (idea) { const { input } = searchEls(); input.value = idea.dataset.searchIdea; paintSearch(input.value); input.focus(); return; }
+    if (e.target.closest(".search-item")) closeSearch();
+  });
+
   // -------------------------------------------------------------- ROUTER
   function updateNav() {
     const hash = location.hash || "#/";
@@ -529,7 +677,7 @@
     } else if (parts[0] === "mitologia" && parts[1] && parts[2]) {
       renderStory(parts[1], parts[2]);
     } else if (parts[0] === "glossario") {
-      renderGlossary();
+      renderGlossary(parts[1]);
     } else if (parts[0] === "comparar") {
       renderCompare(parts[1], parts[2]);
     } else if (parts[0] === "linha-do-tempo") {
@@ -540,6 +688,7 @@
       renderNotFound();
     }
     updateNav();
+    document.title = pageTitle(parts);
     window.scrollTo(0, 0);
   }
 
