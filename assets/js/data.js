@@ -540,20 +540,6 @@ window.MYTHOS_DATA = {
     // ======================================================================
     // "EM BREVE" — fichas básicas
     // ======================================================================
-    african: {
-      code: "AF", name: "Africana (Yorubá)", region: "África Ocidental", era: "Tradição oral, praticada até hoje",
-      color: "var(--c-africa)", lat: 9.0, lon: 8.0, complete: false,
-      tagline: "Orixás que guiam o destino entre o céu e a terra",
-      supreme: { name: "Olodumare", note: "ser supremo, origem distante de toda a criação" },
-      creationTheme: "Obatalá recebe de Olodumare a missão de criar a terra firme sobre as águas primordiais.",
-      afterlife: "Reencontro com os ancestrais e possível reencarnação, mediados pelos orixás.",
-      summary: "Um panteão vívido de orixás — forças da natureza e da experiência humana — medeia entre os seres humanos e Olodumare, a fonte suprema e distante de toda a criação.",
-      deities: [
-        { name: "Olodumare", role: "ser supremo, origem de tudo o que existe" },
-        { name: "Xangô", role: "orixá do trovão, do fogo e da justiça" },
-        { name: "Oxum", role: "orixá dos rios, da beleza e do amor" },
-      ],
-    },
     mesoamerican: {
       code: "MA", name: "Mesoamericana", region: "Povos Maia e Asteca", era: "c. 2000 a.C. – 1521 d.C.",
       color: "var(--c-mesoam)", lat: 19.4, lon: -99.1, complete: false,
