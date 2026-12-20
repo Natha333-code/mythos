@@ -28,8 +28,17 @@ npx serve .
 index.html
 assets/
   css/style.css     — design system e layout
-  js/data.js        — conteúdo (mitologias, histórias, glossário)
+  js/data.js        — ordem das mitologias, glossário e mitologias originais
+  js/data/<slug>.js — uma mitologia por arquivo (carregado após data.js)
   js/app.js         — roteador e renderização das páginas
   js/globe.js       — globo 3D interativo (Three.js)
   js/background.js  — fundo generativo (SVG + canvas)
 ```
+
+## Validando o conteúdo
+
+```bash
+node tests/validate-data.js
+```
+
+Carrega os scripts de dados na ordem do `index.html` e confere o esquema de cada mitologia (campos, histórias, slugs únicos) e do glossário.

@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+/* Valida o conteúdo do MYTHOS: carrega os scripts de dados na ordem do index.html
+   e confere o esquema de cada mitologia e do glossário.
+   Uso: node tests/validate-data.js */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const root = path.join(__dirname, "..");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const srcs = [...html.matchAll(/<script\s+src="(assets\/js\/data[^"]*\.js)"/g)].map((m) => m[1]);
+
+const errors = [];
+const err = (scope, msg) => errors.push(`[${scope}] ${msg}`);
+
+if (srcs[0] !== "assets/js/data.js") err("index.html", "assets/js/data.js deve ser o primeiro script de dados");
+
+const ctx = vm.createContext({ window: {} });
+for (const src of srcs) {
+  try {
+    vm.runInContext(fs.readFileSync(path.join(root, src), "utf8"), ctx, { filename: src });
+  } catch (e) {
+    err(src, `falha ao executar: ${e.message}`);
+  }
+}
+
+const D = ctx.window.MYTHOS_DATA;
+if (!D) {
+  err("data", "window.MYTHOS_DATA não definido");
+} else {
+  const LEGACY = new Set(["greek", "mesopotamian", "norse"]);
+  const REQUIRED = ["code", "name", "region", "era", "color", "lat", "lon", "tagline", "creationTheme", "afterlife", "summary"];
+  const nonEmpty = (v) => typeof v === "number" || (typeof v === "string" && v.trim() !== "");
+
+  for (const slug of D.order) {
+    const m = D.mythologies[slug];
+    if (!m) { err(slug, "está em order mas não existe em mythologies"); continue; }
+    for (const f of REQUIRED) if (!nonEmpty(m[f])) err(slug, `campo obrigatório ausente: ${f}`);
+    if (!m.supreme || !nonEmpty(m.supreme.name) || !nonEmpty(m.supreme.note)) err(slug, "supreme.name/note ausente");
+    if (!m.complete && (!Array.isArray(m.deities) || m.deities.length < 3)) err(slug, "deities precisa de ao menos 3 entradas");
+    if (!m.complete) continue;
+
+    const legacy = LEGACY.has(slug);
+    const g = m.genealogy || [];
+    if (legacy ? g.length < 1 : g.length < 6 || g.length > 10) err(slug, `genealogy com ${g.length} linhas (esperado 6–10)`);
+    g.forEach((row, i) => {
+      if (!nonEmpty(row.parents) || !Array.isArray(row.children) || !row.children.length) err(slug, `genealogy[${i}] inválida`);
+    });
+
+    const st = m.stories || [];
+    if (legacy ? st.length < 1 : st.length < 12 || st.length > 15) err(slug, `${st.length} histórias (esperado 12–15)`);
+    const seen = new Set();
+    st.forEach((s, i) => {
+      const id = s.slug || `#${i}`;
+      if (!/^[a-z0-9-]+$/.test(s.slug || "")) err(slug, `slug inválido: ${id}`);
+      if (seen.has(s.slug)) err(slug, `slug duplicado: ${s.slug}`);
+      seen.add(s.slug);
+      if (!nonEmpty(s.title) || !nonEmpty(s.hook)) err(slug, `${id}: title/hook ausente`);
+      if (!Array.isArray(s.tags) || !s.tags.length) err(slug, `${id}: sem tags`);
+      if (!Array.isArray(s.body) || s.body.length !== 3 || !s.body.every(nonEmpty)) err(slug, `${id}: body deve ter 3 parágrafos`);
+    });
+  }
+  for (const key of Object.keys(D.mythologies)) if (!D.order.includes(key)) err(key, "existe em mythologies mas não está em order");
+
+  const terms = new Set();
+  D.glossary.forEach((t) => {
+    if (t.myth !== null && !D.mythologies[t.myth]) err("glossary", `${t.term}: myth inexistente "${t.myth}"`);
+    if (!nonEmpty(t.term) || !nonEmpty(t.def)) err("glossary", `termo incompleto: ${t.term}`);
+    const k = String(t.term).toLowerCase();
+    if (terms.has(k)) err("glossary", `termo duplicado: ${t.term}`);
+    terms.add(k);
+  });
+}
+
+if (errors.length) {
+  errors.forEach((e) => console.error(e));
+  console.error(`FALHOU: ${errors.length} erro(s)`);
+  process.exit(1);
+}
+const complete = D.order.filter((s) => D.mythologies[s].complete).length;
+console.log(`OK: ${D.order.length} mitologias, ${complete} completas, ${D.glossary.length} termos`);
