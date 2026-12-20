@@ -554,20 +554,6 @@ window.MYTHOS_DATA = {
         { name: "Lugh", role: "deus multifacetado, mestre de todas as artes" },
       ],
     },
-    chinese: {
-      code: "CH", name: "Chinesa", region: "China", era: "Mitos transmitidos desde c. 1600 a.C.",
-      color: "var(--c-china)", lat: 35.0, lon: 103.0, complete: false,
-      tagline: "Do caos primordial ao equilíbrio entre céu e terra",
-      supreme: { name: "Imperador de Jade", note: "governante supremo da corte celestial" },
-      creationTheme: "Pangu separa o céu da terra; de seu corpo morto nasce o mundo material.",
-      afterlife: "Diyu, um submundo com múltiplas cortes de julgamento conforme as ações em vida.",
-      summary: "Gigantes primordiais moldam o mundo, imperadores lendários ensinam as artes da civilização, e o equilíbrio entre yin e yang rege todas as coisas.",
-      deities: [
-        { name: "Pangu", role: "gigante primordial cujo corpo formou o mundo" },
-        { name: "Nüwa", role: "criadora da humanidade, reparadora do céu" },
-        { name: "Imperador de Jade", role: "governante supremo da corte celestial" },
-      ],
-    },
     african: {
       code: "AF", name: "Africana (Yorubá)", region: "África Ocidental", era: "Tradição oral, praticada até hoje",
       color: "var(--c-africa)", lat: 9.0, lon: 8.0, complete: false,
