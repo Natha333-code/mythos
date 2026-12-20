@@ -6,9 +6,8 @@ Site interativo com um repositório das principais mitologias do mundo: panteõe
 
 - **Globo 3D interativo** (Three.js) no lugar de um mapa estático — arraste para girar, `ctrl+scroll` para aproximar, clique num pino para abrir a mitologia.
 - **Fundo generativo** (SVG + canvas) com um motivo geométrico celeste e campo de estrelas, no lugar de uma imagem estática.
-- **Três mitologias completas** — Greco-Romana, Suméria/Mesopotâmica e Nórdica — com genealogia expandida, ~14–15 histórias cada e páginas de leitura individuais.
-- **Sete mitologias com selo "Em breve"** — Egípcia, Celta, Hindu/Védica, Japonesa, Chinesa, Africana (Yorubá) e Mesoamericana.
-- **Glossário** com busca e **comparador** lado a lado entre quaisquer duas tradições.
+- **Dez mitologias completas** — Greco-Romana, Suméria/Mesopotâmica, Nórdica, Egípcia, Hindu/Védica, Japonesa, Chinesa, Celta, Africana (Yorubá) e Mesoamericana — cada uma com panteão, 12–15 histórias e páginas de leitura individuais.
+- **Glossário** com quase 100 termos, com busca, e **comparador** lado a lado entre quaisquer duas tradições.
 
 ## Stack
 
