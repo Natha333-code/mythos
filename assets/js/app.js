@@ -154,6 +154,7 @@
         <h1>${esc(s.title)}</h1>
         <div class="story-tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <div class="story-text">${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+        ${storyArchetypesHtml(mythSlug, storySlug)}
         <div class="story-nav">
           <a href="#/mitologia/${mythSlug}">&larr; Todas as histórias</a>
           ${next ? `<a class="next" href="#/mitologia/${mythSlug}/${next.slug}">${esc(next.title)} &rarr;</a>` : `<a class="next" href="#/mitologia/${mythSlug}">Fim das histórias &rarr;</a>`}
@@ -380,6 +381,100 @@
     tlSelect(el.dataset.tlSelect, idx, true);
   });
 
+  // ---------------------------------------------------------- ARCHETYPES
+  const arBySlug = (slug) => DATA.archetypes.find((a) => a.slug === slug);
+  const arMyths = (a) => new Set(a.refs.map((r) => r.myth));
+
+  function storyArchetypesHtml(mythSlug, storySlug) {
+    const list = DATA.archetypes.filter((a) => a.refs.some((r) => r.myth === mythSlug && r.story === storySlug));
+    if (!list.length) return "";
+    return `
+      <div class="story-archetypes">
+        <span class="story-archetypes-label">Arquétipos — esta história tem parentes em outras tradições:</span>
+        ${list.map((a) => `<a class="ar-chip" href="#/arquetipos/${a.slug}">${esc(a.name)} <span>${arMyths(a).size} tradições</span></a>`).join("")}
+      </div>`;
+  }
+
+  function renderArchetypes(selected) {
+    const head = DATA.order.map((slug) => {
+      const m = DATA.mythologies[slug];
+      return `<div class="ar-col" style="--myth-color:${m.color}" title="${esc(m.name)}"><span class="tl-code">${m.code}</span></div>`;
+    }).join("");
+
+    const rows = DATA.archetypes.map((a) => {
+      const cells = DATA.order.map((slug) => {
+        const m = DATA.mythologies[slug];
+        const n = a.refs.filter((r) => r.myth === slug).length;
+        return n
+          ? `<button class="ar-cell has-dot" style="--myth-color:${m.color}" data-ar-select="${a.slug}" data-ar-myth="${slug}"
+               aria-label="${esc(a.name)} na mitologia ${esc(m.name)}: ${n} ${n > 1 ? "histórias" : "história"}"><i>${n}</i></button>`
+          : `<span class="ar-cell" aria-hidden="true"><i></i></span>`;
+      }).join("");
+      return `
+        <div class="ar-row" data-ar-row="${a.slug}">
+          <button class="ar-name" data-ar-select="${a.slug}">${esc(a.name)}<span>${arMyths(a).size} tradições</span></button>
+          ${cells}
+        </div>`;
+    }).join("");
+
+    app.innerHTML = `
+      <div class="page-head page-enter">
+        <h1>Mapa de arquétipos</h1>
+        <p>Histórias de povos que nunca se encontraram repetem as mesmas estruturas. Cada ponto mostra quantas histórias de uma tradição seguem aquele tema — clique para comparar as versões.</p>
+      </div>
+      <div class="tl-scroll">
+        <div class="ar-grid" role="grid">
+          <div class="ar-row ar-head"><div class="ar-name ar-name-spacer"></div>${head}</div>
+          ${rows}
+        </div>
+      </div>
+      <div class="tl-panel" id="ar-panel" aria-live="polite"></div>
+    `;
+    arSelect(arBySlug(selected) ? selected : null, null, false);
+  }
+
+  function arSelect(slug, mythSlug, scroll) {
+    const panel = document.getElementById("ar-panel");
+    if (!panel) return;
+    document.querySelectorAll(".ar-grid").forEach((g) => g.classList.toggle("has-selection", !!slug));
+    document.querySelectorAll("[data-ar-row]").forEach((r) => r.classList.toggle("is-selected", r.dataset.arRow === slug));
+    if (!slug) {
+      panel.innerHTML = `<p class="tl-panel-empty">Selecione um tema para ver as histórias de cada tradição.</p>`;
+      return;
+    }
+    const a = arBySlug(slug);
+    const groups = DATA.order.filter((s) => a.refs.some((r) => r.myth === s)).map((ms) => {
+      const m = DATA.mythologies[ms];
+      const items = a.refs.filter((r) => r.myth === ms).map((r) => {
+        const st = m.stories.find((x) => x.slug === r.story);
+        return `<li><a href="#/mitologia/${ms}/${r.story}">${esc(st.title)}</a><span>${esc(r.note)}</span></li>`;
+      }).join("");
+      return `
+        <div class="ar-group${ms === mythSlug ? " is-active" : ""}" style="--myth-color:${m.color}" id="ar-group-${ms}">
+          <div class="ar-group-head"><span class="tl-code">${m.code}</span>${esc(m.name)}</div>
+          <ul>${items}</ul>
+        </div>`;
+    }).join("");
+    panel.innerHTML = `
+      <div class="ar-panel-head">
+        <h2>${esc(a.name)}</h2>
+        <p class="ar-summary">${esc(a.summary)}</p>
+        <p class="ar-contrast"><b>O que muda entre as versões.</b> ${esc(a.contrast)}</p>
+      </div>
+      <div class="ar-groups">${groups}</div>`;
+    history.replaceState(null, "", `#/arquetipos/${slug}`);
+    if (scroll) {
+      const target = (mythSlug && document.getElementById(`ar-group-${mythSlug}`)) || panel;
+      target.scrollIntoView({ behavior: "smooth", block: mythSlug ? "center" : "start" });
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-ar-select]");
+    if (!el) return;
+    arSelect(el.dataset.arSelect, el.dataset.arMyth || null, true);
+  });
+
   function renderNotFound() {
     app.innerHTML = `
       <div class="page-head page-enter">
@@ -418,6 +513,8 @@
       renderCompare(parts[1], parts[2]);
     } else if (parts[0] === "linha-do-tempo") {
       renderTimeline(parts[1]);
+    } else if (parts[0] === "arquetipos") {
+      renderArchetypes(parts[1]);
     } else {
       renderNotFound();
     }

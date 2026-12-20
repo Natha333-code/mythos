@@ -8,6 +8,7 @@ Site interativo com um repositório das principais mitologias do mundo: panteõe
 - **Fundo generativo** (SVG + canvas) com um motivo geométrico celeste e campo de estrelas, no lugar de uma imagem estática.
 - **Dez mitologias completas** — Greco-Romana, Suméria/Mesopotâmica, Nórdica, Egípcia, Hindu/Védica, Japonesa, Chinesa, Celta, Africana (Yorubá) e Mesoamericana — cada uma com panteão, 12–15 histórias e páginas de leitura individuais.
 - **Linha do tempo comparativa** — de 3500 a.C. até hoje, com o período de cada tradição e os marcos e fontes escritas, ligados às histórias.
+- **Mapa de arquétipos** — 14 temas (dilúvio, trapaceiro, descida ao submundo, corpo que vira mundo…) cruzados com as 10 tradições, com as histórias de cada versão.
 - **Glossário** com quase 100 termos, com busca, e **comparador** lado a lado entre quaisquer duas tradições.
 
 ## Stack

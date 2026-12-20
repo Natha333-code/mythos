@@ -85,6 +85,30 @@ if (!D) {
   }
   for (const key of Object.keys(TL)) if (!D.order.includes(key)) err(`timeline:${key}`, "não está em order");
 
+  const AR = D.archetypes;
+  if (!Array.isArray(AR) || AR.length < 8) err("archetypes", "esperado ao menos 8 arquétipos");
+  const arSlugs = new Set();
+  (AR || []).forEach((a, i) => {
+    const scope = `archetype:${a.slug || i}`;
+    if (!/^[a-z0-9-]+$/.test(a.slug || "")) err(scope, "slug inválido");
+    if (arSlugs.has(a.slug)) err(scope, "slug duplicado");
+    arSlugs.add(a.slug);
+    for (const f of ["name", "summary", "contrast"]) if (!nonEmpty(a[f])) err(scope, `campo ausente: ${f}`);
+    const refs = a.refs || [];
+    const myths = new Set(refs.map((r) => r.myth));
+    if (myths.size < 2) err(scope, "precisa de ao menos 2 tradições");
+    const seenRef = new Set();
+    refs.forEach((r) => {
+      const m = D.mythologies[r.myth];
+      if (!m) { err(scope, `mitologia inexistente: ${r.myth}`); return; }
+      if (!(m.stories || []).some((s) => s.slug === r.story)) err(scope, `história inexistente: ${r.myth}/${r.story}`);
+      if (!nonEmpty(r.note)) err(scope, `nota ausente: ${r.myth}/${r.story}`);
+      const k = `${r.myth}/${r.story}`;
+      if (seenRef.has(k)) err(scope, `história repetida: ${k}`);
+      seenRef.add(k);
+    });
+  });
+
   const terms = new Set();
   D.glossary.forEach((t) => {
     if (t.myth !== null && !D.mythologies[t.myth]) err("glossary", `${t.term}: myth inexistente "${t.myth}"`);
