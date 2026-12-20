@@ -4,8 +4,8 @@ Site interativo com um repositório das principais mitologias do mundo: panteõe
 
 ## Destaques
 
-- **Globo 3D interativo** (Three.js) no lugar de um mapa estático — arraste para girar, `ctrl+scroll` para aproximar, clique num pino para abrir a mitologia.
-- **Fundo generativo** (SVG + canvas) com um motivo geométrico celeste e campo de estrelas, no lugar de uma imagem estática.
+- **Identidade de atlas celeste** — azul-lápis, latão, pergaminho e verdete; Bodoni Moda (títulos) e Literata (leitura).
+- **Esfera armilar interativa** na abertura (canvas 2D + d3): a Terra no centro com as regiões de cada tradição e os dez emblemas girando no anel da eclíptica — arraste para girar, clique num emblema para abrir a tradição.
 - **Dez mitologias completas** — Greco-Romana, Suméria/Mesopotâmica, Nórdica, Egípcia, Hindu/Védica, Japonesa, Chinesa, Celta, Africana (Yorubá) e Mesoamericana — cada uma com panteão, 12–15 histórias e páginas de leitura individuais.
 - **Linha do tempo comparativa** — de 3500 a.C. até hoje, com o período de cada tradição e os marcos e fontes escritas, ligados às histórias.
 - **Mapa de arquétipos** — 14 temas (dilúvio, trapaceiro, descida ao submundo, corpo que vira mundo…) cruzados com as 10 tradições, com as histórias de cada versão.
@@ -16,7 +16,7 @@ Site interativo com um repositório das principais mitologias do mundo: panteõe
 
 ## Stack
 
-HTML, CSS e JavaScript puros (sem build step), com [Three.js](https://threejs.org/) via CDN para o globo. Roteamento client-side via hash (`#/...`), sem necessidade de servidor além de arquivos estáticos.
+HTML, CSS e JavaScript puros (sem build step), com d3 e topojson via CDN para desenhar a Terra na esfera armilar. Roteamento client-side via hash (`#/...`), sem necessidade de servidor além de arquivos estáticos.
 
 ## Rodando localmente
 
@@ -35,8 +35,7 @@ assets/
   js/data.js        — ordem das mitologias, glossário e mitologias originais
   js/data/<slug>.js — uma mitologia por arquivo (carregado após data.js)
   js/app.js         — roteador e renderização das páginas
-  js/globe.js       — globo 3D interativo (Three.js)
-  js/background.js  — fundo generativo (SVG + canvas)
+  js/armillary.js   — esfera armilar da abertura (canvas 2D + d3)
   js/icons.js       — biblioteca de emblemas SVG
   js/search.js      — índice e ranking da busca global (sem DOM)
 ```

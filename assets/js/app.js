@@ -10,55 +10,56 @@
 
   function mythBySlug(slug) { return DATA.mythologies[slug]; }
 
-  // ---------------------------------------------------------------- HOME
+  // ---------------------------------------------------------------- ATLAS
   function renderHome() {
-    const cards = DATA.order.map((slug) => {
+    const porEra = [...DATA.order].sort((a, b) => DATA.timeline[a].span.from - DATA.timeline[b].span.from);
+    const catalogo = porEra.map((slug) => {
       const m = DATA.mythologies[slug];
-      return `
-        <a class="trad-card" href="#/mitologia/${slug}" style="--card-color:${m.color}">
-          ${!m.complete ? '<span class="soon-badge">Em breve</span>' : ""}
-          <span class="trad-emblem">${mythosIcon(DATA.pantheon[slug].emblem)}</span>
-          <div class="trad-badge">${m.code}</div>
-          <h3>${esc(m.name)}</h3>
-          <div class="trad-region">${esc(m.region)}</div>
-          <p class="trad-desc">${esc(m.tagline)}</p>
-        </a>`;
+      return `<li><a href="#/mitologia/${slug}">
+        ${mythosIcon(DATA.pantheon[slug].emblem)}
+        <span><strong>${esc(m.name)}</strong><span class="regiao">${esc(m.region)} — ${esc(m.era)}</span></span>
+        <span class="conta">${m.stories.length} histórias</span></a></li>`;
     }).join("");
 
     app.innerHTML = `
-      <section class="hero page-enter">
-        <span class="eyebrow">Um repositório de histórias antigas</span>
-        <h1>Mitologias do Mundo</h1>
-        <p>Deuses, monstros e heróis de dez tradições — da Grécia à Mesoamérica. Gire o globo ou escolha uma tradição abaixo.</p>
-      </section>
-      <div class="globe-panel">
-        <div class="globe-frame" id="globe-frame">
-          <div class="globe-tooltip" id="globe-tooltip"></div>
-          <div class="globe-caption">globo interativo — arraste para girar, clique num pino</div>
-          <div class="globe-hint" id="globe-zoom-hint">ctrl+scroll para aproximar</div>
+      <section class="prancha">
+        <div class="legenda">
+          <h1>Mitologias <span>do Mundo</span></h1>
+          <p>Dez tradições, das margens do Nilo às montanhas do México. Gire a esfera e escolha um céu.</p>
+          <div class="leitura vazia" id="leitura" aria-live="polite"><small>Escolha um emblema no anel para abrir a tradição.</small></div>
         </div>
-      </div>
-      <h2 class="section-heading">Ou escolha uma tradição</h2>
-      <div class="card-grid">${cards}</div>
+        <div class="esfera-moldura">
+          <canvas id="esfera" role="img" aria-label="Esfera armilar: a Terra no centro e os emblemas das dez tradições no anel da eclíptica. A lista das tradições está logo abaixo."></canvas>
+        </div>
+      </section>
+      <section class="indice" aria-labelledby="indice-titulo">
+        <h2 id="indice-titulo">As dez tradições</h2>
+        <p>Em ordem de antiguidade, das cidades da Suméria às tradições que florescem até hoje.</p>
+        <ul class="catalogo">${catalogo}</ul>
+      </section>
     `;
 
-    const frame = document.getElementById("globe-frame");
-    if (frame && window.MythosGlobe) {
-      const points = DATA.order.map((slug) => {
-        const m = DATA.mythologies[slug];
-        return { slug, name: m.name, region: m.region, lat: m.lat, lon: m.lon, color: getComputedColor(m.color) };
-      });
-      if (window.__mythosGlobeInstance) window.__mythosGlobeInstance.destroy();
-      window.__mythosGlobeInstance = window.MythosGlobe.init(frame, points, (data) => {
-        location.hash = `#/mitologia/${data.slug}`;
-      });
-    }
-  }
-
-  function getComputedColor(cssVar) {
-    if (!cssVar.startsWith("var(")) return cssVar;
-    const name = cssVar.slice(4, -1);
-    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#c9793f";
+    const canvas = document.getElementById("esfera");
+    if (!canvas || !window.MythosArmillary) return;
+    const leitura = document.getElementById("leitura");
+    const itens = DATA.order.map((slug) => {
+      const m = DATA.mythologies[slug];
+      return { slug, nome: m.name, regiao: m.region, era: m.era, emblema: DATA.pantheon[slug].emblem, lat: m.lat, lon: m.lon };
+    });
+    if (window.__mythosSphere) window.__mythosSphere.destroy();
+    window.__mythosSphere = window.MythosArmillary.init(canvas, itens, {
+      estatico: /[?&]estatico\b/.test(location.search),
+      onHover(s) {
+        if (!s) {
+          leitura.className = "leitura vazia";
+          leitura.innerHTML = "<small>Escolha um emblema no anel para abrir a tradição.</small>";
+          return;
+        }
+        leitura.className = "leitura";
+        leitura.innerHTML = `${mythosIcon(s.emblema)}<b>${esc(s.nome)}</b><small>${esc(s.regiao)} — ${esc(s.era)}</small>`;
+      },
+      onPick(s) { location.hash = `#/mitologia/${s.slug}`; },
+    });
   }
 
   // ---------------------------------------------------------- MYTHOLOGY
@@ -134,12 +135,12 @@
     }
 
     app.innerHTML = `
-      <div class="breadcrumb page-enter"><a href="#/">Mapa</a> / ${esc(m.name)}</div>
+      <div class="breadcrumb page-enter"><a href="#/">Atlas</a> / ${esc(m.name)}</div>
       <div class="detail-header" style="--myth-color:${m.color}">
         ${pt ? `<span class="detail-emblem" title="${esc(pt.emblemNote)}">${mythosIcon(pt.emblem)}</span>` : ""}
         <div class="detail-badge-row">
           <div class="detail-badge">${m.code}</div>
-          <div class="detail-meta"><b>${esc(m.region)}</b> · ${esc(m.era)}</div>
+          <div class="detail-meta"><b>${esc(m.region)}</b> — ${esc(m.era)}</div>
         </div>
         <h1>${esc(m.name)}</h1>
         <p class="detail-tagline">${esc(m.tagline)}</p>
@@ -152,7 +153,7 @@
       <div class="detail-actions" style="--myth-color:${m.color}">
         <a class="btn btn-accent" href="#/comparar/${slug}">Comparar com outra mitologia</a>
         <a class="btn" href="#/linha-do-tempo/${slug}">Ver na linha do tempo</a>
-        <a class="btn" href="#/">&larr; Voltar ao mapa</a>
+        <a class="btn" href="#/">&larr; Voltar ao atlas</a>
       </div>
     `;
   }
@@ -167,11 +168,11 @@
     const next = m.stories[idx + 1];
 
     app.innerHTML = `
-      <div class="breadcrumb page-enter">
-        <a href="#/">Mapa</a> / <a href="#/mitologia/${mythSlug}">${esc(m.name)}</a> / ${esc(s.title)}
+      <div class="breadcrumb breadcrumb-story page-enter">
+        <a href="#/">Atlas</a> / <a href="#/mitologia/${mythSlug}">${esc(m.name)}</a> / ${esc(s.title)}
       </div>
       <div class="story-page" style="--myth-color:${m.color}">
-        <span class="eyebrow">${esc(m.name)}</span>
+        <a class="eyebrow" href="#/mitologia/${mythSlug}">${esc(m.name)}</a>
         <h1>${esc(s.title)}</h1>
         <div class="story-tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <button class="share-btn" data-share data-share-title="${esc(s.title)} · ${esc(m.name)}" data-share-text="${esc(s.hook)}">
@@ -506,7 +507,7 @@
     app.innerHTML = `
       <div class="page-head page-enter">
         <h1>Página não encontrada</h1>
-        <p><a href="#/">Voltar ao mapa</a></p>
+        <p><a href="#/">Voltar ao atlas</a></p>
       </div>`;
   }
 
@@ -699,9 +700,9 @@
     const hash = location.hash || "#/";
     const parts = hash.replace(/^#\//, "").split("/").filter(Boolean);
 
-    if (window.__mythosGlobeInstance && !(parts.length === 0)) {
-      window.__mythosGlobeInstance.destroy();
-      window.__mythosGlobeInstance = null;
+    if (window.__mythosSphere && parts.length !== 0) {
+      window.__mythosSphere.destroy();
+      window.__mythosSphere = null;
     }
 
     if (parts.length === 0) {

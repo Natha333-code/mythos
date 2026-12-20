@@ -5,23 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MYTHOS — Mitologias do Mundo</title>
 <meta name="description" content="Um repositório interativo das principais mitologias do mundo: panteões, histórias marcantes, glossário e comparador — com um globo 3D interativo.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230c0908' stroke='%23c9793f' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='14' fill='none' stroke='%23e2a06c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230E1A33' stroke='%23C9A86A' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='14' fill='none' stroke='%23C9A86A' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-<div class="bg-vignette"></div>
-<div id="bg-motif"></div>
-<canvas id="bg-stars"></canvas>
 
 <div id="app">
   <header class="site-header" id="site-header">
-    <a class="logo" href="#/">MYTH<span>OS</span></a>
+    <a class="logo" href="#/">MYTH<em>os</em></a>
     <nav class="site-nav" id="site-nav">
-      <a href="#/" data-route="home">Mapa</a>
+      <a href="#/" data-route="home">Atlas</a>
       <a href="#/linha-do-tempo" data-route="#/linha-do-tempo">Linha do tempo</a>
       <a href="#/arquetipos" data-route="#/arquetipos">Arquétipos</a>
       <a href="#/glossario" data-route="#/glossario">Glossário</a>
@@ -37,11 +34,10 @@
   <main id="app-main"></main>
 
   <footer class="site-footer">
-    MYTHOS · um repositório de mitologias do mundo
+    MYTHOS, um atlas das mitologias do mundo
   </footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script src="assets/js/data.js"></script>
@@ -57,8 +53,7 @@
 <script src="assets/js/data/pantheon.js"></script>
 <script src="assets/js/icons.js"></script>
 <script src="assets/js/search.js"></script>
-<script src="assets/js/background.js"></script>
-<script src="assets/js/globe.js"></script>
+<script src="assets/js/armillary.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
