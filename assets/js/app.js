@@ -200,40 +200,77 @@
 
   // ----------------------------------------------------------- GLOSSARY
   function renderGlossary(initial) {
+    let start = "";
+    try { start = initial ? decodeURIComponent(initial) : ""; } catch (_) { start = initial; }
+    const norm = window.MythosSearch.norm;
+    let filtro = null; // tradição escolhida (ou null = todas)
+
     app.innerHTML = `
       <div class="page-head page-enter">
         <h1>Glossário</h1>
-        <p>Termos essenciais das mitologias apresentadas aqui.</p>
+        <p>Os termos que aparecem nas histórias, em ordem alfabética. Filtre por tradição ou procure uma palavra.</p>
       </div>
-      <div class="glossary-search">
-        <input type="text" id="glossary-input" placeholder="Buscar um termo...">
+      <div class="gl-tools">
+        <input type="search" id="glossary-input" placeholder="Procurar um termo" autocomplete="off" aria-label="Procurar um termo no glossário">
+        <div class="gl-filters" role="toolbar" aria-label="Filtrar por tradição">
+          <button class="gl-filter is-on" data-gl-myth="" aria-pressed="true">Todas</button>
+          ${DATA.order.map((slug) => `<button class="gl-filter" data-gl-myth="${slug}" style="--myth-color:${DATA.mythologies[slug].color}" aria-pressed="false" title="${esc(DATA.mythologies[slug].name)}">${mythosIcon(DATA.pantheon[slug].emblem)}<span>${esc(DATA.mythologies[slug].name)}</span></button>`).join("")}
+        </div>
       </div>
-      <div class="glossary-list" id="glossary-list"></div>
+      <nav class="gl-letters" id="gl-letters" aria-label="Letras"></nav>
+      <div class="gl-index" id="glossary-list"></div>
     `;
     const list = document.getElementById("glossary-list");
+    const letters = document.getElementById("gl-letters");
     const input = document.getElementById("glossary-input");
+    const firstLetter = (t) => norm(t).replace(/[^a-z]/g, "").charAt(0).toUpperCase() || "#";
 
-    function colorFor(mythKey) {
-      if (!mythKey) return "var(--accent)";
-      const m = DATA.mythologies[mythKey];
-      return m ? m.color : "var(--accent)";
+    function paint() {
+      const q = norm(input.value.trim());
+      const items = DATA.glossary
+        .filter((g) => (!filtro || g.myth === filtro) && (!q || norm(g.term).includes(q) || norm(g.def).includes(q)))
+        .sort((a, b) => norm(a.term).localeCompare(norm(b.term), "pt"));
+      const groups = new Map();
+      items.forEach((g) => { const L = firstLetter(g.term); if (!groups.has(L)) groups.set(L, []); groups.get(L).push(g); });
+      const all = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      letters.innerHTML = all.map((L) => groups.has(L)
+        ? `<button data-gl-jump="${L}">${L}</button>` : `<span aria-hidden="true">${L}</span>`).join("");
+      list.innerHTML = items.length ? [...groups].map(([L, gs]) => `
+        <section class="gl-group" id="gl-${L}" aria-label="${L}">
+          <div class="gl-letter" aria-hidden="true">${L}</div>
+          <div class="gl-entries">
+            ${gs.map((g) => {
+              const m = g.myth && DATA.mythologies[g.myth];
+              return `<div class="gl-entry" style="--term-color:${m ? m.color : "var(--latao)"}">
+                <p class="glossary-term">${esc(g.term)}</p>
+                <p class="glossary-def">${esc(g.def)}</p>
+                ${m ? `<a class="gl-myth" href="#/mitologia/${g.myth}">${mythosIcon(DATA.pantheon[g.myth].emblem)}${esc(m.name)}</a>` : `<span class="gl-myth">Termo geral</span>`}
+              </div>`;
+            }).join("")}
+          </div>
+        </section>`).join("")
+        : `<p class="glossary-empty">Nenhum termo encontrado para “${esc(input.value)}”${filtro ? " nesta tradição" : ""}. Tente outra palavra ou volte a “Todas”.</p>`;
     }
 
-    function paint(filter) {
-      const norm = window.MythosSearch.norm;
-      const q = norm((filter || "").trim());
-      const items = DATA.glossary.filter((g) => !q || norm(g.term).includes(q) || norm(g.def).includes(q));
-      list.innerHTML = items.length ? items.map((g) => `
-        <div class="glossary-item">
-          <p class="glossary-term" style="--term-color:${colorFor(g.myth)}">${esc(g.term)}</p>
-          <p class="glossary-def">${esc(g.def)}</p>
-        </div>`).join("") : `<div class="glossary-empty">Nenhum termo encontrado para "${esc(filter)}".</div>`;
-    }
-    let start = "";
-    try { start = initial ? decodeURIComponent(initial) : ""; } catch (_) { start = initial; }
     input.value = start;
-    paint(start);
-    input.addEventListener("input", (e) => paint(e.target.value));
+    input.addEventListener("input", paint);
+    document.querySelector(".gl-filters").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-gl-myth]");
+      if (!b) return;
+      filtro = b.dataset.glMyth || null;
+      document.querySelectorAll(".gl-filter").forEach((x) => {
+        const on = x === b;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      paint();
+    });
+    letters.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-gl-jump]");
+      const target = b && document.getElementById(`gl-${b.dataset.glJump}`);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    paint();
   }
 
   // ------------------------------------------------------------ COMPARE

@@ -279,21 +279,50 @@ main { flex: 1; }
 .page-head h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 6vw, 76px); line-height: 1; letter-spacing: -0.01em; margin: 0 0 14px; }
 .page-head p { color: var(--text-muted); margin: 0; max-width: 62ch; font-size: 18px; }
 
-/* glossário */
-.glossary-search { max-width: var(--container); margin: 28px auto 8px; padding: 0 40px; }
-.glossary-search input {
-  width: 100%; max-width: 520px; padding: 12px 20px;
-  background: transparent; border: 1px solid var(--border-strong); border-radius: 999px;
+/* glossário — índice remissivo */
+.gl-tools { max-width: var(--container); margin: 28px auto 0; padding: 0 40px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+.gl-tools input {
+  flex: 0 1 340px; padding: 10px 20px; background: transparent; border: 1px solid var(--border-strong); border-radius: 999px;
   color: var(--text-primary); font-family: var(--sans); font-size: 17px;
 }
-.glossary-search input:focus { outline: none; border-color: var(--verdete); }
-.glossary-search input::placeholder { color: var(--text-muted); font-style: italic; }
+.gl-tools input:focus { outline: none; border-color: var(--verdete); }
+.gl-tools input::placeholder { color: var(--text-muted); font-style: italic; }
+.gl-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.gl-filter {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 8px;
+  background: none; border: 1px solid transparent; border-radius: 999px; color: var(--myth-color, var(--text-secondary));
+  font-family: var(--serif); font-style: italic; font-size: 17px;
+}
+.gl-filter svg { width: 26px; height: 26px; opacity: .6; transition: opacity .2s; }
+.gl-filter span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.gl-filter:hover svg, .gl-filter.is-on svg { opacity: 1; }
+.gl-filter.is-on { border-color: var(--myth-color, var(--latao)); }
+.gl-filter[data-gl-myth=""] { padding: 0 16px; color: var(--text-secondary); }
+.gl-filter[data-gl-myth=""].is-on { color: var(--text-primary); }
 
-.glossary-list { max-width: var(--container); margin: 0 auto; padding: 24px 40px 72px; columns: 2; column-gap: 64px; }
-.glossary-item { break-inside: avoid; padding: 16px 0; border-top: 1px solid var(--border); }
-.glossary-term { font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.2; color: var(--term-color, var(--accent)); margin: 0 0 4px; }
-.glossary-def { color: var(--text-secondary); font-size: 16px; margin: 0; }
-.glossary-empty { text-align: center; color: var(--text-muted); padding: 40px 0; font-style: italic; column-span: all; }
+.gl-letters {
+  position: sticky; top: 76px; z-index: 20;
+  max-width: var(--container); margin: 20px auto 0; padding: 10px 40px;
+  display: flex; flex-wrap: wrap; gap: 2px 10px; background: rgba(14, 26, 51, 0.94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--serif); font-size: 20px;
+}
+.gl-letters button { background: none; border: none; padding: 0 2px; color: var(--latao); font: inherit; }
+.gl-letters button:hover { color: #FFF2D4; }
+.gl-letters span { color: var(--text-muted); opacity: .35; padding: 0 2px; }
+
+.gl-index { max-width: var(--container); margin: 0 auto; padding: 8px 40px 72px; }
+.gl-group { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 28px 0 8px; border-top: 1px solid var(--border-strong); scroll-margin-top: 140px; }
+.gl-group:first-child { border-top: none; }
+.gl-letter { font-family: var(--serif); font-weight: 400; font-size: 104px; line-height: .8; color: var(--latao); position: sticky; top: 140px; align-self: start; }
+.gl-entries { columns: 2; column-gap: 48px; }
+.gl-entry { break-inside: avoid; padding: 0 0 22px; }
+.glossary-term { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.15; color: var(--term-color, var(--accent)); margin: 0 0 4px; }
+.glossary-def { color: var(--text-secondary); font-size: 16px; margin: 0 0 6px; }
+.gl-myth { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-style: italic; color: var(--text-muted); }
+.gl-myth svg { width: 18px; height: 18px; color: var(--term-color); }
+a.gl-myth:hover { color: var(--text-primary); }
+.glossary-empty { color: var(--text-muted); font-style: italic; padding: 40px 0; }
 
 /* comparador */
 .compare-selects { max-width: var(--container); margin: 28px auto 0; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -573,14 +602,18 @@ body.search-open { overflow: hidden; }
   .catalogo a { grid-template-columns: 48px 1fr; gap: 4px 16px; }
   .catalogo svg { grid-row: span 2; width: 40px; height: 40px; }
   .catalogo .conta { grid-column: 2; text-align: left; font-size: 16px; }
-  .glossary-list { columns: 1; }
+  .gl-entries { columns: 1; }
+  .gl-group { grid-template-columns: 1fr; gap: 8px; }
+  .gl-letter { position: static; font-size: 72px; }
+  .gl-tools, .gl-letters, .gl-index { padding-left: 22px; padding-right: 22px; }
+  .gl-letters { top: 60px; font-size: 18px; }
   .ar-layout { grid-template-columns: 1fr; padding: 0 22px; gap: 20px; }
   .ar-chart-wrap { display: none; }
   .ar-mobile-list { display: flex; flex-wrap: wrap; gap: 8px; }
   .compare-row { grid-template-columns: 1fr; gap: 4px; }
   .compare-label { padding-top: 10px; }
   .breadcrumb, .detail-header, .detail-section, .story-list, .detail-actions, .divider,
-  .page-head, .glossary-search, .glossary-list, .compare-selects, .compare-table, .story-page,
+  .page-head, .compare-selects, .compare-table, .story-page,
   .rt-wrap { padding-left: 22px; padding-right: 22px; }
   .rt-heads { top: 60px; }
   .rt-tick span { font-size: 16px; }
