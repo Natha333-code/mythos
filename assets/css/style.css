@@ -201,6 +201,23 @@ main { flex: 1; }
 .deity-pill b { color: var(--myth-color, var(--accent)); font-weight: 600; }
 .deity-pill span { color: var(--text-secondary); }
 
+/* constelação da genealogia */
+.cs-caption { color: var(--text-muted); font-size: 16px; font-style: italic; max-width: 62ch; margin: -12px 0 12px; }
+.cs-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -12px; padding: 0 12px; }
+.cs-chart { display: block; width: 100%; min-width: 760px; height: auto; overflow: visible; }
+.cs-line { stroke: var(--latao); stroke-width: 1; opacity: .5; fill: none; }
+.cs-loose { stroke: var(--latao); stroke-width: 1; stroke-dasharray: 5 5; opacity: .45; fill: none; }
+.cs-couple { stroke: var(--latao); stroke-width: 1; stroke-dasharray: 1.5 5; stroke-linecap: round; opacity: .6; fill: none; }
+.cs-shape { fill: var(--pergaminho); }
+.cs-star text { font-family: var(--sans); font-size: 15px; fill: var(--text-secondary); }
+.cs-star.is-main .cs-shape { fill: var(--myth-color); }
+.cs-star.is-main .cs-halo { fill: none; stroke: var(--myth-color); stroke-width: 1; opacity: .5; }
+.cs-star.is-main text { font-family: var(--serif); font-size: 20px; font-weight: 500; fill: var(--text-primary); }
+.cs-list { margin-top: 12px; }
+.cs-list summary { cursor: pointer; color: var(--text-muted); font-style: italic; font-size: 15px; padding: 6px 0; }
+.cs-list summary:hover { color: var(--text-primary); }
+.cs-list[open] summary { margin-bottom: 8px; }
+
 /* histórias em lista (acordeão) */
 .story-list { max-width: var(--container); margin: 0 auto; padding: 0 40px 40px; }
 .story-item { border-top: 1px solid var(--border); }

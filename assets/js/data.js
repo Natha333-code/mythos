@@ -197,14 +197,13 @@ window.MYTHOS_DATA = {
       afterlife: "Kur/Irkalla, reino sombrio subterrâneo onde todos os mortos comem poeira, sem julgamento moral.",
       summary: "Entre os rios Tigre e Eufrates nasceu a mais antiga civilização urbana conhecida — e com ela, os primeiros mitos escritos da humanidade. Deuses caprichosos governam as forças da natureza, reis semidivinos buscam a imortalidade, e um dilúvio ordenado pelos céus ecoaria, séculos depois, em outras tradições religiosas.",
       genealogy: [
-        { parents: "Apsu & Tiamat", children: ["Lahmu & Lahamu", "(1ª geração divina)"] },
+        { parents: "Apsu & Tiamat", children: ["Lahmu", "Lahamu"] },
+        { parents: "Lahmu & Lahamu", children: ["Anshar", "Kishar"] },
         { parents: "Anshar & Kishar", children: ["Anu"] },
         { parents: "Anu", children: ["Enlil", "Ereshkigal", "Inanna / Ishtar"] },
         { parents: "Enlil & Ninlil", children: ["Nanna / Sin", "Ninurta", "Nergal"] },
         { parents: "Nanna / Sin", children: ["Utu / Shamash", "Inanna / Ishtar"] },
         { parents: "Ea / Enki & Damkina", children: ["Marduk"] },
-        { parents: "Inanna & Dumuzi", children: ["Casamento sagrado"] },
-        { parents: "Ereshkigal & Nergal", children: ["Co-regentes do submundo"] },
       ],
       stories: [
         {
@@ -374,14 +373,13 @@ window.MYTHOS_DATA = {
       afterlife: "Valhalla para guerreiros caídos escolhidos pelas valquírias; Helheim para os demais.",
       summary: "Sob o gelo e a névoa da Escandinávia, os deuses nórdicos sabem desde o início como o mundo vai terminar — e mesmo assim marcham rumo ao Ragnarök. Entre astúcia, sacrifício e guerra, Odin, Thor e Loki protagonizam mitos que moldaram para sempre a imaginação do norte da Europa.",
       genealogy: [
-        { parents: "Ymir (corpo)", children: ["Midgard", "Céu", "Mares (criação do mundo)"] },
+        { parents: "Búri", children: ["Borr"] },
+        { parents: "Borr & Bestla", children: ["Odin", "Vili", "Vé"] },
         { parents: "Odin & Frigg", children: ["Baldur", "Höðr"] },
         { parents: "Odin & Jörð", children: ["Thor"] },
         { parents: "Loki & Angrboða", children: ["Fenrir", "Jörmungandr", "Hel"] },
-        { parents: "Loki (fêmea, disfarçado)", children: ["Sleipnir"] },
-        { parents: "Njord & (giganta)", children: ["Freyr", "Freyja"] },
-        { parents: "Bragi & Idun", children: ["Guarda das maçãs da juventude"] },
-        { parents: "Njord & Skadi", children: ["Casamento fracassado entre mar e montanha"] },
+        { parents: "Loki & Svaðilfari", children: ["Sleipnir"] },
+        { parents: "Njord", children: ["Freyr", "Freyja"] },
       ],
       stories: [
         {

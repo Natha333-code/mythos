@@ -88,16 +88,25 @@
         <div class="divider"><hr></div>` : "";
 
     if (m.complete) {
+      const consteSvg = window.MythosConstellation
+        ? window.MythosConstellation.svg(m.genealogy, { highlight: pt ? pt.deities.map((d) => d.name) : [], color: m.color })
+        : "";
       genealogyHtml = `
-        <div class="detail-section">
-          <h2>Panteão em destaque</h2>
-          ${m.genealogy.map((row) => `
-            <div class="geneo-row">
-              <span class="geneo-pill">${esc(row.parents)}</span>
-              <span class="geneo-arrow">&rarr;</span>
-              ${row.children.map((c) => `<span class="geneo-child">${esc(c)}</span>`).join("")}
-            </div>`).join("")}
-        </div>`;
+        <section class="detail-section cs-section" style="--myth-color:${m.color}">
+          <h2>Constelação da tradição</h2>
+          <p class="cs-caption">Cada estrela é uma divindade, de cima para baixo em gerações; o pontilhado une casais e as linhas descem até os filhos. As estrelas maiores são as divindades principais.</p>
+          <div class="cs-scroll">${consteSvg}</div>
+          <details class="cs-list">
+            <summary>Ver a genealogia em lista</summary>
+            ${m.genealogy.map((row) => `
+              <div class="geneo-row">
+                <span class="geneo-pill">${esc(row.parents)}</span>
+                <span class="geneo-arrow">&rarr;</span>
+                ${row.children.map((c) => `<span class="geneo-child">${esc(c)}</span>`).join("")}
+              </div>`).join("")}
+          </details>
+        </section>
+        <div class="divider"><hr></div>`;
 
       storiesHtml = `
         <div class="detail-section"><h2>Histórias marcantes</h2></div>
@@ -147,8 +156,8 @@
         <p class="detail-summary">${esc(m.summary)}</p>
       </div>
       <div class="divider"><hr></div>
-      ${deitiesHtml}
       ${genealogyHtml}
+      ${deitiesHtml}
       ${storiesHtml}
       <div class="detail-actions" style="--myth-color:${m.color}">
         <a class="btn btn-accent" href="#/comparar/${slug}">Comparar com outra mitologia</a>
