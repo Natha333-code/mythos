@@ -277,56 +277,71 @@
   function renderCompare(aSlug, bSlug) {
     const order = DATA.order;
     const a = aSlug && DATA.mythologies[aSlug] ? aSlug : order[0];
-    let b = bSlug && DATA.mythologies[bSlug] ? bSlug : order.find((s) => s !== a && DATA.mythologies[s].complete) || order.find((s) => s !== a);
+    let b = bSlug && DATA.mythologies[bSlug] ? bSlug : order.find((s) => s !== a);
     if (b === a) b = order.find((s) => s !== a);
+    const ma = DATA.mythologies[a], mb = DATA.mythologies[b];
+    const go = (x, y) => { location.hash = `#/comparar/${x}/${y}`; };
 
-    const options = (selected) => order.map((slug) => {
+    const options = (selected) => order.map((slug) =>
+      `<option value="${slug}" ${slug === selected ? "selected" : ""}>${esc(DATA.mythologies[slug].name)}</option>`).join("");
+    const plate = (slug, side) => {
       const m = DATA.mythologies[slug];
-      return `<option value="${slug}" ${slug === selected ? "selected" : ""}>${esc(m.name)}</option>`;
-    }).join("");
+      return `
+        <div class="cp-plate cp-${side}" style="--myth-color:${m.color}">
+          <span class="cp-emblem">${mythosIcon(DATA.pantheon[slug].emblem)}</span>
+          <label class="cp-pick"><span class="sr-only">Tradição ${side === "a" ? "da esquerda" : "da direita"}</span>
+            <span class="cp-name" aria-hidden="true">${esc(m.name)}</span>
+            <select id="sel-${side}">${options(slug)}</select></label>
+          <p class="cp-meta">${esc(m.region)} — ${esc(m.era)}</p>
+          <a class="cp-open" href="#/mitologia/${slug}">Abrir mitologia</a>
+        </div>`;
+    };
+
+    const shared = DATA.archetypes.filter((x) => { const s = arMyths(x); return s.has(a) && s.has(b); });
+    const deities = (slug) => DATA.pantheon[slug].deities.map((d) => esc(d.name)).join(", ");
+    const span = (slug) => `${esc(DATA.timeline[slug].span.fromLabel)} → ${esc(DATA.timeline[slug].span.toLabel)}`;
+    const first = (slug) => { const m = DATA.mythologies[slug], st = m.stories[0]; return `<a class="story-link" href="#/mitologia/${slug}/${st.slug}">${esc(st.title)}</a>`; };
+    const row = (label, va, vb) => `
+      <div class="cp-row">
+        <div class="cp-val cp-a" style="--myth-color:${ma.color}">${va}</div>
+        <div class="cp-label">${esc(label)}</div>
+        <div class="cp-val cp-b" style="--myth-color:${mb.color}">${vb}</div>
+      </div>`;
 
     app.innerHTML = `
-      <div class="page-head page-enter"><h1>Comparar mitologias</h1></div>
-      <div class="compare-selects">
-        <select id="sel-a">${options(a)}</select>
-        <select id="sel-b">${options(b)}</select>
+      <div class="page-head page-enter">
+        <h1>Comparar</h1>
+        <p>Duas tradições lado a lado, como as páginas de um livro aberto. Troque qualquer uma delas no título da página.</p>
       </div>
-      <div class="compare-table" id="compare-table"></div>
+      <div class="cp-book">
+        ${plate(a, "a")}
+        <div class="cp-spine-head"><button type="button" class="cp-swap" id="cp-swap" aria-label="Trocar os lados">⇄</button></div>
+        ${plate(b, "b")}
+        <div class="cp-rows">
+          ${row("Divindade suprema", `<b>${esc(ma.supreme.name)}</b><br>${esc(ma.supreme.note)}`, `<b>${esc(mb.supreme.name)}</b><br>${esc(mb.supreme.note)}`)}
+          ${row("Divindades principais", deities(a), deities(b))}
+          ${row("Criação do mundo", esc(ma.creationTheme), esc(mb.creationTheme))}
+          ${row("Depois da morte", esc(ma.afterlife), esc(mb.afterlife))}
+          ${row("No tempo", span(a), span(b))}
+          ${row("Para começar a ler", first(a), first(b))}
+        </div>
+        <div class="cp-shared">
+          <h2>${shared.length ? `Temas que as duas contam` : `Nenhum tema em comum no mapa de arquétipos`}</h2>
+          ${shared.length ? `<div class="cp-shared-list">${shared.map((x) => {
+            const ra = x.refs.find((r) => r.myth === a), rb = x.refs.find((r) => r.myth === b);
+            const ta = ma.stories.find((st) => st.slug === ra.story).title, tb = mb.stories.find((st) => st.slug === rb.story).title;
+            return `<a class="cp-theme" href="#/arquetipos/${x.slug}">
+              <strong>${esc(x.name)}</strong>
+              <span><i style="color:${ma.color}">${esc(ta)}</i> e <i style="color:${mb.color}">${esc(tb)}</i></span></a>`;
+          }).join("")}</div>` : `<p class="cp-none">Experimente outra dupla, ou veja todos os temas em <a href="#/arquetipos">Arquétipos</a>.</p>`}
+        </div>
+      </div>
     `;
 
-    function row(label, valA, valB, colorA, colorB) {
-      return `
-        <div class="compare-row">
-          <div class="compare-label">${esc(label)}</div>
-          <div class="compare-val left" style="--sel-a-color:${colorA}">${valA}</div>
-          <div class="compare-val right" style="--sel-b-color:${colorB}">${valB}</div>
-        </div>`;
-    }
-
-    function paint(slugA, slugB) {
-      const ma = DATA.mythologies[slugA], mb = DATA.mythologies[slugB];
-      const table = document.getElementById("compare-table");
-      const storyA = ma.complete && ma.stories.length ? ma.stories[0].title : "Chega em breve";
-      const storyB = mb.complete && mb.stories.length ? mb.stories[0].title : "Chega em breve";
-      table.innerHTML =
-        row("Região", esc(ma.region), esc(mb.region), ma.color, mb.color) +
-        row("Era", esc(ma.era), esc(mb.era), ma.color, mb.color) +
-        row("Divindade suprema", `<b>${esc(ma.supreme.name)}</b> — ${esc(ma.supreme.note)}`, `<b>${esc(mb.supreme.name)}</b> — ${esc(mb.supreme.note)}`, ma.color, mb.color) +
-        row("Tema da criação", esc(ma.creationTheme), esc(mb.creationTheme), ma.color, mb.color) +
-        row("Vida após a morte", esc(ma.afterlife), esc(mb.afterlife), ma.color, mb.color) +
-        row("História marcante", esc(storyA), esc(storyB), ma.color, mb.color);
-
-      document.getElementById("sel-a").style.setProperty("--sel-color", ma.color);
-      document.getElementById("sel-b").style.setProperty("--sel-color", mb.color);
-    }
-
-    const selA = document.getElementById("sel-a");
-    const selB = document.getElementById("sel-b");
-    selA.style.setProperty("--sel-color", DATA.mythologies[a].color);
-    selB.style.setProperty("--sel-color", DATA.mythologies[b].color);
-    paint(a, b);
-    selA.addEventListener("change", () => { location.hash = `#/comparar/${selA.value}/${selB.value}`; });
-    selB.addEventListener("change", () => { location.hash = `#/comparar/${selA.value}/${selB.value}`; });
+    const selA = document.getElementById("sel-a"), selB = document.getElementById("sel-b");
+    selA.addEventListener("change", () => go(selA.value, selA.value === b ? a : b));
+    selB.addEventListener("change", () => go(selB.value === a ? b : a, selB.value));
+    document.getElementById("cp-swap").addEventListener("click", () => go(b, a));
   }
 
   // ------------------------------------------------------------ TIMELINE
