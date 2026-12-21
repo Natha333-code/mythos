@@ -176,25 +176,46 @@
     const s = m.stories[idx];
     const next = m.stories[idx + 1];
 
+    const prev = m.stories[idx - 1];
+    const parentes = DATA.archetypes.filter((a) => a.refs.some((r) => r.myth === mythSlug && r.story === storySlug));
+    const notaParentes = parentes.length ? `
+      <aside class="mg-note" aria-label="Histórias parentes em outras tradições">
+        <h2>Parentes em outras tradições</h2>
+        ${parentes.map((a) => `
+          <div class="mg-theme">
+            <a class="mg-theme-name" href="#/arquetipos/${a.slug}">${esc(a.name)}</a>
+            <ul>${a.refs.filter((r) => !(r.myth === mythSlug && r.story === storySlug)).map((r) => {
+              const om = DATA.mythologies[r.myth];
+              const st = om.stories.find((x) => x.slug === r.story);
+              return `<li style="--myth-color:${om.color}"><a href="#/mitologia/${r.myth}/${r.story}">${esc(st.title)}</a><span>${esc(om.name)}</span></li>`;
+            }).join("")}</ul>
+          </div>`).join("")}
+      </aside>` : `
+      <aside class="mg-note"><h2>Parentes em outras tradições</h2><p class="mg-none">Esta história ainda não está ligada a nenhum tema do <a href="#/arquetipos">mapa de arquétipos</a>.</p></aside>`;
+
     app.innerHTML = `
-      <div class="breadcrumb breadcrumb-story page-enter">
-        <a href="#/">Atlas</a> / <a href="#/mitologia/${mythSlug}">${esc(m.name)}</a> / ${esc(s.title)}
-      </div>
-      <div class="story-page" style="--myth-color:${m.color}">
-        <a class="eyebrow" href="#/mitologia/${mythSlug}">${esc(m.name)}</a>
-        <h1>${esc(s.title)}</h1>
-        <div class="story-tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-        <button class="share-btn" data-share data-share-title="${esc(s.title)} · ${esc(m.name)}" data-share-text="${esc(s.hook)}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8 L15.8 6.2 M8.2 13.2 L15.8 17.8"/></svg>
-          Compartilhar
-        </button>
-        <div class="story-text">${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-        ${storyArchetypesHtml(mythSlug, storySlug)}
-        <div class="story-nav">
-          <a href="#/mitologia/${mythSlug}">&larr; Todas as histórias</a>
-          ${next ? `<a class="next" href="#/mitologia/${mythSlug}/${next.slug}">${esc(next.title)} &rarr;</a>` : `<a class="next" href="#/mitologia/${mythSlug}">Fim das histórias &rarr;</a>`}
-        </div>
-      </div>
+      <article class="leitura-pagina page-enter" style="--myth-color:${m.color}">
+        <header class="lp-head">
+          <nav class="lp-crumb" aria-label="Você está em"><a href="#/">Atlas</a> / <a href="#/mitologia/${mythSlug}">${esc(m.name)}</a></nav>
+          <h1>${esc(s.title)}</h1>
+          <p class="lp-hook">${esc(s.hook)}</p>
+        </header>
+        <aside class="lp-left" aria-label="Sobre esta história">
+          <span class="lp-emblem">${mythosIcon(DATA.pantheon[mythSlug].emblem)}</span>
+          <p class="lp-pos">História ${idx + 1} de ${m.stories.length}</p>
+          <ul class="lp-tags">${s.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          <button class="share-btn" data-share data-share-title="${esc(s.title)} · ${esc(m.name)}" data-share-text="${esc(s.hook)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8 L15.8 6.2 M8.2 13.2 L15.8 17.8"/></svg>
+            Compartilhar
+          </button>
+        </aside>
+        <div class="lp-text story-text">${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+        <div class="lp-right">${notaParentes}</div>
+        <nav class="lp-nav" aria-label="Outras histórias desta tradição">
+          ${prev ? `<a class="prev" href="#/mitologia/${mythSlug}/${prev.slug}"><span>Anterior</span>${esc(prev.title)}</a>` : `<a class="prev" href="#/mitologia/${mythSlug}"><span>Início</span>${esc(m.name)}</a>`}
+          ${next ? `<a class="next" href="#/mitologia/${mythSlug}/${next.slug}"><span>Próxima</span>${esc(next.title)}</a>` : `<a class="next" href="#/mitologia/${mythSlug}"><span>Fim</span>Todas as histórias</a>`}
+        </nav>
+      </article>
     `;
   }
 
@@ -491,16 +512,6 @@
   // ---------------------------------------------------------- ARCHETYPES
   const arBySlug = (slug) => DATA.archetypes.find((a) => a.slug === slug);
   const arMyths = (a) => new Set(a.refs.map((r) => r.myth));
-
-  function storyArchetypesHtml(mythSlug, storySlug) {
-    const list = DATA.archetypes.filter((a) => a.refs.some((r) => r.myth === mythSlug && r.story === storySlug));
-    if (!list.length) return "";
-    return `
-      <div class="story-archetypes">
-        <span class="story-archetypes-label">Arquétipos — esta história tem parentes em outras tradições:</span>
-        ${list.map((a) => `<a class="ar-chip" href="#/arquetipos/${a.slug}">${esc(a.name)} <span>${arMyths(a).size} tradições</span></a>`).join("")}
-      </div>`;
-  }
 
   // "Carta celeste": temas na borda, tradições no anel interno, arcos ligando os que se encontram.
   function arChartSvg() {
