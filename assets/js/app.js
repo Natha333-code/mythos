@@ -94,7 +94,8 @@
       genealogyHtml = `
         <section class="detail-section cs-section" style="--myth-color:${m.color}">
           <h2>Constelação da tradição</h2>
-          <p class="cs-caption">Cada estrela é uma divindade, de cima para baixo em gerações; o pontilhado une casais e as linhas descem até os filhos. As estrelas maiores são as divindades principais.</p>
+          <p class="cs-caption">Cada família é uma constelação própria; as gerações descem de cima para baixo.</p>
+          ${window.MythosConstellation ? window.MythosConstellation.legend(m.genealogy) : ""}
           <div class="cs-scroll">${consteSvg}</div>
           <details class="cs-list">
             <summary>Ver a genealogia em lista</summary>
@@ -243,6 +244,9 @@
     `;
     const list = document.getElementById("glossary-list");
     const letters = document.getElementById("gl-letters");
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => document.documentElement.style.setProperty("--gl-bar-h", letters.offsetHeight + "px")).observe(letters);
+    }
     const input = document.getElementById("glossary-input");
     const firstLetter = (t) => norm(t).replace(/[^a-z]/g, "").charAt(0).toUpperCase() || "#";
 
@@ -553,7 +557,11 @@
       const words = a.name.split(" ");
       let l1 = "", l2 = "";
       words.forEach((w) => { if ((l1 + " " + w).trim().length <= 15 && !l2) l1 = (l1 + " " + w).trim(); else l2 = (l2 + " " + w).trim(); });
-      const dy = l2 ? -12 : 9;
+      // bloco centrado no ponto nas laterais; embaixo ele desce e em cima sobe, para não cobrir o anel
+      // (31px de corpo: ~24 acima da linha de base, 34 entre linhas)
+      const sin = Math.sin(ang * Math.PI / 180);
+      const lines = l2 ? 2 : 1, half = ((lines - 1) * 34 + 24) / 2;
+      const dy = -((lines - 1) * 34) / 2 + 10 + sin * half;
       labels += `<text x="${f(lx)}" y="${f(ly + dy)}" text-anchor="${anchor}" class="ar-label" data-ar-select="${a.slug}" data-a="${a.slug}">
         <tspan x="${f(lx)}">${esc(l1)}</tspan>${l2 ? `<tspan x="${f(lx)}" dy="34">${esc(l2)}</tspan>` : ""}</text>`;
     });
@@ -896,6 +904,10 @@
     if (btn && nav) btn.addEventListener("click", () => nav.classList.toggle("open"));
 
     const header = document.getElementById("site-header");
+    // altura real do cabeçalho fixo, para as barras fixas abaixo dele (ex.: letras do glossário)
+    if (header && window.ResizeObserver) {
+      new ResizeObserver(() => document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px")).observe(header);
+    }
     window.addEventListener("scroll", () => {
       if (header) header.classList.toggle("scrolled", window.scrollY > 8);
     });

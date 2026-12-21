@@ -202,6 +202,10 @@ main { flex: 1; }
 
 /* constelação da genealogia */
 .cs-caption { color: var(--text-muted); font-size: 16px; font-style: italic; max-width: 62ch; margin: -12px 0 12px; }
+.cs-legend { list-style: none; margin: 0 0 18px; padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.cs-legend li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-style: italic; color: var(--text-muted); }
+.cs-legend svg { flex: none; overflow: visible; }
+.cs-legend .cs-line, .cs-legend .cs-loose, .cs-legend .cs-couple { opacity: .9; stroke-width: 1.4; }
 .cs-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -12px; padding: 0 12px; }
 .cs-chart { display: block; width: 100%; min-width: 760px; height: auto; overflow: visible; }
 .cs-line { stroke: var(--latao); stroke-width: 1; opacity: .5; fill: none; }
@@ -333,9 +337,11 @@ main { flex: 1; }
 .gl-filter[data-gl-myth=""] { padding: 0 16px; color: var(--text-secondary); }
 .gl-filter[data-gl-myth=""].is-on { color: var(--text-primary); }
 
+/* barra de largura total logo abaixo do cabeçalho (altura medida em JS: --header-h, --gl-bar-h);
+   as letras alinham com a coluna do conteúdo */
 .gl-letters {
-  position: sticky; top: 76px; z-index: 20;
-  max-width: var(--container); margin: 20px auto 0; padding: 10px 40px;
+  position: sticky; top: var(--header-h, 92px); z-index: 20;
+  margin: 20px 0 0; padding: 12px max(40px, calc((100% - var(--container)) / 2 + 40px));
   display: flex; flex-wrap: wrap; gap: 2px 10px; background: rgba(14, 26, 51, 0.94); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   font-family: var(--serif); font-size: 20px;
@@ -345,9 +351,9 @@ main { flex: 1; }
 .gl-letters span { color: var(--text-muted); opacity: .35; padding: 0 2px; }
 
 .gl-index { max-width: var(--container); margin: 0 auto; padding: 8px 40px 72px; }
-.gl-group { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 28px 0 8px; border-top: 1px solid var(--border-strong); scroll-margin-top: 140px; }
+.gl-group { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 28px 0 8px; border-top: 1px solid var(--border-strong); scroll-margin-top: calc(var(--header-h, 92px) + var(--gl-bar-h, 56px) + 8px); }
 .gl-group:first-child { border-top: none; }
-.gl-letter { font-family: var(--serif); font-weight: 400; font-size: 104px; line-height: .8; color: var(--latao); position: sticky; top: 140px; align-self: start; }
+.gl-letter { font-family: var(--serif); font-weight: 400; font-size: 104px; line-height: .8; color: var(--latao); position: sticky; top: calc(var(--header-h, 92px) + var(--gl-bar-h, 56px) + 24px); align-self: start; }
 .gl-entries { columns: 2; column-gap: 48px; }
 .gl-entry { break-inside: avoid; padding: 0 0 22px; }
 .glossary-term { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.15; color: var(--term-color, var(--accent)); margin: 0 0 4px; }
@@ -670,7 +676,7 @@ body.search-open { overflow: hidden; }
   .gl-group { grid-template-columns: 1fr; gap: 8px; }
   .gl-letter { position: static; font-size: 72px; }
   .gl-tools, .gl-letters, .gl-index { padding-left: 22px; padding-right: 22px; }
-  .gl-letters { top: 60px; font-size: 18px; }
+  .gl-letters { font-size: 18px; }
   .ar-layout { grid-template-columns: 1fr; padding: 0 22px; gap: 20px; }
   .ar-chart-wrap { display: none; }
   .ar-mobile-list { display: flex; flex-wrap: wrap; gap: 8px; }
