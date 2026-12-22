@@ -68,8 +68,10 @@
         { text: m.name, w: 10, title: true }, { text: m.tagline, w: 4 }, { text: m.region, w: 3 }, { text: m.summary, w: 1 },
       ]);
       ((D.pantheon || {})[slug] || { deities: [] }).deities.forEach((d) => {
+        const page = ((D.deities || {})[slug] || {})[slugify(d.name)] || { names: "", body: [], cult: "" };
         add("deity", d.name, m.name, `#/mitologia/${slug}/divindade/${slugify(d.name)}`, m.color, [
-          { text: d.name, w: 10, title: true }, { text: d.role, w: 4 }, { text: d.symbol, w: 3 },
+          { text: d.name, w: 10, title: true }, { text: d.role, w: 4 }, { text: d.symbol, w: 3 }, { text: page.names, w: 4 },
+          ...[...page.body, page.cult].map((p) => ({ text: p.replace(/\*/g, ""), w: 1 })),
         ]);
       });
       // quem só aparece na constelação da genealogia (Cronos, Reia…)

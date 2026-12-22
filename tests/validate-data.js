@@ -138,6 +138,39 @@ if (!D) {
     Object.keys(src).forEach((id) => { if (!stories.has(id)) err(`sources:${slug}`, `história inexistente: ${id}`); });
   }
 
+  const DP = D.deities || {};
+  const slugOf = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const paired = (t) => (String(t).match(/\*/g) || []).length % 2 === 0;
+  const allDeities = new Set();
+  for (const slug of D.order) {
+    const pages = DP[slug] || {};
+    const stories = new Set(((D.mythologies[slug] || {}).stories || []).map((s) => s.slug));
+    const ids = ((PT[slug] || {}).deities || []).map((d) => slugOf(d.name));
+    ids.forEach((id) => {
+      allDeities.add(`${slug}/${id}`);
+      const p = pages[id], scope = `deities:${slug}/${id}`;
+      if (!p) { err(scope, "sem página"); return; }
+      if (!nonEmpty(p.names) || !nonEmpty(p.cult)) err(scope, "names/cult ausente");
+      if (!Array.isArray(p.body) || p.body.length !== 2 || !p.body.every(nonEmpty)) err(scope, "body deve ter 2 parágrafos");
+      if (!Array.isArray(p.from) || !p.from.length || !p.from.every(nonEmpty)) err(scope, "sem fontes");
+      [p.names, p.cult, ...(p.body || []), ...(p.from || [])].forEach((t) => { if (!paired(t)) err(scope, `asterisco sem par em "${t}"`); });
+      if (String(p.names).includes("*")) err(scope, "names não aceita itálico");
+      (p.stories || [null]).forEach((s) => { if (!stories.has(s)) err(scope, `história inexistente: ${s}`); });
+    });
+    Object.keys(pages).forEach((id) => { if (!ids.includes(id)) err(`deities:${slug}`, `divindade fora do panteão: ${id}`); });
+  }
+  const withKin = new Set(), pairs = new Set();
+  (D.deityKin || []).forEach(([a, b, note]) => {
+    const scope = `deityKin:${a}–${b}`;
+    [a, b].forEach((k) => { if (!allDeities.has(k)) err(scope, `divindade inexistente: ${k}`); withKin.add(k); });
+    if (a.split("/")[0] === b.split("/")[0]) err(scope, "as duas são da mesma tradição");
+    if (!nonEmpty(note) || !paired(note)) err(scope, "nota ausente ou com asterisco sem par");
+    const k = [a, b].sort().join("|");
+    if (pairs.has(k)) err(scope, "par repetido");
+    pairs.add(k);
+  });
+  allDeities.forEach((k) => { if (!withKin.has(k)) err("deityKin", `${k}: nenhuma figura parecida`); });
+
   const terms = new Set();
   D.glossary.forEach((t) => {
     if (t.myth !== null && !D.mythologies[t.myth]) err("glossary", `${t.term}: myth inexistente "${t.myth}"`);

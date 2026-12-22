@@ -221,10 +221,11 @@
     const edges = g.edges.map((e) => `<path d="${e.d}" class="cs-${e.kind}"/>`).join("");
     const stars = g.nodes.map((n) => {
       const isMain = n.main;
-      return `<g class="cs-star${isMain ? " is-main" : ""}" data-nome="${esc(n.label)}"><title>${esc(n.title)}</title>
+      const href = opts.href && isMain ? opts.href(n.title) : null; // estrela principal abre a página da divindade
+      return `${href ? `<a href="${esc(href)}">` : ""}<g class="cs-star${isMain ? " is-main" : ""}" data-nome="${esc(n.label)}"><title>${esc(n.title)}</title>
         ${isMain ? `<circle cx="${f(n.x)}" cy="${f(n.y)}" r="13" class="cs-halo"/>` : ""}
         <path d="${star(n.x, n.y, isMain ? 10 : 6)}" class="cs-shape"/>
-        <text x="${f(n.x)}" y="${f(n.y + (isMain ? 32 : 24))}" text-anchor="middle">${esc(n.label)}</text></g>`;
+        <text x="${f(n.x)}" y="${f(n.y + (isMain ? 32 : 24))}" text-anchor="middle">${esc(n.label)}</text></g>${href ? "</a>" : ""}`;
     }).join("");
     return `<svg class="cs-chart" viewBox="0 0 ${g.width} ${Math.ceil(g.height)}" style="--myth-color:${opts.color || "#C9A86A"}" role="img" aria-label="Genealogia em forma de constelação">${edges}${stars}</svg>`;
   }

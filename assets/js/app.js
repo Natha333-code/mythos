@@ -73,23 +73,24 @@
     const deitiesHtml = pt ? `
         <div class="detail-section" style="--myth-color:${m.color}">
           <h2>Divindades principais</h2>
+          <p class="cs-caption">Escolha uma para ler sua história, seu culto e com quem se parece em outras tradições.</p>
           <div class="deity-cards">
             ${pt.deities.map((d) => `
-              <div class="deity-card" id="divindade-${window.MythosSearch.slugify(d.name)}">
+              <a class="deity-card" href="${window.MythosDeities.url(slug, d)}">
                 ${mythosIcon(d.icon, "deity-icon")}
                 <div>
                   <h3>${esc(d.name)}</h3>
                   <p class="deity-role">${esc(d.role)}</p>
                   <p class="deity-symbol">Símbolo: ${esc(d.symbol)}</p>
                 </div>
-              </div>`).join("")}
+              </a>`).join("")}
           </div>
         </div>
         <div class="divider"><hr></div>` : "";
 
     if (m.complete) {
       const consteSvg = window.MythosConstellation
-        ? window.MythosConstellation.svg(m.genealogy, { highlight: pt ? pt.deities.map((d) => d.name) : [], color: m.color })
+        ? window.MythosConstellation.svg(m.genealogy, { highlight: pt ? pt.deities.map((d) => d.name) : [], color: m.color, href: (n) => window.MythosDeities.link(DATA, slug, n).url })
         : "";
       genealogyHtml = `
         <section class="detail-section cs-section" style="--myth-color:${m.color}">
@@ -185,13 +186,13 @@
   window.addEventListener("resize", () => fitConstellation(false));
 
   // -------------------------------------------------------------- STORY
-  function sourcesHtml(mythSlug, storySlug) {
-    const e = ((DATA.sources || {})[mythSlug] || {})[storySlug];
+  const rich = (t) => esc(t).replace(/\*([^*]+)\*/g, "<cite>$1</cite>"); // *título* → itálico
+
+  function sourcesHtml(e, title) {
     if (!e) return "";
-    const rich = (t) => esc(t).replace(/\*([^*]+)\*/g, "<cite>$1</cite>"); // *título* → itálico
     return `
       <section class="lp-sources" aria-labelledby="fontes-titulo">
-        <h2 id="fontes-titulo">De onde vem esta história</h2>
+        <h2 id="fontes-titulo">${title}</h2>
         <ul>${(e.from || e).map((t) => `<li>${rich(t)}</li>`).join("")}</ul>
         ${e.note ? `<p>${rich(e.note)}</p>` : ""}
       </section>`;
@@ -222,6 +223,8 @@
       </aside>` : `
       <aside class="mg-note"><h2>Parentes em outras tradições</h2><p class="mg-none">Esta história ainda não está ligada a nenhum tema do <a href="#/arquetipos">mapa de arquétipos</a>.</p></aside>`;
 
+    const presentes = window.MythosDeities.inStory(DATA, mythSlug, storySlug);
+
     app.innerHTML = `
       <article class="leitura-pagina page-enter" style="--myth-color:${m.color}">
         <header class="lp-head">
@@ -233,16 +236,89 @@
           <span class="lp-emblem">${mythosIcon(DATA.pantheon[mythSlug].emblem)}</span>
           <p class="lp-pos">História ${idx + 1} de ${m.stories.length}</p>
           <ul class="lp-tags">${s.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          ${presentes.length ? `<div class="lp-facts"><h2>Nesta história</h2><ul>${presentes.map((d) => `<li><a href="${window.MythosDeities.url(mythSlug, d)}">${esc(d.name)}</a></li>`).join("")}</ul></div>` : ""}
           <button class="share-btn" data-share data-share-title="${esc(s.title)} · ${esc(m.name)}" data-share-text="${esc(s.hook)}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8 L15.8 6.2 M8.2 13.2 L15.8 17.8"/></svg>
             Compartilhar
           </button>
         </aside>
-        <div class="lp-text story-text">${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}${sourcesHtml(mythSlug, s.slug)}</div>
+        <div class="lp-text story-text">${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}${sourcesHtml(((DATA.sources || {})[mythSlug] || {})[s.slug], "De onde vem esta história")}</div>
         <div class="lp-right">${notaParentes}</div>
         <nav class="lp-nav" aria-label="Outras histórias desta tradição">
           ${prev ? `<a class="prev" href="#/mitologia/${mythSlug}/${prev.slug}"><span>Anterior</span>${esc(prev.title)}</a>` : `<a class="prev" href="#/mitologia/${mythSlug}"><span>Início</span>${esc(m.name)}</a>`}
           ${next ? `<a class="next" href="#/mitologia/${mythSlug}/${next.slug}"><span>Próxima</span>${esc(next.title)}</a>` : `<a class="next" href="#/mitologia/${mythSlug}"><span>Fim</span>Todas as histórias</a>`}
+        </nav>
+      </article>
+    `;
+  }
+
+  // ---------------------------------------------------------- DIVINDADE
+  function renderDeity(mythSlug, deitySlug) {
+    const m = mythBySlug(mythSlug);
+    const MD = window.MythosDeities;
+    const d = m && MD.find(DATA, mythSlug, deitySlug);
+    const page = d && ((DATA.deities || {})[mythSlug] || {})[deitySlug];
+    if (!page) return renderNotFound();
+    const all = DATA.pantheon[mythSlug].deities;
+    const idx = all.indexOf(d);
+    const prev = all[idx - 1], next = all[idx + 1];
+
+    const names = (links) => links.map((l) => `<a href="${l.url}">${esc(l.name)}</a>`).join(", ");
+    const fam = MD.family(DATA, mythSlug, d.name);
+    const familia = [
+      fam.from.length && `<h2>Origem</h2>${fam.from.map((ps, i) => `<p>${i ? "Em outra versão: " : ""}${ps.map((p) => names([p])).join(" e ")}</p>`).join("")}`,
+      fam.siblings.length && `<h2>Da mesma origem</h2><p>${names(fam.siblings)}</p>`,
+      fam.gives.length && `<h2>Dá origem a</h2>${fam.gives.map((g) => `<p>${g.with.length ? `Com ${names(g.with)}: ` : ""}${names(g.kids)}</p>`).join("")}`,
+    ].filter(Boolean).join("");
+
+    const historias = page.stories.map((slug) => m.stories.find((s) => s.slug === slug));
+    const parecidas = MD.kin(DATA, mythSlug, deitySlug);
+
+    app.innerHTML = `
+      <article class="leitura-pagina dv-pagina page-enter" style="--myth-color:${m.color}">
+        <header class="lp-head">
+          <nav class="lp-crumb" aria-label="Você está em"><a href="#/">Atlas</a> / <a href="#/mitologia/${mythSlug}">${esc(m.name)}</a></nav>
+          <div class="dv-title">
+            ${mythosIcon(d.icon, "dv-emblem")}
+            <div>
+              <h1>${esc(d.name)}</h1>
+              <p class="lp-hook">${esc(d.role)}</p>
+            </div>
+          </div>
+          <p class="dv-names">${esc(page.names)}</p>
+        </header>
+        <aside class="lp-left" aria-label="Símbolo e família">
+          <div class="lp-facts">
+            <h2>Símbolo</h2><p>${esc(d.symbol)}</p>
+            ${familia}
+          </div>
+          <button class="share-btn" data-share data-share-title="${esc(d.name)} · ${esc(m.name)}" data-share-text="${esc(d.role)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8 L15.8 6.2 M8.2 13.2 L15.8 17.8"/></svg>
+            Compartilhar
+          </button>
+        </aside>
+        <div class="lp-text story-text">
+          ${page.body.map((p) => `<p>${rich(p)}</p>`).join("")}
+          <section class="dv-section"><h2>Culto e memória</h2><p>${rich(page.cult)}</p></section>
+          ${historias.length ? `
+          <section class="dv-section"><h2>Histórias em que aparece</h2>
+            <ul class="dv-stories">${historias.map((s) => `<li><a href="#/mitologia/${mythSlug}/${s.slug}">${esc(s.title)}</a><span>${esc(s.hook)}</span></li>`).join("")}</ul>
+          </section>` : ""}
+          ${sourcesHtml(page.from, "Para saber mais")}
+        </div>
+        <div class="lp-right">
+          <aside class="mg-note" aria-label="Figuras parecidas em outras tradições">
+            <h2>Parecidos em outras tradições</h2>
+            ${parecidas.map((k) => `
+              <div class="mg-theme dv-kin" style="--myth-color:${DATA.mythologies[k.myth].color}">
+                <a class="mg-theme-name" href="${MD.url(k.myth, k.deity)}">${mythosIcon(k.deity.icon)}${esc(k.deity.name)}</a>
+                <p><i>${esc(DATA.mythologies[k.myth].name)}</i> ${rich(k.note)}</p>
+              </div>`).join("")}
+          </aside>
+        </div>
+        <nav class="lp-nav" aria-label="Outras divindades desta tradição">
+          ${prev ? `<a class="prev" href="${MD.url(mythSlug, prev)}"><span>Anterior</span>${esc(prev.name)}</a>` : `<a class="prev" href="#/mitologia/${mythSlug}"><span>Início</span>${esc(m.name)}</a>`}
+          ${next ? `<a class="next" href="${MD.url(mythSlug, next)}"><span>Próxima</span>${esc(next.name)}</a>` : `<a class="next" href="#/mitologia/${mythSlug}"><span>Fim</span>${esc(m.name)}</a>`}
         </nav>
       </article>
     `;
@@ -351,7 +427,7 @@
     };
 
     const shared = DATA.archetypes.filter((x) => { const s = arMyths(x); return s.has(a) && s.has(b); });
-    const deities = (slug) => DATA.pantheon[slug].deities.map((d) => esc(d.name)).join(", ");
+    const deities = (slug) => DATA.pantheon[slug].deities.map((d) => `<a class="story-link" href="${window.MythosDeities.url(slug, d)}">${esc(d.name)}</a>`).join(", ");
     const span = (slug) => `${esc(DATA.timeline[slug].span.fromLabel)} → ${esc(DATA.timeline[slug].span.toLabel)}`;
     const first = (slug) => { const m = DATA.mythologies[slug], st = m.stories[0]; return `<a class="story-link" href="#/mitologia/${slug}/${st.slug}">${esc(st.title)}</a>`; };
     const row = (label, va, vb) => `
@@ -707,16 +783,7 @@
       </div>`;
   }
 
-  // Leva o leitor ao cartão da divindade (vindo da busca) e o destaca por um instante.
-  function focusDeity(deitySlug) {
-    const card = deitySlug && document.getElementById(`divindade-${deitySlug}`);
-    if (!card) return;
-    card.scrollIntoView({ block: "center", behavior: "instant" });
-    card.classList.add("is-highlight");
-    setTimeout(() => card.classList.remove("is-highlight"), 2400);
-  }
-
-  // O mesmo, para quem só aparece na constelação.
+  // Leva o leitor à estrela de quem só aparece na constelação.
   function focusStar(starSlug) {
     const star = [...document.querySelectorAll(".cs-star[data-nome]")].find((g) => window.MythosSearch.slugify(g.dataset.nome) === starSlug);
     if (!star) return;
@@ -731,8 +798,8 @@
     if (!parts.length) return `${SITE} — Mitologias do Mundo`;
     if (parts[0] === "mitologia" && m) {
       if (parts[2] === "divindade") {
-        const pd = ((DATA.pantheon[parts[1]] || {}).deities || []).find((d) => window.MythosSearch.slugify(d.name) === parts[3]);
-        if (pd) return `${pd.name} · ${m.name} — ${SITE}`;
+        const pd = window.MythosDeities.find(DATA, parts[1], parts[3]);
+        return pd ? `${pd.name} · ${m.name} — ${SITE}` : SITE;
       }
       const st = parts[2] && m.stories.find((x) => x.slug === parts[2]);
       return st ? `${st.title} · ${m.name} — ${SITE}` : `Mitologia ${m.name} — ${SITE}`;
@@ -971,7 +1038,9 @@
       renderHome();
     } else if (parts[0] === "mitologia" && parts[1] && !parts[2]) {
       renderMythology(parts[1]);
-    } else if (parts[0] === "mitologia" && parts[1] && (parts[2] === "divindade" || parts[2] === "estrela")) {
+    } else if (parts[0] === "mitologia" && parts[1] && parts[2] === "divindade") {
+      renderDeity(parts[1], parts[3]);
+    } else if (parts[0] === "mitologia" && parts[1] && parts[2] === "estrela") {
       renderMythology(parts[1]);
     } else if (parts[0] === "mitologia" && parts[1] && parts[2]) {
       renderStory(parts[1], parts[2]);
@@ -989,8 +1058,7 @@
     updateNav();
     document.title = pageTitle(parts);
     if (view) { restoreView(view); return; }
-    window.scrollTo({ top: 0, behavior: "instant" }); // instantâneo: não compete com a rolagem até a divindade
-    if (parts[0] === "mitologia" && parts[2] === "divindade") focusDeity(parts[3]);
+    window.scrollTo({ top: 0, behavior: "instant" }); // instantâneo: não compete com a rolagem até a estrela
     if (parts[0] === "mitologia" && parts[2] === "estrela") focusStar(parts[3]);
   }
 

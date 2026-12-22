@@ -30,8 +30,10 @@ test("ignora acentos e caixa", () => {
 
 test("várias palavras exigem todas", () => {
   const items = all(find("ísis escorpiões"));
-  assert.ok(items.length > 0);
-  assert.equal(items[0].url, "#/mitologia/egyptian/isis-e-os-sete-escorpioes");
+  const urls = items.map((r) => r.url);
+  assert.ok(urls.includes("#/mitologia/egyptian/isis-e-os-sete-escorpioes"));
+  assert.ok(urls.includes("#/mitologia/egyptian/divindade/isis")); // a página da deusa também cita os escorpiões
+  assert.ok(!urls.includes("#/mitologia/egyptian/divindade/ra"));
   assert.equal(all(find("zeus xibalbá")).length, 0);
 });
 

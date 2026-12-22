@@ -308,6 +308,33 @@ main { flex: 1; }
 .mg-theme li a { color: var(--myth-color); }
 .mg-theme li a:hover { text-decoration: underline; }
 .mg-theme li span { display: block; font-size: 13px; font-style: italic; color: var(--text-muted); }
+/* página da divindade */
+.dv-title { display: flex; align-items: center; gap: 28px; }
+.dv-title h1 { overflow-wrap: anywhere; }
+.dv-title .lp-hook { margin-bottom: 0; }
+.dv-emblem { flex-shrink: 0; width: 132px; height: 132px; color: var(--myth-color); }
+.dv-names { font-size: 16px; line-height: 1.6; color: var(--text-muted); margin: 22px 0 36px; padding-top: 16px; border-top: 1px solid var(--border-strong); }
+.dv-pagina .lp-left { position: static; }
+.lp-facts h2 { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: 18px; color: var(--latao); margin: 0 0 4px; }
+.lp-facts p, .lp-facts li { font-size: 15px; line-height: 1.55; color: var(--text-secondary); margin: 0 0 4px; }
+.lp-facts :is(p, ul) + h2 { margin-top: 20px; }
+.lp-facts ul { list-style: none; margin: 0; padding: 0; }
+.lp-facts a { color: var(--text-primary); border-bottom: 1px solid var(--border-strong); }
+.lp-facts a:hover { color: var(--verdete); border-color: currentColor; }
+.lp-facts { margin-bottom: 22px; }
+.dv-section { margin-top: 40px; }
+.dv-section h2 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+.lp-text .dv-section p { font-size: 18px; line-height: 1.7; color: var(--text-secondary); }
+.lp-text .dv-section p::first-letter { all: unset; }
+.dv-stories { list-style: none; margin: 0; padding: 0; }
+.dv-stories li { padding: 12px 0; border-top: 1px solid var(--border); }
+.dv-stories a { font-family: var(--serif); font-size: 21px; color: var(--myth-color); }
+.dv-stories a:hover { text-decoration: underline; }
+.dv-stories span { display: block; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+.dv-kin .mg-theme-name { display: inline-flex; align-items: center; gap: 8px; }
+.dv-kin .mg-theme-name svg { width: 26px; height: 26px; color: var(--myth-color); flex-shrink: 0; }
+.dv-kin p { font-size: 15px; line-height: 1.5; color: var(--text-secondary); margin: 0; }
+.dv-kin p i { display: block; font-size: 13px; color: var(--myth-color); }
 .mg-none { font-size: 15px; font-style: italic; color: var(--text-muted); }
 .mg-none a { color: var(--latao); border-bottom: 1px solid currentColor; }
 
@@ -577,8 +604,8 @@ a.gl-myth:hover { color: var(--text-primary); }
   display: flex; gap: 18px; align-items: flex-start;
   padding: 20px 4px 18px; border-top: 1px solid var(--border);
 }
-.deity-card { scroll-margin-top: 100px; transition: background .6s; }
-.deity-card.is-highlight { background: var(--accent-dim); }
+.deity-card h3 { transition: color .2s; }
+.deity-card:hover h3, .cs-chart a:hover text { color: var(--verdete); fill: var(--verdete); }
 .deity-icon { flex-shrink: 0; width: 52px; height: 52px; color: var(--myth-color); }
 .deity-card h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.15; margin: 0 0 2px; }
 .deity-role { margin: 0 0 6px; font-size: 16px; color: var(--text-secondary); }
@@ -681,6 +708,10 @@ body.search-open { overflow: hidden; }
   .lp-left, .lp-right { padding-top: 0; position: static; text-align: left; margin-top: 24px; }
   .lp-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; border-top: 1px solid var(--border-strong); padding-top: 20px; }
   .lp-emblem { width: 40px; height: 40px; }
+  .dv-title { align-items: flex-start; gap: 16px; }
+  .dv-emblem { width: 64px; height: 64px; }
+  .dv-title h1 { font-size: clamp(26px, 9vw, 56px); }
+  .lp-facts { flex-basis: 100%; margin: 0; }
   .lp-pos { margin: 0; }
   .lp-tags { display: flex; gap: 12px; border: none; padding: 0; margin: 0; }
   .lp-nav a { font-size: 20px; }
