@@ -39,7 +39,7 @@ window.MYTHOS_DATA.mythologies.egyptian = {
       hook: "Em Mênfis, o mundo não nasceu de um ato físico, mas de um pensamento pronunciado em voz alta.",
       tags: ["Criação", "Palavra", "Sabedoria"],
       body: [
-        "Os sacerdotes de Mênfis, capital do Egito unificado, tinham sua própria versão da origem do mundo, preservada numa laje de granito conhecida como Pedra de Shabaka. Nela, o criador é Ptah, deus dos artesãos e dos construtores, que existia antes mesmo de Atum.",
+        "Os sacerdotes de Mênfis, capital do Egito unificado, tinham sua própria versão da origem do mundo, preservada numa laje de pedra escura conhecida como Pedra de Shabaka. Nela, o criador é Ptah, deus dos artesãos e dos construtores, que existia antes mesmo de Atum.",
         "Ptah concebeu cada coisa em seu coração — que, para os egípcios, era a sede do pensamento — e então a pronunciou com a língua. Bastava nomear para que a coisa passasse a existir: deuses, cidades, templos, alimentos e oferendas surgiram dessa forma, um a um.",
         "Assim, os próprios deuses de Heliópolis eram, para Mênfis, criações de Ptah. A ideia de um mundo criado pela palavra de um deus é uma das mais antigas registradas por escrito — e mostra como cada grande cidade egípcia disputava a honra de ter sido o berço da criação.",
       ],
@@ -100,7 +100,7 @@ window.MYTHOS_DATA.mythologies.egyptian = {
       tags: ["Realeza", "Justiça", "Rivalidade"],
       body: [
         "Já adulto, Hórus reivindicou o trono de seu pai, mas Set, mais velho e mais forte, alegava ter direito à coroa. Os deuses se reuniram em tribunal, e o caso se arrastou por oitenta anos — Rá favorecia Set, outros deuses apoiavam Hórus, e Ísis usava toda sua astúcia para defender o filho.",
-        "Os dois rivais se enfrentaram em várias provas: transformaram-se em hipopótamos para ver quem aguentava mais tempo submerso, apostaram corridas em barcos de pedra e lutaram corpo a corpo. Numa dessas lutas, Set arrancou os olhos de Hórus — mas a deusa Hathor os curou, e o olho restaurado, o wedjat, tornou-se o amuleto de proteção mais popular do Egito.",
+        "Os dois rivais se enfrentaram em várias provas: transformaram-se em hipopótamos para ver quem aguentava mais tempo submerso, disputaram uma corrida em que os barcos deveriam ser de pedra e lutaram corpo a corpo. Numa dessas lutas, Set arrancou os olhos de Hórus — mas a deusa Hathor os curou, e o olho restaurado, o wedjat, tornou-se o amuleto de proteção mais popular do Egito.",
         "Por fim, os deuses escreveram a Osíris, no mundo dos mortos, que respondeu lembrando-lhes quem fazia crescer os grãos que os alimentavam. Hórus foi coroado rei do Egito, e Set recebeu outro papel: tornou-se o defensor da barca de Rá. Desde então, cada faraó governava como a encarnação viva de Hórus.",
       ],
     },

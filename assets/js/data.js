@@ -37,7 +37,7 @@ window.MYTHOS_DATA = {
           body: [
             "Como vingança por Prometeu ter roubado o fogo para entregá-lo à humanidade, Zeus ordenou que Hefesto moldasse da terra e da água a primeira mulher: Pandora. Cada deus lhe deu um dom — Atena a vestiu e ensinou a tecer, Afrodite deu-lhe beleza irresistível, Hermes lhe deu astúcia e o dom da persuasão.",
             "Os deuses a enviaram para se casar com Epimeteu, irmão de Prometeu, entregando-lhe um jarro selado com a ordem expressa de jamais abri-lo. Mas a curiosidade também era um dom divino, e um dia Pandora não resistiu: ergueu a tampa.",
-            "Do jarro escaparam a doença, a fome, a guerra e toda sorte de males, espalhando-se pelo mundo antes que ela conseguisse fechá-lo de novo. Apenas uma coisa permaneceu presa lá dentro: a esperança. Desde então, dizem os gregos, os homens vivem cercados de sofrimento — mas nunca completamente sem esperança.",
+            "Do jarro escaparam as doenças, o trabalho penoso e toda sorte de males, espalhando-se pelo mundo antes que ela conseguisse fechá-lo de novo. Apenas uma coisa permaneceu presa lá dentro: a esperança. Desde então, dizem os gregos, os homens vivem cercados de sofrimento — mas nunca completamente sem esperança.",
           ],
         },
         {
@@ -116,7 +116,7 @@ window.MYTHOS_DATA = {
           tags: ["Heroísmo", "Guerra", "Destino"],
           body: [
             "Filho do rei mortal Peleu com a nereida Tétis, Aquiles foi mergulhado pela mãe nas águas do rio Estige quando ainda bebê, tornando cada parte de seu corpo invulnerável — exceto o calcanhar, por onde ela o segurava, que jamais tocou a água mágica.",
-            "Tornou-se o maior guerreiro grego na Guerra de Troia, decisivo em incontáveis combates. Após seu amigo Pátroclo ser morto pelo príncipe troiano Heitor, Aquiles voltou à batalha tomado de fúria e matou Heitor em duelo, arrastando seu corpo pelas muralhas de Troia.",
+            "Tornou-se o maior guerreiro grego na Guerra de Troia, decisivo em incontáveis combates. Após seu amigo Pátroclo ser morto pelo príncipe troiano Heitor, Aquiles voltou à batalha tomado de fúria e matou Heitor em duelo, arrastando seu corpo diante das muralhas de Troia.",
             "Sua própria morte viria pouco depois: uma flecha disparada por Páris — irmão de Heitor, guiada, segundo alguns relatos, pela mão do próprio deus Apolo — encontrou o único ponto vulnerável de seu corpo, encerrando a vida do herói mais temido da guerra.",
           ],
         },
@@ -135,7 +135,7 @@ window.MYTHOS_DATA = {
           hook: "Doze tarefas impossíveis para expiar uma tragédia causada por loucura induzida pelos deuses.",
           tags: ["Heroísmo", "Expiação", "Provação"],
           body: [
-            "Enlouquecido pela deusa Hera, que o perseguia desde o berço por ser filho de Zeus com uma mortal, Héracles matou, num acesso de fúria, sua própria esposa e filhos. Para se redimir, submeteu-se a doze trabalhos impostos pelo rei Euristeu.",
+            "Enlouquecido pela deusa Hera, que o perseguia desde o berço por ser filho de Zeus com uma mortal, Héracles matou os próprios filhos num acesso de fúria — e, na versão de Eurípides, também a esposa, Mégara. Para se redimir, submeteu-se a doze trabalhos impostos pelo rei Euristeu.",
             "Entre eles: derrotar o Leão de Nemeia, cuja pele era impenetrável a qualquer arma; vencer a Hidra de Lerna, serpente que fazia brotar duas cabeças novas para cada uma cortada; capturar viva a Corça de Cerínia, sagrada à deusa Ártemis; e desviar o curso de um rio inteiro para limpar em um único dia os estábulos do rei Áugias.",
             "Os últimos trabalhos o levaram ainda mais longe: roubar o cinturão da rainha das Amazonas, trazer o gado do gigante Gerião do extremo ocidente, colher as maçãs douradas do jardim das Hespérides e, por fim, arrastar para a luz do dia Cérbero, o cão de três cabeças que guardava as portas do submundo.",
           ],
@@ -177,7 +177,7 @@ window.MYTHOS_DATA = {
           body: [
             "Pigmalião, rei e escultor talentoso de Chipre, desiludido com as mulheres ao seu redor, esculpiu em marfim a estátua de uma mulher perfeita. Tratava-a como se estivesse viva — vestia-a, adornava-a, falava com ela — e acabou se apaixonando pela própria obra.",
             "Durante um festival em honra a Afrodite, pediu à deusa, em silêncio, uma esposa semelhante à sua criação. Comovida pela sinceridade daquele amor, Afrodite deu vida à estátua.",
-            "Ao voltar para casa e beijar o marfim, Pigmalião sentiu-o quente e macio sob os lábios: a estátua havia se tornado mulher. Os dois se casaram, e seu filho teria dado nome a uma cidade de Chipre.",
+            "Ao voltar para casa e beijar o marfim, Pigmalião sentiu-o quente e macio sob os lábios: a estátua havia se tornado mulher. Os dois se casaram, e a criança que tiveram, Pafos, deu nome a um lugar de Chipre consagrado à deusa.",
           ],
         },
       ],
@@ -253,7 +253,7 @@ window.MYTHOS_DATA = {
           body: [
             "Devastado pela perda de Enkidu, Gilgamesh atravessou desertos e montanhas até encontrar Utnapishtim, o único ser humano a quem os deuses concederam a imortalidade após o grande dilúvio. Desafiado a vencer o próprio sono por seis dias e seis noites como prova de que mereceria o mesmo dom, Gilgamesh falhou quase de imediato.",
             "Como consolação, Utnapishtim revelou-lhe a existência de uma planta espinhosa no fundo do mar, capaz de devolver a juventude a quem a comesse. Gilgamesh amarrou pedras aos pés, mergulhou e conseguiu arrancá-la.",
-            "No caminho de volta a Uruk, porém, parou para descansar junto a uma fonte de água fresca. Enquanto se banhava, uma serpente farejou o perfume da planta, devorou-a e trocou de pele ali mesmo, rejuvenescendo. Gilgamesh voltou para casa de mãos vazias — mas, segundo a epopeia, finalmente em paz com sua condição mortal.",
+            "No caminho de volta a Uruk, porém, parou para descansar junto a uma fonte de água fresca. Enquanto se banhava, uma serpente farejou o perfume da planta, devorou-a e trocou de pele ali mesmo, rejuvenescendo. Gilgamesh sentou-se e chorou. Voltou para casa de mãos vazias e, ao chegar, mostrou ao barqueiro que o acompanhava as muralhas de Uruk, a obra que ficaria depois dele. Muitos leitores veem nesse final a aceitação de sua condição mortal.",
           ],
         },
         {
@@ -263,7 +263,7 @@ window.MYTHOS_DATA = {
           body: [
             "No princípio existiam apenas Apsu, as águas doces, e Tiamat, o mar salgado primordial, cuja união gerou a primeira geração de deuses. Incomodado com o barulho de seus próprios descendentes, Apsu planejou destruí-los — mas foi morto primeiro pelo astuto Ea.",
             "Para vingar o marido, Tiamat criou um exército de monstros e partiu para a guerra contra os deuses mais jovens. Apenas um se dispôs a enfrentá-la: Marduk, filho de Ea, que exigiu como condição se tornar o chefe supremo de todo o panteão.",
-            "Marduk derrotou Tiamat em combate e partiu seu corpo imenso em duas metades, moldando com elas o céu e a terra. Com o sangue de Kingu, general derrotado de Tiamat, criou por fim a humanidade — destinada a servir os deuses e libertá-los do trabalho pesado.",
+            "Marduk derrotou Tiamat em combate e partiu seu corpo imenso em duas metades, moldando com elas o céu e a terra. Por fim, seguindo um plano de Marduk, Ea criou a humanidade com o sangue de Kingu, general derrotado de Tiamat — destinada a servir os deuses e libertá-los do trabalho pesado.",
           ],
         },
         {
@@ -282,7 +282,7 @@ window.MYTHOS_DATA = {
           tags: ["Amor", "Poder"],
           body: [
             "Inanna cortejou e desposou Dumuzi, um pastor-rei posteriormente elevado à condição divina. A união, celebrada em poemas de amor sumérios de rara intensidade, deu origem ao ritual do 'Casamento Sagrado': reis históricos encenavam simbolicamente o papel de Dumuzi ao lado de uma sacerdotisa que representava Inanna.",
-            "O ritual não era apenas romântico — legitimava o direito de governar e garantia, acreditava-se, a fertilidade da terra durante o reinado. Por gerações, essa cerimônia marcou a entronização de reis sumérios e babilônicos.",
+            "O ritual não era apenas romântico — legitimava o direito de governar e garantia, acreditava-se, a fertilidade da terra durante o reinado. Os testemunhos mais claros vêm de reis sumérios de cerca de 2000 a.C., e os especialistas ainda discutem o que de fato se encenava.",
             "A história do casal, porém, terminaria em tragédia: ao retornar do submundo, Inanna entregaria o próprio Dumuzi como seu substituto, encerrando abruptamente aquilo que havia começado como celebração.",
           ],
         },
@@ -301,7 +301,7 @@ window.MYTHOS_DATA = {
           hook: "Um sábio criado para ser quase perfeito perde a imortalidade por seguir um conselho bem-intencionado, porém enganoso.",
           tags: ["Sabedoria", "Morte"],
           body: [
-            "Adapa, sábio da cidade de Eridu criado por Enki com inteligência excepcional — mas não com imortalidade —, quebrou acidentalmente a asa do Vento Sul durante uma tempestade em alto-mar. Convocado ao céu por Anu para se explicar pelo ato, foi orientado por Enki a recusar qualquer comida ou bebida que lhe oferecessem lá em cima, pois seriam 'alimentos da morte'.",
+            "Adapa, sábio da cidade de Eridu criado por Enki com inteligência excepcional — mas não com imortalidade —, quebrou a asa do Vento Sul com uma maldição, furioso porque o vento virara seu barco durante uma pescaria. Convocado ao céu por Anu para se explicar pelo ato, foi orientado por Enki a recusar qualquer comida ou bebida que lhe oferecessem lá em cima, pois seriam 'alimentos da morte'.",
             "Impressionado com sua sabedoria, porém, Anu decidiu oferecer a Adapa exatamente o oposto: o pão e a água da vida eterna. Fiel à instrução recebida, Adapa recusou educadamente — sem saber que, dessa vez, estava recusando a própria imortalidade.",
             "Surpreso, Anu mandou-o de volta à Terra, agora definitivamente mortal como todos os homens. O mito explicava, para os mesopotâmicos, por que mesmo os mais sábios entre os humanos permanecem sujeitos à morte.",
           ],
@@ -312,7 +312,7 @@ window.MYTHOS_DATA = {
           tags: ["Herói", "Poder"],
           body: [
             "Os deuses escolheram Etana para ser rei da cidade de Kish, mas nenhum herdeiro vinha para garantir sua linhagem. Uma águia, antes amiga de uma serpente, traiu o pacto entre as duas ao devorar os filhotes dela e, como punição, ficou presa no fundo de um poço, incapaz de voar.",
-            "Etana a encontrou e, por compaixão, resgatou-a. Em gratidão, a águia se ofereceu para carregá-lo em voo até o céu, onde ele poderia buscar a lendária Planta do Nascimento, capaz de lhe garantir finalmente um filho.",
+            "Etana, que pedira ajuda ao deus-sol Shamash para ter um filho, foi enviado por ele até o poço e a resgatou. Em gratidão, a águia se ofereceu para carregá-lo em voo até o céu, onde ele poderia buscar a lendária Planta do Nascimento, capaz de lhe garantir finalmente um filho.",
             "Guiado pelo deus-sol Shamash, Etana subiu cada vez mais alto nas costas da águia, numa das primeiras narrativas de voo da literatura humana — um mito sobre a continuidade dinástica e a reciprocidade entre humanos e natureza.",
           ],
         },
@@ -323,7 +323,7 @@ window.MYTHOS_DATA = {
           body: [
             "Durante um banquete no céu, os deuses convidaram Ereshkigal — que, como rainha do submundo, não podia subir até eles — a enviar um representante para buscar sua porção. Nergal, deus da guerra e da peste, insultou a mensageira dela ao recusar-se a levantar em respeito.",
             "Furiosa, Ereshkigal exigiu que Nergal descesse ao submundo para ser executado por sua ofensa. Lá, porém, os dois se envolveram e passaram várias noites juntos antes que Nergal fugisse de volta à superfície sem se despedir.",
-            "Humilhada, Ereshkigal ameaçou libertar os mortos sobre os vivos caso não o tivesse de volta. Nergal retornou — desta vez à frente de um exército de demônios — mas, em vez de destruí-la, tomou-a pela mão. Os dois selaram um casamento e passaram a reinar juntos sobre o submundo.",
+            "Humilhada, Ereshkigal ameaçou libertar os mortos sobre os vivos caso não o tivesse de volta. Nergal retornou — e as versões contam o reencontro de modos diferentes: na mais antiga, ele chega com catorze demônios e a arranca do trono pelos cabelos, até que ela lhe oferece o casamento e o reino; na mais recente, os dois voltam a se abraçar. Em ambas, passam a reinar juntos sobre o submundo.",
           ],
         },
         {
@@ -399,7 +399,7 @@ window.MYTHOS_DATA = {
           body: [
             "No centro do universo nórdico ergue-se Yggdrasil, um freixo colossal cujos galhos e raízes conectam nove mundos distintos: Asgard, lar dos deuses Æsir; Vanaheim, dos deuses Vanir; Midgard, dos humanos; Jötunheim, dos gigantes; e outros reinos de elfos, anões, fogo, gelo e dos mortos.",
             "Uma águia habita seu topo, uma serpente (Nídhogg) rói suas raízes, e um esquilo corre entre as duas trocando insultos. Junto às raízes ficam os três poços sagrados, entre eles o poço de Mimir, guardião do conhecimento, e o poço das Nornas, que regam a árvore diariamente para mantê-la viva.",
-            "Yggdrasil é ao mesmo tempo eixo do mundo e relógio de seu fim: sabe-se que, no Ragnarök, ela tremerá até as raízes, mas também que sobreviverá para abrigar dois humanos que repovoarão a Terra depois do fim de tudo.",
+            "Yggdrasil é ao mesmo tempo eixo do mundo e relógio de seu fim: sabe-se que, no Ragnarök, ela tremerá até as raízes, e muitos estudiosos a identificam com o bosque onde dois humanos se abrigarão para repovoar a Terra depois do fim de tudo.",
           ],
         },
         {
@@ -429,7 +429,7 @@ window.MYTHOS_DATA = {
           body: [
             "Baldur, filho de Odin e Frigg, era tão amado que sua mãe fez com que todas as coisas do mundo — animais, plantas, pedras, doenças — jurassem nunca feri-lo. Considerando-o então invulnerável, os deuses passaram a se divertir atirando objetos contra ele, que ricocheteavam sem causar dano algum.",
             "Loki, com inveja e malícia, descobriu que Frigg havia deixado passar uma única planta pequena demais para se importar: o visco. Moldou dela um dardo e o entregou ao deus cego Höðr, irmão de Baldur, guiando sua mão durante a brincadeira.",
-            "O dardo de visco atravessou Baldur, matando-o instantaneamente. Nem mesmo uma missão desesperada ao submundo, negociando com Hel a possibilidade de trazê-lo de volta caso todas as criaturas do mundo chorassem por ele, foi suficiente: uma única giganta (o próprio Loki disfarçado) se recusou a chorar, selando o destino de Baldur — e adiantando, segundo a profecia, a chegada do Ragnarök.",
+            "O dardo de visco atravessou Baldur, matando-o instantaneamente. Nem mesmo uma missão desesperada ao submundo, negociando com Hel a possibilidade de trazê-lo de volta caso todas as criaturas do mundo chorassem por ele, foi suficiente: uma única giganta (Loki disfarçado, segundo se acreditava) se recusou a chorar, selando o destino de Baldur — e adiantando, segundo a profecia, a chegada do Ragnarök.",
           ],
         },
         {
@@ -468,7 +468,7 @@ window.MYTHOS_DATA = {
           tags: ["Astúcia", "Sabedoria"],
           body: [
             "O hidromel da poesia foi criado a partir do sangue de Kvasir, o ser mais sábio já existente, misturado a mel por dois anões traiçoeiros. Quem bebesse dele ganharia o dom da eloquência e da poesia perfeita. Após passar por mãos de gigantes, a bebida acabou guardada dentro de uma montanha, vigiada dia e noite pela giganta Gunnlöd.",
-            "Odin, disfarçado, seduziu Gunnlöd e conseguiu passar três noites com ela, ganhando permissão para beber três goles do hidromel — mas esvaziou os três potes inteiros de uma só vez.",
+            "Odin, disfarçado, seduziu Gunnlöd e conseguiu passar três noites com ela, ganhando permissão para beber três goles do hidromel — mas, a cada gole, esvaziou um dos três potes.",
             "Transformando-se em águia, fugiu voando de volta a Asgard, perseguido pelo gigante dono original da bebida (também em forma de águia). Ao entrar em Asgard, cuspiu o hidromel em recipientes preparados pelos deuses — presente que, desde então, inspira poetas e sábios em todo o mundo.",
           ],
         },
@@ -489,7 +489,7 @@ window.MYTHOS_DATA = {
           body: [
             "Segundo a profecia de uma vidente, chegará um inverno de três anos sem verão entre eles — o Fimbulwinter —, seguido pela libertação de Fenrir e Jörmungandr de suas prisões. Um navio feito de unhas de mortos, o Naglfar, zarpará carregando um exército de gigantes rumo a Asgard.",
             "Na batalha final, Odin enfrentará Fenrir e será devorado por ele; Thor matará Jörmungandr, mas morrerá em seguida envenenado por seu bafo mortal; Tyr e o cão Garm se matarão mutuamente; Loki e Heimdall se enfrentarão até a morte de ambos. O próprio Yggdrasil tremerá até as raízes, e o mundo será engolido pelo fogo e afundará no mar.",
-            "Mas o Ragnarök não é apenas um fim: das águas emergirá uma nova terra, verde e fértil; os poucos deuses sobreviventes (entre eles filhos de Thor e de Odin) se reencontrarão, e dois humanos que se esconderam dentro do próprio Yggdrasil durante a catástrofe emergirão para repovoar o mundo — um ciclo de destruição e renascimento no coração da cosmologia nórdica.",
+            "Mas o Ragnarök não é apenas um fim: das águas emergirá uma nova terra, verde e fértil; os poucos deuses sobreviventes (entre eles filhos de Thor e de Odin) se reencontrarão, e dois humanos, Líf e Lífþrasir, abrigados no bosque de Hoddmímir (que muitos estudiosos identificam com a própria Yggdrasil), emergirão para repovoar o mundo — um ciclo de destruição e renascimento no coração da cosmologia nórdica.",
           ],
         },
         {
@@ -498,18 +498,18 @@ window.MYTHOS_DATA = {
           tags: ["Amor", "Astúcia"],
           body: [
             "Freyja, deusa do amor, da fertilidade e também da guerra, avistou certa vez quatro anões forjando um colar de beleza sobrenatural, o Brísingamen. Determinada a possuí-lo, ofereceu ouro e prata, mas os anões recusaram: só aceitariam trocá-lo se ela passasse uma noite com cada um deles.",
-            "Freyja aceitou a barganha e obteve o colar, embora a história tenha corrido entre os deuses e chegado aos ouvidos de Loki, que a usaria mais tarde para chantageá-la.",
-            "O Brísingamen se tornaria a posse mais famosa de Freyja, tão associado a ela que, em algumas lendas nórdicas posteriores, chega a ser roubado por Loki disfarçado de mosca — episódio que reforça sua fama de bem valiosíssimo, digno de disputas entre deuses.",
+            "Freyja aceitou a barganha e obteve o colar, embora a história tenha corrido entre os deuses e chegado aos ouvidos de Loki, que contou tudo a Odin.",
+            "O Brísingamen se tornaria a posse mais famosa de Freyja, mas não sem disputa: por ordem de Odin, Loki entrou em seu quarto transformado em mosca e o roubou enquanto ela dormia. Para tê-lo de volta, ela precisou aceitar uma exigência de Odin: provocar uma guerra sem fim entre dois reis.",
           ],
         },
         {
           slug: "tyr-perde-a-mao", title: "Tyr Perde a Mão",
-          hook: "O deus da justiça sacrifica a própria mão para manter a palavra dada a um lobo.",
+          hook: "O mais ousado dos deuses entrega a própria mão para que um lobo se deixe amarrar.",
           tags: ["Sacrifício", "Justiça"],
           body: [
-            "Entre todos os deuses nórdicos, Tyr era o único associado diretamente à justiça, às leis e aos juramentos solenes. Foi por isso que, quando os deuses precisaram convencer o lobo Fenrir a se deixar amarrar pela fita mágica Gleipnir, coube a Tyr provar que não havia traição em jogo.",
+            "Snorri descreve Tyr como o mais ousado e corajoso dos deuses, aquele que os guerreiros deviam invocar. Quando os deuses precisaram convencer o lobo Fenrir a se deixar amarrar pela fita mágica Gleipnir, só ele aceitou dar ao lobo a garantia que ele pedia.",
             "Ele colocou a própria mão dentro da boca do lobo como garantia. Quando Fenrir descobriu que estava preso e não conseguia se soltar, fechou as mandíbulas com toda a força.",
-            "Tyr perdeu a mão, mas manteve sua reputação de deus que cumpre a palavra mesmo ao custo do próprio corpo — um sacrifício que os nórdicos entendiam como o preço legítimo da justiça verdadeira, e uma ironia amarga: o deus dos pactos precisou violar a confiança de Fenrir para proteger todos os outros.",
+            "Os outros deuses riram; Tyr, que perdera a mão, não. Estudiosos modernos costumam ligá-lo às assembleias e aos juramentos, e o episódio ganha então uma ironia amarga: o deus dos pactos precisou violar a confiança de Fenrir para proteger todos os outros.",
           ],
         },
         {

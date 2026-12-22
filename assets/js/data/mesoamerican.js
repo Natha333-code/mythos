@@ -98,8 +98,8 @@ window.MYTHOS_DATA.mythologies.mesoamerican = {
       hook: "O sábio rei de Tula é enganado por um espelho e uma bebida — e parte para o oriente, prometendo voltar.",
       tags: ["Asteca", "Tolteca", "Exílio"],
       body: [
-        "Em Tollan (Tula), a lendária capital dos toltecas, reinava o sacerdote-rei Quetzalcóatl, que ensinara ao povo a escrita, o calendário, as artes e a agricultura, e se opunha aos sacrifícios humanos, oferecendo apenas flores, borboletas e serpentes. Tezcatlipoca, seu rival, decidiu derrubá-lo.",
-        "Tezcatlipoca mostrou a Quetzalcóatl um espelho de obsidiana, no qual o rei se viu velho e enrugado e ficou aterrorizado. Depois lhe ofereceu pulque, a bebida fermentada do agave, dizendo que era um remédio. Quetzalcóatl bebeu até se embriagar e, esquecendo seus votos, passou a noite com sua irmã, Quetzalpétlatl.",
+        "Em Tollan (Tula), a lendária capital dos toltecas, reinava o sacerdote-rei Quetzalcóatl, que ensinara ao povo a escrita, o calendário, as artes e a agricultura, e se opunha aos sacrifícios humanos, oferecendo apenas serpentes, pássaros e borboletas. Tezcatlipoca, seu rival, decidiu derrubá-lo.",
+        "Tezcatlipoca mostrou a Quetzalcóatl um espelho, no qual o rei se viu velho e enrugado e ficou aterrorizado. Depois lhe ofereceu pulque, a bebida fermentada do agave, dizendo que era um remédio. Quetzalcóatl bebeu até se embriagar e, esquecendo seus votos, passou a noite com sua irmã, Quetzalpétlatl.",
         "Envergonhado ao acordar, Quetzalcóatl abandonou Tula e partiu para o leste. Em uma versão, chegou à beira do mar, ateou fogo a si mesmo e seu coração tornou-se a estrela da manhã; em outra, partiu numa jangada de serpentes, prometendo voltar. Fontes espanholas posteriores ligaram essa promessa à chegada de Cortés, mas muitos historiadores hoje consideram essa associação uma criação do período colonial.",
       ],
     },

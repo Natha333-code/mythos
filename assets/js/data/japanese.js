@@ -122,7 +122,7 @@ window.MYTHOS_DATA.mythologies.japanese = {
       body: [
         "Amaterasu decidiu que a terra devia ser governada por seus descendentes. Depois que Ōkuninushi aceitou ceder o governo do mundo visível, ela enviou seu neto Ninigi, entregando-lhe três tesouros: o espelho Yata-no-Kagami, a joia Yasakani-no-Magatama e a espada Kusanagi. Ninigi desceu do céu e pousou no monte Takachiho, em Kyushu.",
         "Na terra, Ninigi apaixonou-se por Konohanasakuya-hime, a princesa das árvores em flor. O pai dela, o deus das montanhas, ofereceu-lhe também a irmã mais velha, Iwanaga-hime, a princesa das rochas — mas Ninigi, achando-a feia, devolveu-a e ficou apenas com a mais nova.",
-        "O deus das montanhas explicou então o significado do gesto: com a princesa das rochas, a vida dos descendentes de Ninigi seria duradoura como a pedra; com a das flores, seria bela, mas breve como as flores de cerejeira. Por isso, diz o Kojiki, a vida dos imperadores — e dos humanos — não é eterna.",
+        "O deus das montanhas explicou então o significado do gesto: com a princesa das rochas, a vida dos descendentes de Ninigi seria duradoura como a pedra; com a das flores, seria bela, mas breve como as flores de cerejeira. Por isso, diz o Kojiki, a vida dos imperadores não é eterna; numa variante do Nihon Shoki, a maldição vale para toda a humanidade.",
       ],
     },
     {
@@ -142,7 +142,7 @@ window.MYTHOS_DATA.mythologies.japanese = {
       body: [
         "O príncipe Ōusu, filho do lendário imperador Keikō, era tão violento que o pai, temendo-o, o enviou em missões arriscadas e distantes. Na primeira, disfarçado de moça, infiltrou-se num banquete dos chefes Kumaso e os matou; o mais jovem, antes de morrer, deu-lhe o nome de Yamato Takeru, 'o bravo de Yamato'.",
         "Enviado depois para o leste, recebeu de sua tia, sacerdotisa do santuário de Ise, a espada Kusanagi. Numa planície, inimigos atearam fogo ao capim ao redor dele; Yamato Takeru cortou a vegetação com a espada e acendeu um contrafogo, escapando. Por isso a espada ganhou o nome de Kusanagi, 'cortadora de capim'.",
-        "No caminho de volta, deixou a espada com a esposa e foi enfrentar sozinho o deus do monte Ibuki, que o castigou com uma tempestade de granizo e febre. Enfraquecido, morreu longe de casa, recitando poemas de saudade. Diz-se que sua alma saiu do túmulo como um grande pássaro branco e voou rumo à sua terra.",
+        "No caminho de volta, deixou a espada com a esposa e foi enfrentar sozinho o deus do monte Ibuki, que o castigou com uma violenta chuva de gelo e o deixou atordoado. Enfraquecido, morreu longe de casa, recitando poemas de saudade. Diz-se que sua alma saiu do túmulo como um grande pássaro branco e voou rumo à sua terra.",
       ],
     },
     {

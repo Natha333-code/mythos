@@ -53,7 +53,7 @@ window.MYTHOS_DATA.mythologies.celtic = {
       body: [
         "Enquanto Nuada celebrava um banquete em Tara, um jovem guerreiro chegou aos portões e pediu para entrar. O porteiro explicou a regra: só entrava quem dominasse uma arte que ninguém mais na corte possuísse.",
         "O jovem, Lugh, ofereceu-se como carpinteiro — já havia um. Como ferreiro — também havia. Como guerreiro, harpista, herói, poeta, historiador, feiticeiro, médico, copeiro e artesão do bronze — e para cada ofício havia alguém. Então Lugh perguntou: 'E há alguém que domine todas essas artes ao mesmo tempo?'. Não havia, e ele entrou.",
-        "Lá dentro, venceu o campeão no xadrez e lançou uma pedra que nem oitenta bois conseguiam mover. Tocou a harpa de modo a fazer a corte chorar, rir e dormir. Nuada, reconhecendo seu talento, entregou-lhe o comando na guerra contra os fomorianos. Ele ficou conhecido como Samildánach, 'o hábil em todas as artes'.",
+        "Lá dentro, ganhou todas as partidas de xadrez. O campeão Ogma, para desafiá-lo, atirou para fora do salão uma pedra que exigia oitenta juntas de bois para ser movida, e Lugh a lançou de volta ao lugar. Tocou a harpa de modo a fazer a corte chorar, rir e dormir. Nuada, reconhecendo seu talento, entregou-lhe o comando na guerra contra os fomorianos. Ele ficou conhecido como Samildánach, 'o hábil em todas as artes'.",
       ],
     },
     {
@@ -63,7 +63,7 @@ window.MYTHOS_DATA.mythologies.celtic = {
       body: [
         "A grande batalha entre os Tuatha Dé Danann e os fomorianos foi preparada com magia: os ferreiros fabricavam lanças em três golpes de martelo, os médicos tinham uma fonte que curava os feridos durante a noite, e a Morrígan prometeu ao Dagda o sangue do rei inimigo.",
         "O maior perigo era Balor, rei dos fomorianos, que tinha um olho venenoso: sempre fechado, precisava de quatro homens para levantar a pálpebra, e tudo o que esse olho fitasse morria. Uma profecia dizia que Balor seria morto pelo próprio neto — e o neto era Lugh, filho de sua filha Ethniu.",
-        "Na batalha, Nuada caiu sob o olhar de Balor. Quando a pálpebra do gigante se ergueu de novo, Lugh lançou com sua funda uma pedra que atravessou o olho e saiu pela nuca, de modo que o olhar mortal se voltou contra o próprio exército fomoriano. Os fomorianos foram expulsos da Irlanda para sempre, e Lugh tornou-se rei.",
+        "Na batalha, Nuada morreu pelas mãos de Balor. Quando a pálpebra do gigante se ergueu de novo, Lugh lançou com sua funda uma pedra que atravessou o olho e saiu pela nuca, de modo que o olhar mortal se voltou contra o próprio exército fomoriano. Os fomorianos foram expulsos da Irlanda para sempre, e Lugh tornou-se rei.",
       ],
     },
     {
@@ -172,7 +172,7 @@ window.MYTHOS_DATA.mythologies.celtic = {
       tags: ["Transformação", "Traição", "Mabinogion"],
       body: [
         "Arianrhod lançou sobre o filho, Lleu Llaw Gyffes, uma maldição: ele jamais teria uma esposa da raça humana. Os magos Gwydion e Math resolveram o problema criando uma mulher das flores do carvalho, da giesta e da ulmária, e a chamaram Blodeuwedd, 'rosto de flores'.",
-        "Blodeuwedd, porém, nunca escolheu aquele casamento. Apaixonou-se por Gronw Pebr, um caçador, e os dois tramaram a morte de Lleu. Como ele só podia ser morto em condições muito específicas — nem dentro nem fora de casa, nem a pé nem a cavalo —, ela descobriu o segredo com astúcia e o revelou a Gronw.",
+        "Blodeuwedd, porém, nunca escolheu aquele casamento. Apaixonou-se por Gronw Pebr, senhor de Penllyn, que passava por ali caçando, e os dois tramaram a morte de Lleu. Como ele só podia ser morto em condições muito específicas — nem dentro nem fora de casa, nem a pé nem a cavalo —, ela descobriu o segredo com astúcia e o revelou a Gronw.",
         "Atingido pela lança, Lleu transformou-se numa águia e voou para longe. Gwydion o encontrou, devolveu-lhe a forma humana, e Lleu matou Gronw. A Blodeuwedd, Gwydion não deu a morte, mas a transformou numa coruja, condenada a viver na noite e a ser hostilizada pelas outras aves. Hoje muitos leitores veem nela uma figura trágica, criada sem poder escolher.",
       ],
     },

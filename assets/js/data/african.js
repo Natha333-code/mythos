@@ -20,7 +20,7 @@ window.MYTHOS_DATA.mythologies.african = {
     { parents: "Iemanjá (mãe dos orixás, em muitas tradições)", children: ["Ogum", "Oxóssi", "Xangô"] },
     { parents: "Nanã", children: ["Obaluaê (Omolu)", "Oxumarê"] },
     { parents: "Odudua", children: ["Oraniã, fundador de Oyó"] },
-    { parents: "Oraniã", children: ["Xangô, terceiro alafim de Oyó"] },
+    { parents: "Oraniã", children: ["Xangô, alafim de Oyó"] },
     { parents: "Oxum & Oxóssi (tradição afro-brasileira)", children: ["Logunedé"] },
   ],
   stories: [
@@ -79,7 +79,7 @@ window.MYTHOS_DATA.mythologies.african = {
       hook: "Um rei que cuspia fogo, um raio que destrói o próprio palácio, e um grito: 'O rei não se enforcou!'",
       tags: ["Realeza", "Trovão", "Justiça"],
       body: [
-        "Xangô foi, segundo a tradição, o terceiro alafim (rei) de Oyó, o poderoso império yorubá. Valente e temperamental, tinha o poder de lançar fogo pela boca e de atrair os raios. Por trás de seu machado de dupla lâmina, o oxé, estava a ideia de que a justiça golpeia para os dois lados.",
+        "Xangô foi, segundo a tradição, um dos primeiros alafins (reis) de Oyó, o poderoso império yorubá. Valente e temperamental, tinha o poder de lançar fogo pela boca e de atrair os raios. Por trás de seu machado de dupla lâmina, o oxé, estava a ideia de que a justiça golpeia para os dois lados.",
         "Em uma das versões mais contadas, Xangô testava um preparado mágico para chamar os raios quando perdeu o controle: um raio caiu sobre seu próprio palácio, destruindo-o e matando membros de sua família. Arrasado — ou, em outras versões, desafiado por seus generais —, ele abandonou Oyó e partiu para a floresta.",
         "Corria a notícia de que o rei havia se enforcado, mas seus seguidores proclamaram: 'Obá kò so!' — 'O rei não se enforcou!'. Xangô não morrera: havia subido ao céu e se tornado orixá, e a prova era que os raios continuavam a cair sobre quem o ofendia. Ele é cultuado como o senhor do trovão e da justiça.",
       ],
