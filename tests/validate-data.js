@@ -16,6 +16,9 @@ const err = (scope, msg) => errors.push(`[${scope}] ${msg}`);
 
 if (srcs[0] !== "assets/js/data.js") err("index.html", "assets/js/data.js deve ser o primeiro script de dados");
 
+const shareImage = (html.match(/property="og:image" content="https:\/\/[^"]*?\/mythos\/([^"]+)"/) || [])[1];
+if (!shareImage || !fs.existsSync(path.join(root, shareImage))) err("index.html", "og:image ausente ou aponta para arquivo inexistente");
+
 const ctx = vm.createContext({ window: {} });
 for (const src of srcs) {
   try {

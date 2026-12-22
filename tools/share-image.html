@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Molde da imagem de compartilhamento (1200×630). Gerada por: node tools/gen_share.js -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; }
+  .texto { position: absolute; left: 64px; top: 0; height: 630px; width: 560px; display: flex; flex-direction: column; justify-content: center; }
+  .marca { font-family: var(--serif); font-size: 34px; font-weight: 600; margin: 0 0 34px; }
+  .marca em { color: var(--latao); font-weight: 400; }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: 98px; line-height: .95; letter-spacing: -.015em; margin: 0 0 32px; }
+  h1 span { display: block; font-style: italic; font-weight: 400; color: var(--latao); }
+  .frase { font-size: 29px; line-height: 1.4; color: var(--text-secondary); margin: 0; padding-top: 26px; border-top: 1px solid var(--border-strong); max-width: 470px; text-wrap: balance; }
+  canvas { position: absolute; right: 30px; top: 12px; width: 562px; height: 607px; }
+</style>
+</head>
+<body>
+<div class="texto">
+  <p class="marca">MYTH<em>os</em></p>
+  <h1>Mitologias <span>do Mundo</span></h1>
+  <p class="frase">Deuses, heróis e histórias de dez tradições</p>
+</div>
+<canvas id="esfera"></canvas>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/data/egyptian.js"></script>
+<script src="../assets/js/data/hindu.js"></script>
+<script src="../assets/js/data/japanese.js"></script>
+<script src="../assets/js/data/chinese.js"></script>
+<script src="../assets/js/data/celtic.js"></script>
+<script src="../assets/js/data/african.js"></script>
+<script src="../assets/js/data/mesoamerican.js"></script>
+<script src="../assets/js/data/pantheon.js"></script>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/armillary.js"></script>
+<script>
+  const D = window.MYTHOS_DATA;
+  window.MythosArmillary.init(document.getElementById("esfera"), D.order.map((slug) => {
+    const m = D.mythologies[slug];
+    return { slug, nome: m.name, regiao: m.region, era: m.era, emblema: D.pantheon[slug].emblem, lat: m.lat, lon: m.lon };
+  }), { estatico: true, onHover() {}, onPick() {} });
+</script>
+</body>
+</html>

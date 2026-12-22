@@ -10,6 +10,7 @@ Site interativo com um repositório das principais mitologias do mundo: panteõe
 - **Linha do tempo comparativa** — de 3500 a.C. até hoje, com o período de cada tradição e os marcos e fontes escritas, ligados às histórias.
 - **Mapa de arquétipos** — 14 temas (dilúvio, trapaceiro, descida ao submundo, corpo que vira mundo…) cruzados com as 10 tradições, com as histórias de cada versão.
 - **Emblemas em traço (SVG)** — 59 ícones desenhados no código: o atributo de cada divindade principal (raio de Zeus, Mjölnir, wedjat, oxé de Xangô…) e um emblema por tradição.
+- **Imagem de compartilhamento** — `assets/img/compartilhar.jpg`, gerada a partir de `tools/share-image.html` com `node tools/gen_share.js`.
 - **História do dia** — na página inicial, escolhida pela data; passa pelas 141 histórias alternando as tradições (`assets/js/daily.js`).
 - **Páginas das divindades** — 51 páginas (`#/mitologia/greek/divindade/zeus`) com quem é, culto, família, histórias, fontes e figuras parecidas em outras tradições (`assets/js/data/deities.js`).
 - **Busca global** (`Ctrl+K` ou `/`) — tradições, divindades, histórias, arquétipos e glossário, sem diferença de acentos, com navegação por teclado.
