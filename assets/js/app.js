@@ -872,7 +872,7 @@
           <section class="lp-sources"><h2>Créditos</h2>
             <ul>
               <li>Letras: Bodoni Moda e Literata, pelo Google Fonts</li>
-              <li>Obras de arte: todas em domínio público, com imagens do Museu Metropolitano de Arte e do Wikimedia Commons. A origem de cada uma está na legenda. Por enquanto, têm obra as histórias greco-romanas, nórdicas, egípcias, japonesas e hindus</li>
+              <li>Obras de arte: todas em domínio público, com imagens do Museu Metropolitano de Arte, do Wikimedia Commons, do Projeto Gutenberg e do Internet Archive. A origem de cada uma está na legenda. Por enquanto, têm obra as histórias greco-romanas, mesopotâmicas, nórdicas, egípcias, celtas, hindus, japonesas e chinesas</li>
               <li>Globo: D3 e world-atlas, com mapas do Natural Earth</li>
             </ul>
           </section>
