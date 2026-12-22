@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://natha333-code.github.io/mythos/sitemap.xml
+Sitemap: https://atlasdosmitos.com.br/sitemap.xml
