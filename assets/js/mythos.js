@@ -4470,6 +4470,19 @@ window.mythosIcon = function (key, cls) {
     ishtar: "inanna", shamash: "utu", ea: "enki", tamuz: "dumuzi", tor: "thor", wotan: "odin",
     iansa: "oia", omolu: "obaluae", oxala: "obatala", ogun: "ogum", eshu: "exu", elegbara: "exu", shango: "xango",
     oshun: "oxum", yemanja: "iemanja", yemoja: "iemanja", oshosi: "oxossi",
+    // nomes em inglês, para quem lê o site pelo tradutor do navegador
+    athena: "atena", apollo: "apolo", aphrodite: "afrodite", hephaestus: "hefesto", dionysus: "dioniso", persephone: "persefone",
+    cronus: "cronos", kronos: "cronos", rhea: "reia", helios: "helio", hyperion: "hiperion", prometheus: "prometeu", epimetheus: "epimeteu",
+    icarus: "icaro", perseus: "perseu", theseus: "teseu", orpheus: "orfeu", eurydice: "euridice", achilles: "aquiles", oedipus: "edipo",
+    narcissus: "narciso", echo: "eco", sisyphus: "sisifo", pygmalion: "pigmaliao",
+    nephthys: "neftis", seth: "set", maat: "ma'at", sargon: "sargao", baldr: "baldur", freya: "freyja",
+    oya: "oia", obaluaye: "obaluae", oshumare: "oxumare", orisha: "orixa", buddha: "buda",
+    // temas e tradições em inglês
+    flood: "diluvio", underworld: "submundo", trickster: "trapaceiro", snake: "serpente", sun: "sol", moon: "lua", death: "morte",
+    rebirth: "renascimento", creation: "criacao", clay: "barro", wisdom: "sabedoria", chaos: "caos",
+    titan: "tita", valkyrie: "valquiria", oracle: "oraculo", nymph: "ninfa", ziggurat: "zigurate", shinto: "xintoismo",
+    greek: "greco", norse: "nordica", egyptian: "egipcia", celtic: "celta", japanese: "japonesa", chinese: "chinesa", african: "africana",
+    mesopotamian: "mesopotamica", sumerian: "sumeria", aztec: "asteca", mayan: "maia",
   };
   // O que vale como acerto para um termo: ele mesmo (início de palavra) ou o nome equivalente (palavra inteira).
   function variants(term) {
@@ -4477,6 +4490,12 @@ window.mythosIcon = function (key, cls) {
     return [{ t: term }, ...[...new Set(names.map((k) => ALIASES[k]))].map((t) => ({ t, whole: true }))];
   }
   const hits = (text, v) => positions(text, v.t).filter((p) => !v.whole || !isWordChar(text[p + v.t.length]));
+
+  // Filtro do glossário: o trecho digitado em qualquer lugar do texto, ou o nome equivalente.
+  function matches(text, query) {
+    const n = norm(text), q = norm(query).trim();
+    return n.includes(q) || variants(q).slice(1).some((v) => hits(n, v).length > 0);
+  }
 
   // "Atum (Rá-Atum)" → "Atum": o mesmo rótulo usado na constelação.
   const starName = (s) => String(s).split(/\s*(?:,|\(|—)\s*/)[0].trim();
@@ -4654,7 +4673,67 @@ window.mythosIcon = function (key, cls) {
     return search(index, s, 1).length ? s : null;
   }
 
-  window.MythosSearch = { buildIndex, search, suggest, ALIASES, norm, slugify };
+  window.MythosSearch = { matches, buildIndex, search, suggest, ALIASES, norm, slugify };
+})();
+
+;
+/* assets/js/names.js */
+/* Nomes próprios que o tradutor do navegador não deve mexer ("Exu", "Rá", "Axé"…) — função pura, sem DOM.
+   Ficam de fora os nomes aportuguesados que têm outra forma em cada língua (Atena → Athena, Osíris → Osiris):
+   esses o tradutor deve traduzir, e a lista ABERTOS registra as divindades nessa situação. */
+(function () {
+  "use strict";
+  const NOMES = [
+    // iorubá
+    "Exu", "Ogum", "Xangô", "Oxum", "Oxóssi", "Iemanjá", "Obatalá", "Oxalá", "Odudua", "Orunmilá", "Olodumare", "Olokun", "Nanã",
+    "Obaluaê", "Omolu", "Oxumarê", "Oraniã", "Logunedé", "Oiá", "Iansã", "Ifá", "Axé", "Itã", "Odu", "Orí", "Ebó", "Orun", "Aiyê",
+    // egípcia
+    "Rá", "Atum", "Shu", "Tefnut", "Geb", "Nut", "Set", "Hathor", "Sekhmet", "Ma'at", "Ptah", "Khnum", "Khonsu", "Mut", "Duat",
+    // mesopotâmica
+    "Anu", "Enki", "Ea", "Inanna", "Ishtar", "Utu", "Shamash", "Marduk", "Tiamat", "Apsu", "Enlil", "Ereshkigal", "Nergal", "Dumuzi",
+    "Gilgamesh", "Enkidu", "Adapa", "Etana", "Enuma Elish",
+    // nórdica
+    "Odin", "Thor", "Freyja", "Freyr", "Tyr", "Loki", "Baldur", "Fenrir", "Frigg", "Njord", "Skadi", "Ymir", "Mimir", "Sleipnir", "Hel",
+    "Yggdrasil", "Ragnarök", "Mjölnir", "Asgard", "Midgard",
+    // celta
+    "Dagda", "Lugh", "Morrígan", "Brigid", "Manannán mac Lir", "Manannán", "Lir", "Nuada", "Balor", "Aengus", "Cú Chulainn", "Fionn", "Oisín",
+    "Pwyll", "Annwn", "Taliesin", "Ceridwen", "Blodeuwedd", "Tuatha Dé Danann", "Tír na nÓg", "Mag Tuired",
+    // hindu
+    "Brahma", "Vishnu", "Shiva", "Lakshmi", "Krishna", "Indra", "Vritra", "Manu", "Matsya", "Vamana", "Narasimha", "Prahlada", "Sati",
+    "Daksha", "Ganesha", "Parvati", "Durga", "Kali", "Rama", "Sita", "Savitri", "Yama", "Purusha", "Mahishasura",
+    // japonesa
+    "Amaterasu", "Susanoo", "Tsukuyomi", "Izanagi", "Izanami", "Ninigi", "Yomi", "Uke Mochi", "Yamata no Orochi", "Ōkuninushi", "Inaba",
+    "Umisachi", "Yamasachi", "Yamato Takeru", "Urashima Tarō",
+    // chinesa
+    "Pangu", "Nüwa", "Fuxi", "Hou Yi", "Chang'e", "Gonggong", "Buzhou", "Shennong", "Huangdi", "Chiyou", "Kuafu", "Jingwei", "Gun", "Yu", "Sun Wukong",
+    // mesoamericana
+    "Quetzalcóatl", "Kukulkán", "Tezcatlipoca", "Huitzilopochtli", "Tlaloc", "Hunahpú", "Hun Hunahpú", "Xbalanqué", "Vucub Caquix", "Coatlicue",
+    "Coyolxauhqui", "Tlaltecuhtli", "Nanahuatzin", "Tecciztécatl", "Mictlán", "Xibalbá", "Tenochtitlan", "Popol Vuh",
+  ];
+  const ABERTOS = ["Zeus", "Atena", "Poseidon", "Apolo", "Hermes", "Osíris", "Ísis", "Hórus", "Imperador de Jade"];
+
+  // Nomes compostos primeiro, para "Hun Hunahpú" não ser marcado só pela metade. No HTML o apóstrofo vem como &#39;.
+  const alternativas = [...NOMES].sort((a, b) => b.length - a.length).map((n) => n.replace("'", "(?:'|&#39;)")).join("|");
+  const nome = () => new RegExp(`(?<![\\p{L}\\p{M}\\d&#])(?:${alternativas})(?![\\p{L}\\p{M}\\d])`, "gu");
+
+  // Marca os nomes no texto de um trecho de HTML, sem tocar em atributos. Usa <bdi>, que não muda a aparência;
+  // dentro de um desenho SVG ele não é permitido, e ali quem recebe a marca é o próprio <text>.
+  function keep(html) {
+    const parts = String(html).match(/<!--[\s\S]*?-->|<[^>]*>|[^<]+/g) || [];
+    const re = nome();
+    let svg = 0;
+    return parts.map((p, i) => {
+      if (p[0] === "<") {
+        if (/^<svg\b/.test(p) && !p.endsWith("/>")) svg++;
+        else if (/^<\/svg/.test(p)) svg--;
+        else if (svg && /^<text\b/.test(p) && (parts[i + 1] || "").search(re) !== -1) return p.replace("<text", '<text translate="no"');
+        return p;
+      }
+      return svg || /^<option\b/.test(parts[i - 1] || "") ? p : p.replace(re, '<bdi translate="no">$&</bdi>');
+    }).join("");
+  }
+
+  window.MythosNames = { NOMES, ABERTOS, keep };
 })();
 
 ;
@@ -5546,7 +5625,7 @@ window.mythosIcon = function (key, cls) {
   const Pages = window.MythosPages;
   // O menu e o rodapé têm endereços relativos à página que abriu o site; fixa-os antes que o endereço mude.
   document.querySelectorAll("#app a[href]").forEach((el) => { el.href = el.href; });
-  const setHtml = (el, html) => { el.innerHTML = Pages.links(html, ROOT); };
+  const setHtml = (el, html) => { el.innerHTML = window.MythosNames.keep(Pages.links(html, ROOT)); };
   const urlOf = (r) => ROOT + Pages.toPath(r);
 
   // Links antigos (…/mythos/#/mitologia/greek) continuam valendo: viram o endereço atual da mesma página.
@@ -5901,7 +5980,7 @@ window.mythosIcon = function (key, cls) {
             <h2>Parecidos em outras tradições</h2>
             ${parecidas.map((k) => `
               <div class="mg-theme dv-kin" style="--myth-color:${DATA.mythologies[k.myth].color}">
-                <a class="mg-theme-name" href="${MD.url(k.myth, k.deity)}">${mythosIcon(k.deity.icon)}${esc(k.deity.name)}</a>
+                <a class="mg-theme-name" href="${MD.url(k.myth, k.deity)}">${mythosIcon(k.deity.icon)}<span>${esc(k.deity.name)}</span></a>
                 <p><i>${esc(DATA.mythologies[k.myth].name)}</i> ${rich(k.note)}</p>
               </div>`).join("")}
           </aside>
@@ -5944,10 +6023,11 @@ window.mythosIcon = function (key, cls) {
     const input = document.getElementById("glossary-input");
     const firstLetter = (t) => norm(t).replace(/[^a-z]/g, "").charAt(0).toUpperCase() || "#";
 
+    const { matches } = window.MythosSearch;
     function paint() {
       const q = norm(input.value.trim());
       const items = DATA.glossary
-        .filter((g) => (!filtro || g.myth === filtro) && (!q || norm(g.term).includes(q) || norm(g.def).includes(q)))
+        .filter((g) => (!filtro || g.myth === filtro) && (!q || matches(g.term, q) || matches(g.def, q)))
         .sort((a, b) => norm(a.term).localeCompare(norm(b.term), "pt"));
       const groups = new Map();
       items.forEach((g) => { const L = firstLetter(g.term); if (!groups.has(L)) groups.set(L, []); groups.get(L).push(g); });
@@ -6081,6 +6161,7 @@ window.mythosIcon = function (key, cls) {
   }
   const rtYearLabel = (y) => (y < 0 ? `${-y} a.C.` : y === 0 ? "1 d.C." : `${y}`);
   let rtSelected = null;
+  let rtNotesWatch = null;
 
   // no celular os botões de tradição ficam numa fila que rola: traz o escolhido para a vista, sem mexer na página
   function revealInRow(btn) {
@@ -6196,22 +6277,31 @@ window.mythosIcon = function (key, cls) {
 
     // posiciona as anotações sem sobreposição e desenha as linhas-guia
     const els = chart.querySelectorAll(".rt-note");
-    let floor = 0;
-    const paths = [];
-    notes.forEach((n, k) => {
-      const el = els[k];
-      const top = Math.max(n.y - (compact ? 11 : 12), floor);
-      el.style.top = `${top}px`;
-      floor = top + el.offsetHeight + (compact ? 4 : 10);
-      const ty = top + (compact ? 11 : 12);
-      const xa = G + lanesW + 8;
-      paths.push(`<path d="M${n.x + 6} ${n.y} H${xa} L${X0 - 10} ${ty} H${X0 - 2}" style="stroke:${DATA.mythologies[n.slug].color}" class="${n.dim.trim()}"/>`);
-    });
-    const needed = Math.max(H, floor + 20);
-    chart.style.height = `${needed}px`;
-    const svg = chart.querySelector(".rt-leaders");
-    svg.setAttribute("height", needed);
-    svg.innerHTML = paths.join("");
+    function place() {
+      let floor = 0;
+      const paths = [];
+      notes.forEach((n, k) => {
+        const el = els[k];
+        const top = Math.max(n.y - (compact ? 11 : 12), floor);
+        el.style.top = `${top}px`;
+        floor = top + el.offsetHeight + (compact ? 4 : 10);
+        const ty = top + (compact ? 11 : 12);
+        const xa = G + lanesW + 8;
+        paths.push(`<path d="M${n.x + 6} ${n.y} H${xa} L${X0 - 10} ${ty} H${X0 - 2}" style="stroke:${DATA.mythologies[n.slug].color}" class="${n.dim.trim()}"/>`);
+      });
+      const needed = Math.max(H, floor + 20);
+      chart.style.height = `${needed}px`;
+      const svg = chart.querySelector(".rt-leaders");
+      svg.setAttribute("height", needed);
+      svg.innerHTML = paths.join("");
+    }
+    place();
+    // O tradutor do navegador muda a altura das anotações: só as reposiciona, sem reescrever o texto já traduzido.
+    if (rtNotesWatch) rtNotesWatch.disconnect();
+    if (window.ResizeObserver) {
+      rtNotesWatch = new ResizeObserver(place);
+      els.forEach((el) => rtNotesWatch.observe(el));
+    }
   }
 
   function rtSelect(slug) {

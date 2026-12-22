@@ -22,6 +22,7 @@ const scripts = [
   "assets/js/data/artworks.js",
   "assets/js/icons.js",
   "assets/js/search.js",
+  "assets/js/names.js",
   "assets/js/deities.js",
   "assets/js/pages.js",
   "assets/js/daily.js",
@@ -33,8 +34,8 @@ const scripts = [
 function load() {
   const html = read("index.html");
   const ctx = vm.createContext({ window: {} });
-  for (const f of scripts.filter((x) => /js\/(data.*|icons|search|deities|pages)\.js$/.test(x))) vm.runInContext(read(f), ctx, { filename: f });
+  for (const f of scripts.filter((x) => /js\/(data.*|icons|search|names|deities|pages)\.js$/.test(x))) vm.runInContext(read(f), ctx, { filename: f });
   const w = ctx.window;
-  return { html, D: w.MYTHOS_DATA, slugify: w.MythosSearch.slugify, Pages: w.MythosPages, Deities: w.MythosDeities, icon: w.mythosIcon };
+  return { html, D: w.MYTHOS_DATA, slugify: w.MythosSearch.slugify, Pages: w.MythosPages, Deities: w.MythosDeities, Names: w.MythosNames, icon: w.mythosIcon };
 }
 module.exports = { root, read, scripts, load };

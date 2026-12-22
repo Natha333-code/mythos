@@ -9,7 +9,7 @@
   const Pages = window.MythosPages;
   // O menu e o rodapé têm endereços relativos à página que abriu o site; fixa-os antes que o endereço mude.
   document.querySelectorAll("#app a[href]").forEach((el) => { el.href = el.href; });
-  const setHtml = (el, html) => { el.innerHTML = Pages.links(html, ROOT); };
+  const setHtml = (el, html) => { el.innerHTML = window.MythosNames.keep(Pages.links(html, ROOT)); };
   const urlOf = (r) => ROOT + Pages.toPath(r);
 
   // Links antigos (…/mythos/#/mitologia/greek) continuam valendo: viram o endereço atual da mesma página.
@@ -364,7 +364,7 @@
             <h2>Parecidos em outras tradições</h2>
             ${parecidas.map((k) => `
               <div class="mg-theme dv-kin" style="--myth-color:${DATA.mythologies[k.myth].color}">
-                <a class="mg-theme-name" href="${MD.url(k.myth, k.deity)}">${mythosIcon(k.deity.icon)}${esc(k.deity.name)}</a>
+                <a class="mg-theme-name" href="${MD.url(k.myth, k.deity)}">${mythosIcon(k.deity.icon)}<span>${esc(k.deity.name)}</span></a>
                 <p><i>${esc(DATA.mythologies[k.myth].name)}</i> ${rich(k.note)}</p>
               </div>`).join("")}
           </aside>
@@ -407,10 +407,11 @@
     const input = document.getElementById("glossary-input");
     const firstLetter = (t) => norm(t).replace(/[^a-z]/g, "").charAt(0).toUpperCase() || "#";
 
+    const { matches } = window.MythosSearch;
     function paint() {
       const q = norm(input.value.trim());
       const items = DATA.glossary
-        .filter((g) => (!filtro || g.myth === filtro) && (!q || norm(g.term).includes(q) || norm(g.def).includes(q)))
+        .filter((g) => (!filtro || g.myth === filtro) && (!q || matches(g.term, q) || matches(g.def, q)))
         .sort((a, b) => norm(a.term).localeCompare(norm(b.term), "pt"));
       const groups = new Map();
       items.forEach((g) => { const L = firstLetter(g.term); if (!groups.has(L)) groups.set(L, []); groups.get(L).push(g); });
@@ -544,6 +545,7 @@
   }
   const rtYearLabel = (y) => (y < 0 ? `${-y} a.C.` : y === 0 ? "1 d.C." : `${y}`);
   let rtSelected = null;
+  let rtNotesWatch = null;
 
   // no celular os botões de tradição ficam numa fila que rola: traz o escolhido para a vista, sem mexer na página
   function revealInRow(btn) {
@@ -659,22 +661,31 @@
 
     // posiciona as anotações sem sobreposição e desenha as linhas-guia
     const els = chart.querySelectorAll(".rt-note");
-    let floor = 0;
-    const paths = [];
-    notes.forEach((n, k) => {
-      const el = els[k];
-      const top = Math.max(n.y - (compact ? 11 : 12), floor);
-      el.style.top = `${top}px`;
-      floor = top + el.offsetHeight + (compact ? 4 : 10);
-      const ty = top + (compact ? 11 : 12);
-      const xa = G + lanesW + 8;
-      paths.push(`<path d="M${n.x + 6} ${n.y} H${xa} L${X0 - 10} ${ty} H${X0 - 2}" style="stroke:${DATA.mythologies[n.slug].color}" class="${n.dim.trim()}"/>`);
-    });
-    const needed = Math.max(H, floor + 20);
-    chart.style.height = `${needed}px`;
-    const svg = chart.querySelector(".rt-leaders");
-    svg.setAttribute("height", needed);
-    svg.innerHTML = paths.join("");
+    function place() {
+      let floor = 0;
+      const paths = [];
+      notes.forEach((n, k) => {
+        const el = els[k];
+        const top = Math.max(n.y - (compact ? 11 : 12), floor);
+        el.style.top = `${top}px`;
+        floor = top + el.offsetHeight + (compact ? 4 : 10);
+        const ty = top + (compact ? 11 : 12);
+        const xa = G + lanesW + 8;
+        paths.push(`<path d="M${n.x + 6} ${n.y} H${xa} L${X0 - 10} ${ty} H${X0 - 2}" style="stroke:${DATA.mythologies[n.slug].color}" class="${n.dim.trim()}"/>`);
+      });
+      const needed = Math.max(H, floor + 20);
+      chart.style.height = `${needed}px`;
+      const svg = chart.querySelector(".rt-leaders");
+      svg.setAttribute("height", needed);
+      svg.innerHTML = paths.join("");
+    }
+    place();
+    // O tradutor do navegador muda a altura das anotações: só as reposiciona, sem reescrever o texto já traduzido.
+    if (rtNotesWatch) rtNotesWatch.disconnect();
+    if (window.ResizeObserver) {
+      rtNotesWatch = new ResizeObserver(place);
+      els.forEach((el) => rtNotesWatch.observe(el));
+    }
   }
 
   function rtSelect(slug) {

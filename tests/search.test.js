@@ -121,3 +121,25 @@ test("todo resultado da constelação aponta para uma estrela que existe no dese
     assert.ok(drawn.includes(star), e.url);
   });
 });
+
+test("nomes e temas em inglês levam à página em português", () => {
+  const urls = (q) => all(find(q)).map((r) => r.url);
+  assert.ok(urls("athena").includes("#/mitologia/greek/divindade/atena"));
+  assert.ok(urls("maat").includes("#/mitologia/egyptian/divindade/ma-at"));
+  assert.ok(urls("flood").includes("#/arquetipos/diluvio"));
+  assert.ok(urls("norse").includes("#/mitologia/norse"));
+});
+
+test("todo nome equivalente em inglês encontra alguma coisa", () => {
+  for (const q of ["achilles", "aphrodite", "baldr", "buddha", "chaos", "clay", "cronus", "death", "dionysus", "echo", "epimetheus", "eurydice",
+    "freya", "helios", "hephaestus", "hyperion", "icarus", "moon", "narcissus", "nephthys", "nymph", "obaluaye", "oedipus", "oracle", "orisha",
+    "orpheus", "oshumare", "oya", "persephone", "perseus", "prometheus", "pygmalion", "rebirth", "rhea", "sargon", "seth", "shinto", "sisyphus",
+    "snake", "sun", "theseus", "titan", "trickster", "underworld", "valkyrie", "wisdom", "ziggurat", "creation", "apollo", "greek", "egyptian",
+    "celtic", "japanese", "chinese", "african", "mesopotamian", "sumerian", "aztec", "mayan"]) assert.ok(find(q).length, q);
+});
+
+test("filtro do glossário aceita trecho e nome em inglês", () => {
+  assert.ok(S.matches("Valquíria", "valkyrie"));
+  assert.ok(S.matches("Valquíria", "quir"));
+  assert.ok(!S.matches("Resolver", "sun"));
+});

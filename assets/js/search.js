@@ -45,6 +45,19 @@
     ishtar: "inanna", shamash: "utu", ea: "enki", tamuz: "dumuzi", tor: "thor", wotan: "odin",
     iansa: "oia", omolu: "obaluae", oxala: "obatala", ogun: "ogum", eshu: "exu", elegbara: "exu", shango: "xango",
     oshun: "oxum", yemanja: "iemanja", yemoja: "iemanja", oshosi: "oxossi",
+    // nomes em inglês, para quem lê o site pelo tradutor do navegador
+    athena: "atena", apollo: "apolo", aphrodite: "afrodite", hephaestus: "hefesto", dionysus: "dioniso", persephone: "persefone",
+    cronus: "cronos", kronos: "cronos", rhea: "reia", helios: "helio", hyperion: "hiperion", prometheus: "prometeu", epimetheus: "epimeteu",
+    icarus: "icaro", perseus: "perseu", theseus: "teseu", orpheus: "orfeu", eurydice: "euridice", achilles: "aquiles", oedipus: "edipo",
+    narcissus: "narciso", echo: "eco", sisyphus: "sisifo", pygmalion: "pigmaliao",
+    nephthys: "neftis", seth: "set", maat: "ma'at", sargon: "sargao", baldr: "baldur", freya: "freyja",
+    oya: "oia", obaluaye: "obaluae", oshumare: "oxumare", orisha: "orixa", buddha: "buda",
+    // temas e tradições em inglês
+    flood: "diluvio", underworld: "submundo", trickster: "trapaceiro", snake: "serpente", sun: "sol", moon: "lua", death: "morte",
+    rebirth: "renascimento", creation: "criacao", clay: "barro", wisdom: "sabedoria", chaos: "caos",
+    titan: "tita", valkyrie: "valquiria", oracle: "oraculo", nymph: "ninfa", ziggurat: "zigurate", shinto: "xintoismo",
+    greek: "greco", norse: "nordica", egyptian: "egipcia", celtic: "celta", japanese: "japonesa", chinese: "chinesa", african: "africana",
+    mesopotamian: "mesopotamica", sumerian: "sumeria", aztec: "asteca", mayan: "maia",
   };
   // O que vale como acerto para um termo: ele mesmo (início de palavra) ou o nome equivalente (palavra inteira).
   function variants(term) {
@@ -52,6 +65,12 @@
     return [{ t: term }, ...[...new Set(names.map((k) => ALIASES[k]))].map((t) => ({ t, whole: true }))];
   }
   const hits = (text, v) => positions(text, v.t).filter((p) => !v.whole || !isWordChar(text[p + v.t.length]));
+
+  // Filtro do glossário: o trecho digitado em qualquer lugar do texto, ou o nome equivalente.
+  function matches(text, query) {
+    const n = norm(text), q = norm(query).trim();
+    return n.includes(q) || variants(q).slice(1).some((v) => hits(n, v).length > 0);
+  }
 
   // "Atum (Rá-Atum)" → "Atum": o mesmo rótulo usado na constelação.
   const starName = (s) => String(s).split(/\s*(?:,|\(|—)\s*/)[0].trim();
@@ -229,5 +248,5 @@
     return search(index, s, 1).length ? s : null;
   }
 
-  window.MythosSearch = { buildIndex, search, suggest, ALIASES, norm, slugify };
+  window.MythosSearch = { matches, buildIndex, search, suggest, ALIASES, norm, slugify };
 })();

@@ -18,7 +18,7 @@ const COVER = { image: "assets/img/compartilhar.jpg", imageAlt: "Mitologias do M
 const versao = (s) => crypto.createHash("sha256").update(s).digest("hex").slice(0, 10);
 
 function build() {
-  const { html: molde, D, slugify, Pages, Deities, icon } = load();
+  const { html: molde, D, slugify, Pages, Deities, Names, icon } = load();
   const BASE = molde.match(/<link rel="canonical" href="([^"]+)">/)[1];
   const files = new Map(), urls = [];
   const codigo = `/* Gerado por tools/gen_pages.js a partir dos arquivos desta pasta: edite lá, não aqui. */\n${scripts.map((f) => `/* ${f} */\n${read(f)}`).join("\n;\n")}`;
@@ -44,7 +44,7 @@ function build() {
       ["image", `${BASE}${p.image}`], ["image:alt", p.imageAlt]]) s = setMeta(s, "property", `og:${k}`, v);
     s = swap(s, MAIN, `<main id="app-main"></main>`);
     if (base) s = s.replace(/(src|href)="assets\//g, `$1="${base}assets/`).replace(/href="\.\/"/g, `href="${base}"`).replace(/href="([a-z-]+\/)"/g, `href="${base}$1"`);
-    const body = Pages.links(p.body, base).replace(/src="assets\//g, `src="${base}assets/`);
+    const body = Names.keep(Pages.links(p.body, base)).replace(/src="assets\//g, `src="${base}assets/`);
     s = swap(s, MAIN, `<main id="app-main">${body}</main>`);
     const data = p.data ? JSON.stringify({ "@context": "https://schema.org", "@graph": p.data }).replace(/</g, "\\u003c") : "{}";
     return swap(s, JSONLD, `<script type="application/ld+json">${data}</script>`);
