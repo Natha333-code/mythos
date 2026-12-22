@@ -114,6 +114,8 @@ main { flex: 1; }
   color: var(--text-muted); font-size: 15px; font-style: italic;
   border-top: 1px solid var(--border);
 }
+.site-footer a { color: var(--latao); border-bottom: 1px solid currentColor; }
+.site-footer a:hover { color: var(--verdete); }
 
 /* ==========================================================================
    Atlas (página inicial)
@@ -338,6 +340,7 @@ main { flex: 1; }
 .dv-section h2 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
 .lp-text .dv-section p { font-size: 18px; line-height: 1.7; color: var(--text-secondary); }
 .lp-text .dv-section p::first-letter { all: unset; }
+.sb-pagina .story-link { font-size: inherit; }
 .dv-stories { list-style: none; margin: 0; padding: 0; }
 .dv-stories li { padding: 12px 0; border-top: 1px solid var(--border); }
 .dv-stories a { font-family: var(--serif); font-size: 21px; color: var(--myth-color); }

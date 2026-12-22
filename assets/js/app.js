@@ -806,6 +806,45 @@
     arSelect(el.dataset.arSelect, el.dataset.arMyth || null, true);
   });
 
+  // -------------------------------------------------------------- SOBRE
+  function renderAbout() {
+    const historias = DATA.order.reduce((n, s) => n + DATA.mythologies[s].stories.length, 0);
+    const divindades = DATA.order.reduce((n, s) => n + DATA.pantheon[s].deities.length, 0);
+    app.innerHTML = `
+      <article class="leitura-pagina sb-pagina page-enter">
+        <header class="lp-head">
+          <h1>Sobre o atlas</h1>
+          <p class="lp-hook">O que você encontra aqui, de onde vem e até onde dá para confiar.</p>
+        </header>
+        <div class="lp-text story-text">
+          <p>O MYTHOS reúne histórias de dez tradições num só lugar, em português, para quem quer conhecer um mito ou comparar vários. São ${historias} histórias, ${divindades} divindades com página própria, ${DATA.glossary.length} termos no glossário e ${DATA.archetypes.length} temas que se repetem de um povo a outro.</p>
+
+          <section class="dv-section"><h2>Como ler</h2>
+            <p>Cada texto é um resumo. Quase todo mito tem mais de uma versão, e aqui costuma aparecer uma das mais conhecidas, com as diferenças importantes anotadas. O recorte também é uma escolha: dez tradições não são o mundo inteiro, e nomes como “africana” ou “mesoamericana” cobrem povos muito diferentes. A parte africana, por exemplo, trata dos yorubás e de sua herança no Brasil.</p></section>
+
+          <section class="dv-section"><h2>De onde vêm os textos</h2>
+            <p>No fim de cada história e de cada divindade há uma lista de fontes: obras antigas, registros da tradição oral e estudos modernos. Os textos são resumos escritos para este site, não traduções dessas obras.</p>
+            <p>A lista indica onde ler mais, mas a conferência ainda não terminou. Poucas referências foram verificadas até agora, e pode haver erro de detalhe, de versão ou de capítulo. A parte dos orixás é a que mais precisa dessa revisão com os livros em mãos. Para um trabalho escolar ou acadêmico, consulte a obra citada.</p></section>
+
+          <section class="dv-section"><h2>Tradições vivas</h2>
+            <p>Várias destas tradições são praticadas hoje. Hinduísmo, xintoísmo, religiões chinesas, candomblé e a religião yorubá têm fiéis, templos e festas. Chamar suas histórias de mitos não quer dizer que sejam falsas: aqui a palavra significa uma narrativa sagrada, que explica o mundo para um povo.</p></section>
+
+          <section class="dv-section"><h2>Sobre as semelhanças</h2>
+            <p>Quando o atlas aproxima dois deuses ou duas histórias, aponta uma semelhança de papel ou de enredo. Isso não prova que um povo aprendeu com o outro. Às vezes houve contato; muitas vezes, perguntas parecidas levaram a respostas parecidas.</p></section>
+
+          <section class="dv-section"><h2>Encontrou um erro?</h2>
+            <p>Correções são bem-vindas, sobretudo de quem estuda ou vive uma destas tradições. <a class="story-link" href="https://github.com/Natha333-code/mythos/issues/new" target="_blank" rel="noopener">Avise no GitHub</a>, dizendo qual é a página e, se puder, a fonte. É preciso ter uma conta gratuita, e a mensagem fica pública.</p></section>
+
+          <section class="lp-sources"><h2>Créditos</h2>
+            <ul>
+              <li>Letras: Bodoni Moda e Literata, pelo Google Fonts</li>
+              <li>Globo: D3 e world-atlas, com mapas do Natural Earth</li>
+            </ul>
+          </section>
+        </div>
+      </article>`;
+  }
+
   function renderNotFound() {
     app.innerHTML = `
       <div class="page-head page-enter">
@@ -837,7 +876,7 @@
     }
     const a = parts[0] === "arquetipos" && parts[1] && DATA.archetypes.find((x) => x.slug === parts[1]);
     if (a) return `${a.name} · Arquétipos — ${SITE}`;
-    const names = { glossario: "Glossário", comparar: "Comparar mitologias", "linha-do-tempo": "Linha do tempo", arquetipos: "Mapa de arquétipos" };
+    const names = { glossario: "Glossário", comparar: "Comparar mitologias", "linha-do-tempo": "Linha do tempo", arquetipos: "Mapa de arquétipos", sobre: "Sobre o atlas" };
     return names[parts[0]] ? `${names[parts[0]]} — ${SITE}` : SITE;
   }
 
@@ -1082,6 +1121,8 @@
       renderTimeline(parts[1]);
     } else if (parts[0] === "arquetipos") {
       renderArchetypes(parts[1]);
+    } else if (parts[0] === "sobre") {
+      renderAbout();
     } else {
       renderNotFound();
     }
