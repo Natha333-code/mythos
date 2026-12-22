@@ -872,7 +872,7 @@
           <section class="lp-sources"><h2>Créditos</h2>
             <ul>
               <li>Letras: Bodoni Moda e Literata, pelo Google Fonts</li>
-              <li>Obras de arte: todas em domínio público, com imagens do Museu Metropolitano de Arte, do Wikimedia Commons, do Projeto Gutenberg e do Internet Archive. A origem de cada uma está na legenda. Por enquanto, têm obra as histórias greco-romanas, mesopotâmicas, nórdicas, egípcias, celtas, hindus, japonesas e chinesas</li>
+              <li>Obras de arte: todas em domínio público, com imagens do Museu Metropolitano de Arte, do Museu de Arte de Cleveland, do Wikimedia Commons, do Projeto Gutenberg e do Internet Archive. A origem de cada uma está na legenda. Cada uma das 141 histórias tem a sua</li>
               <li>Globo: D3 e world-atlas, com mapas do Natural Earth</li>
             </ul>
           </section>

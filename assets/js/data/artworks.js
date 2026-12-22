@@ -1,4 +1,4 @@
-/* Uma obra de arte em domínio público para cada história (por enquanto, faltam a africana e a mesoamericana).
+/* Uma obra de arte em domínio público para cada história.
    A imagem fica em assets/img/obras/<tradição>/<história>.jpg; w e h são o tamanho dela em pixels.
    alt descreve a cena para quem não vê; note diz o que reparar, sobretudo onde a obra difere do texto;
    source é a página de onde a imagem veio, com a licença. round recorta em círculo (o escudo da Medusa);
@@ -708,6 +708,166 @@ window.MYTHOS_DATA.artworks = {
       alt: "Gravura: o Rei Macaco corre sobre uma nuvem, com o bastão no ombro e a mão na testa para enxergar longe, junto a um pessegueiro.",
       note: "Estão aí a nuvem, o bastão mágico e os pêssegos que ele não devia comer.",
       source: "https://commons.wikimedia.org/wiki/File:Xiyou.PNG",
+    },
+  },
+  african: {
+    "a-criacao-da-terra-em-ife": {
+      w: 887, h: 1300, artist: "Artista yorubá, Nigéria", title: "Coroa de um rei yorubá (adéńlá)", year: "século XX", place: "Museu de Arte de Cleveland, Estados Unidos",
+      alt: "Coroa alta em forma de cone, toda coberta de contas coloridas, com um rosto em relevo, um pássaro no topo e fios de contas que caem como um véu.",
+      note: "Só os reis que descendem de Odudua podem usar uma coroa assim. O pássaro do alto é a ave real, e o véu esconde o rosto do rei.",
+      source: "https://clevelandart.org/art/1995.22",
+    },
+    "obatala-molda-os-seres-humanos": {
+      w: 900, h: 1055, artist: "Artista yorubá, Nigéria", title: "Figura de gêmeo (ère ìbejì)", year: "fim do século XIX ou início do XX", place: "Museu de Arte de Cleveland, Estados Unidos",
+      alt: "Pequena figura humana de madeira escura, com penteado alto, colar vermelho, pulseiras e longos fios de búzios.",
+      note: "Não é Obatalá. É a imagem que uma família mandava esculpir quando um dos gêmeos morria. Aqui ela lembra os corpos que o orixá modelou, um por um.",
+      source: "https://clevelandart.org/art/2016.9",
+    },
+    "ori-a-escolha-da-cabeca": {
+      w: 900, h: 938, artist: "Artista yorubá, Nigéria", title: "Tabuleiro de Ifá (ọpọ́n Ifá)", year: "século XX", place: "Museu de Arte de Cleveland, Estados Unidos",
+      alt: "Tabuleiro redondo de madeira, liso no meio, com a borda esculpida com quatro rostos, pessoas ajoelhadas e animais.",
+      note: "É sobre um tabuleiro assim que se consulta Orunmilá, como fez Afuape antes de escolher sua cabeça. Os rostos da borda são de Exu.",
+      source: "https://clevelandart.org/art/1993.235",
+    },
+    "exu-e-o-chapeu-de-duas-cores": {
+      w: 900, h: 1218, artist: "Artista yorubá, Nigéria", title: "Bastão de dança de Exu (ògò Ẹlẹ́gba)", year: "século XIX", place: "Museu de Arte de Cleveland, Estados Unidos",
+      alt: "Um homem e uma mulher de madeira escura, lado a lado, com chapéus pontudos e longos fios de búzios pendurados.",
+      note: "O par, um homem e uma mulher, lembra que Exu pode ser os dois. Nesta história também há dois lados, e os dois têm razão.",
+      source: "https://clevelandart.org/art/2018.34",
+    },
+    "ogum-abre-o-caminho": {
+      w: 765, h: 893, artist: "Artista yorubá, Nigéria", title: "Cavaleiro de altar (onílé)", year: "talvez século XVIII", place: "Museu de Arte de Cleveland, Estados Unidos",
+      alt: "Escultura de metal escuro: um homem de olhos grandes montado em um cavalo com freio e argolas.",
+      note: "Não é Ogum: para o museu, o cavaleiro representa os antepassados do rei. Mas é obra de quem domina o metal e o fogo, o saber que Ogum ensinou.",
+      source: "https://clevelandart.org/art/2007.160",
+    },
+    "xango-rei-de-oyo": {
+      w: 793, h: 1300, artist: "Artista yorubá, Nigéria", title: "Bastão de dança para Xangô (oxé)", year: "data desconhecida", place: "Museu de Arte do Condado de Los Angeles",
+      alt: "Bastão de madeira escura: uma mulher ajoelhada, com as mãos no peito, carrega na cabeça um machado de duas lâminas.",
+      note: "Quem dança para Xangô leva na mão um bastão como este. O machado de duas lâminas sobre a cabeça é o sinal do orixá.",
+      source: "https://commons.wikimedia.org/wiki/File:Dance_Wand_for_Shango_Devotee_LACMA_AC1993.218.1.jpg",
+    },
+    "oia-e-a-pele-de-bufalo": {
+      w: 818, h: 1300, artist: "Artista yorubá, Nigéria", title: "Traje de egungum", year: "século XX", place: "Museu de Arte de Cleveland, Estados Unidos",
+      alt: "Traje que cobre o corpo inteiro, feito de muitas faixas de tecido vermelhas, roxas, pretas e amarelas, com uma rede no lugar do rosto.",
+      note: "Quem veste este traje dá corpo aos antepassados, e as faixas voam quando ele gira. Oiá, senhora do vento, é quem guia os mortos.",
+      source: "https://clevelandart.org/art/1976.188",
+    },
+    "oxum-e-o-conselho-dos-orixas": {
+      w: 1280, h: 831, artist: "Artista yorubá, Nigéria", title: "Bracelete", year: "entre os séculos XV e XIX", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Bracelete largo de metal esverdeado, com um rosto em relevo e triângulos vazados.",
+      note: "O museu não diz de quem era. Está aqui porque as pulseiras de metal amarelo, latão ou cobre, são a joia de Oxum.",
+      source: "https://www.metmuseum.org/art/collection/search/314038",
+    },
+    "iemanja-e-o-rio": {
+      w: 854, h: 1300, artist: "Artista yorubá, Nigéria", title: "Vaso de Ifá com mãe e criança (àgéré Ifá)", year: "meados ou fim do século XIX", place: "Museu de Arte de Cleveland, Estados Unidos",
+      alt: "Escultura de madeira: uma mulher ajoelhada leva uma criança nas costas e sustenta uma tigela sobre a cabeça.",
+      note: "A mulher é uma devota, não a própria Iemanjá. Mas a mãe forte, de seios fartos e filho nas costas, combina com a grande mãe da história.",
+      source: "https://clevelandart.org/art/1994.200",
+    },
+    "obaluae-e-o-manto-de-palha": {
+      w: 615, h: 1195, artist: "Fotografia de Toluaye", title: "Obaluaê dança em uma festa de candomblé", year: "2008", place: "Brasil",
+      alt: "Uma pessoa vestida de Obaluaê, com o rosto e o corpo cobertos de palha, uma coroa de búzios e um cetro enfeitado nas mãos.",
+      note: "A palha que esconde as feridas na história é a mesma que cobre o orixá quando ele dança no Olubajé, a sua festa.",
+      source: "https://commons.wikimedia.org/wiki/File:Obaluaye_no_Opanijé_Orossi.JPG",
+    },
+    "oxossi-o-cacador-de-uma-flecha-so": {
+      w: 900, h: 1082, artist: "Artista do povo edo, Reino do Benim, Nigéria", title: "Pássaro da profecia (ahianmwẹn-ọrọ)", year: "talvez século XIX", place: "Museu de Arte de Cleveland, Estados Unidos",
+      alt: "Pássaro de metal escuro, de asas abertas e bico comprido, no alto de um bastão.",
+      note: "Vem do Benim, reino vizinho dos yorubás, e conta outra história: a do pássaro que anunciou a derrota do rei Esigie e errou. Também ali uma ave trouxe medo ao palácio.",
+      source: "https://clevelandart.org/art/1938.5",
+    },
+    "nana-e-o-barro-da-vida": {
+      w: 852, h: 1300, artist: "Fotografia de Toluaye", title: "Ibiri, o cetro de Nanã", year: "2009", place: "Brasil",
+      alt: "Cetro feito de nervuras de palmeira dobradas em curva, com búzios e fitas prateadas, apoiado em uma cadeira azul.",
+      note: "É o ibiri de que fala a história, em uma casa de candomblé. As hastes de palmeira se curvam e voltam ao ponto de onde saíram.",
+      source: "https://commons.wikimedia.org/wiki/File:Ibiri._Objeto_sagrado_do_Orixá_Nanã.JPG",
+    },
+  },
+  mesoamerican: {
+    "os-cinco-sois": {
+      w: 710, h: 635, print: true, artist: "Fotografia de William Henry Jackson", title: "A Pedra do Sol", year: "entre 1880 e 1897", place: "Biblioteca do Congresso, Washington",
+      alt: "Fotografia antiga da Pedra do Sol: um grande disco de pedra com um rosto no centro e muitos anéis de símbolos em volta.",
+      note: "No centro está o rosto do sol de hoje. Os quatro quadros ao redor dele são os sóis que já acabaram.",
+      source: "https://commons.wikimedia.org/wiki/File:4a03446v.jpg",
+    },
+    "nanahuatzin-e-tecciztecatl": {
+      w: 954, h: 755, artist: "Artistas do centro do México", title: "O sol e a lua no Códice Bórgia", year: "antes da chegada dos espanhóis", place: "Biblioteca Apostólica do Vaticano",
+      alt: "Página pintada: o deus do sol, vermelho, sentado diante de um disco com raios; no alto, à direita, um coelho dentro da lua.",
+      note: "À esquerda, o sol em seu trono. No alto, a lua com o coelho, o mesmo que um deus atirou no rosto de Tecciztécatl.",
+      source: "https://commons.wikimedia.org/wiki/File:Codex_Borgia_page_71.jpg",
+    },
+    "quetzalcoatl-desce-a-mictlan": {
+      w: 900, h: 1143, artist: "Artistas do centro do México", title: "Mictlantecuhtli e Quetzalcóatl no Códice Bórgia", year: "antes da chegada dos espanhóis", place: "Biblioteca Apostólica do Vaticano",
+      alt: "Página pintada: um deus esqueleto e um deus de rosto preto e bico vermelho, de costas um para o outro, sobre um grande crânio.",
+      note: "O esqueleto é Mictlantecuhtli, o senhor dos mortos. Quem está de costas para ele é Quetzalcóatl, com a máscara de bico do deus do vento.",
+      source: "https://commons.wikimedia.org/wiki/File:Codex_Borgia_page_56.jpg",
+    },
+    "quetzalcoatl-e-o-milho": {
+      w: 900, h: 900, artist: "Artistas do centro do México", title: "Tlaloc e o milho no Códice Bórgia", year: "antes da chegada dos espanhóis", place: "Biblioteca Apostólica do Vaticano",
+      alt: "Página dividida em cinco quadros. Em cada um, um deus da chuva de cor diferente sobre um campo com espigas de milho.",
+      note: "São cinco formas de Tlaloc, o deus da chuva, cada uma sobre uma plantação. Em algumas o milho cresce, em outras os bichos o comem: a colheita depende dele.",
+      source: "https://commons.wikimedia.org/wiki/File:Codex_Borgia_page_27.jpg",
+    },
+    "tlaltecuhtli-e-a-criacao-da-terra": {
+      w: 1280, h: 868, artist: "Artistas do centro do México", title: "Tezcatlipoca no Códice Bórgia", year: "antes da chegada dos espanhóis", place: "Biblioteca Apostólica do Vaticano",
+      alt: "O deus Tezcatlipoca de rosto listrado de amarelo e preto, com escudo e penas, cercado pelos sinais dos dias.",
+      note: "Repare na perna da esquerda: no lugar do pé há um espelho redondo. É o pé que Tezcatlipoca perdeu, em algumas versões, na luta com o monstro da terra.",
+      source: "https://commons.wikimedia.org/wiki/File:Black_Tezcatlipoca.jpg",
+    },
+    "o-nascimento-de-huitzilopochtli": {
+      w: 960, h: 648, print: true, artist: "Artistas nauas, com o frei Bernardino de Sahagún", title: "O nascimento de Huitzilopochtli, no Códice Florentino", year: "século XVI", place: "Biblioteca Medicea Laurenziana, Florença",
+      alt: "Dois desenhos: à esquerda, Coatlicue dá à luz um guerreiro já armado; à direita, ele luta no alto de um monte, com um corpo caído embaixo.",
+      note: "Na esquerda, o deus nasce já com escudo e lança. Na direita, no monte Coatepec, ele vence os irmãos, e Coyolxauhqui está caída ao pé do monte.",
+      source: "https://commons.wikimedia.org/wiki/File:Birth_of_Huitzilopochtli_and_his_Defeat_of_Coyolxauqui.png",
+    },
+    "a-fundacao-de-tenochtitlan": {
+      w: 891, h: 1300, artist: "Artista mexica", title: "A fundação de Tenochtitlan, no Códice Mendoza", year: "cerca de 1541", place: "Biblioteca Bodleiana, Oxford",
+      alt: "Página pintada: uma águia pousada em um cacto, no centro de um quadrado azul cortado por canais, com dez homens sentados em volta.",
+      note: "A águia está no cacto, no cruzamento dos canais. Aqui ela não come a serpente: esse detalhe aparece em outras versões.",
+      source: "https://commons.wikimedia.org/wiki/File:CodexMendoza01.jpg",
+    },
+    "a-queda-de-quetzalcoatl": {
+      w: 550, h: 496, artist: "Artistas mexicas", title: "Quetzalcóatl e Tezcatlipoca no Códice Borbônico", year: "século XVI", place: "Biblioteca da Assembleia Nacional, Paris",
+      alt: "Dois deuses com trajes de penas, frente a frente: o da esquerda segura uma serpente, o da direita estende as mãos.",
+      note: "Os dois rivais, cara a cara. Quetzalcóatl, à esquerda, segura uma serpente. Tezcatlipoca, à direita, é quem vai derrubá-lo.",
+      source: "https://commons.wikimedia.org/wiki/File:Quetzalcoatl_and_Tezcatlipoca.jpg",
+    },
+    "a-viagem-a-mictlan": {
+      w: 900, h: 1049, artist: "Artista de Colima, oeste do México", title: "Cão de cerâmica", year: "entre 200 a.C. e 300 d.C.", place: "Museu de Arte de Cleveland, Estados Unidos",
+      alt: "Cão de barro vermelho e polido, sem pelo, de barriga redonda, orelhas em pé e boca aberta.",
+      note: "Foi feito mais de mil anos antes dos astecas, em outra região. Cães como este eram postos nos túmulos, talvez já para guiar os mortos.",
+      source: "https://clevelandart.org/art/1964.37",
+    },
+    "a-criacao-no-popol-vuh": {
+      w: 900, h: 1288, artist: "Cópia de Francisco Ximénez", title: "Primeira página do Popol Vuh", year: "início do século XVIII", place: "Biblioteca Newberry, Chicago",
+      alt: "Página manuscrita antiga, com o texto em duas colunas.",
+      note: "É a cópia mais antiga que existe. À esquerda está o texto em k'iche'; à direita, a tradução para o espanhol, feita pelo frade.",
+      source: "https://commons.wikimedia.org/wiki/File:Popol_vuh.jpg",
+    },
+    "os-homens-de-barro-de-madeira-e-de-milho": {
+      w: 1280, h: 958, artist: "Artista maia, Guatemala", title: "Incensário com macacos", year: "entre 600 e 1000", place: "Museu de Arte de Cleveland, Estados Unidos",
+      alt: "Vaso de barro avermelhado com macacos em relevo, de braços compridos, em volta de toda a peça.",
+      note: "Para o museu, os macacos lembram a gente de madeira do Popol Vuh, que virou macaco depois do dilúvio.",
+      source: "https://clevelandart.org/art/1991.211.a",
+    },
+    "os-gemeos-e-vucub-caquix": {
+      w: 900, h: 1292, artist: "Artista maia, Guatemala", title: "Vaso com cena do Popol Vuh", year: "entre 600 e 850", place: "Museu De Young, São Francisco",
+      alt: "Vaso alto pintado de vermelho e azul-claro, com um homem sentado, de penas azuis na cabeça, diante de outra pessoa.",
+      note: "O museu liga esta cena ao Popol Vuh, mas não é a luta com Vucub Caquix. Quando o vaso foi pintado, histórias assim já eram contadas havia séculos.",
+      source: "https://commons.wikimedia.org/wiki/File:Vessel_with_scene_from_the_Popol_Vuh,_600-850_AD,_Guatemala,_Maya,_earthenware,_stucco,_and_pigment_-_De_Young_Museum,_San_Francisco.jpg",
+    },
+    "hun-hunahpu-e-a-arvore-de-cabacas": {
+      w: 832, h: 1300, artist: "Artista maia", title: "Apito com o deus do milho saindo de uma flor", year: "entre 600 e 900", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Apito de barro em forma de flor aberta; de dentro dela sai um jovem com colar, de braços cruzados.",
+      note: "Muitos estudiosos veem no deus do milho dos maias o próprio Hun Hunahpú. Aqui ele brota de uma flor, como na história renasce em uma árvore.",
+      source: "https://www.metmuseum.org/art/collection/search/312915",
+    },
+    "os-gemeos-herois-em-xibalba": {
+      w: 900, h: 1126, artist: "Artista maia, Iucatã, México", title: "Vaso com jogador de bola", year: "entre 600 e 1000", place: "Museu de Arte de Cleveland, Estados Unidos",
+      alt: "Vaso escuro com desenho em relevo: um jogador se atira para alcançar uma bola, com uma proteção grossa na cintura.",
+      note: "O jogador se joga no chão para salvar a bola, que está bem diante do seu rosto. É o mesmo jogo que os gêmeos disputam em Xibalbá.",
+      source: "https://clevelandart.org/art/1990.180",
     },
   },
 };
