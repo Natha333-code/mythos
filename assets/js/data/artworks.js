@@ -1,4 +1,4 @@
-/* Uma obra de arte em domínio público para cada história (por enquanto: greco-romana, nórdica e egípcia).
+/* Uma obra de arte em domínio público para cada história (por enquanto: greco-romana, nórdica, egípcia, japonesa e hindu).
    A imagem fica em assets/img/obras/<tradição>/<história>.jpg; w e h são o tamanho dela em pixels.
    alt descreve a cena para quem não vê; note diz o que reparar, sobretudo onde a obra difere do texto;
    source é a página de onde a imagem veio, com a licença. round recorta em círculo (o escudo da Medusa);
@@ -272,6 +272,172 @@ window.MYTHOS_DATA.artworks = {
       alt: "Modelo de madeira de um barco verde de pontas curvas, cheio de remadores.",
       note: "É da mesma época do conto, o Império Médio, e foi feito para levar o dono pelo outro mundo.",
       source: "https://www.metmuseum.org/art/collection/search/544211",
+    },
+  },
+  japanese: {
+    "izanagi-e-izanami-criam-as-ilhas": {
+      w: 589, h: 1300, artist: "Kobayashi Eitaku", title: "Izanami e Izanagi Criam as Ilhas Japonesas", year: "c. 1885", place: "Museu de Belas Artes de Boston",
+      alt: "De pé entre nuvens alaranjadas, Izanagi aponta para baixo uma lança comprida, e Izanami observa ao lado; no fundo, o mar agitado.",
+      note: "A ponta da lança ainda não tocou a água: é o instante antes da primeira ilha.",
+      source: "https://commons.wikimedia.org/wiki/File:Kobayashi_Izanami_and_Izanagi.jpg",
+    },
+    "a-morte-de-izanami": {
+      w: 720, h: 1300, artist: "Gyokuransai Sadahide", title: "Kagutsuchi", year: "antes de 1868", place: "Desenho do livro Shinbutsu zue, Biblioteca Nacional da Dieta, Tóquio",
+      alt: "Desenho a traço de um deus barbudo em pé, de túnica larga, com um círculo de luz atrás da cabeça.",
+      note: "É Kagutsuchi, o filho cujo nascimento matou Izanami. Aqui ele aparece adulto, não como recém-nascido.",
+      source: "https://commons.wikimedia.org/wiki/File:Kagutsuchi_shinbutsu-zue.jpg",
+    },
+    "izanagi-desce-a-yomi": {
+      w: 900, h: 1274, artist: "Aoki Shigeru", title: "Yomotsu Hirasaka", year: "1903", place: "Museu da Universidade de Artes de Tóquio",
+      alt: "Cena azulada e escura: figuras pálidas estendem os braços para um vulto que foge em direção à luz, no alto.",
+      note: "O título é o nome da ladeira que separa Yomi do mundo dos vivos.",
+      source: "https://commons.wikimedia.org/wiki/File:AokiShigeru-1903-Yomotsuhirasaka.png",
+    },
+    "o-nascimento-dos-tres-filhos-nobres": {
+      w: 900, h: 1246, print: true, artist: "Autor desconhecido", title: "Izanagi", year: "1896", place: "Ilustração do livro Nihongi, tradução de W. G. Aston, Londres",
+      alt: "Gravura em preto e branco: Izanagi, de cabelos longos e manto bordado, está em pé entre nuvens, com plantas e água atrás.",
+      note: "O livro que traz esta gravura foi a primeira tradução completa do Nihon Shoki para o inglês.",
+      source: "https://commons.wikimedia.org/wiki/File:Nihongi_by_Aston_djvu_010.jpg",
+    },
+    "tsukuyomi-e-uke-mochi": {
+      w: 900, h: 900, artist: "Gyokuransai Sadahide", title: "Tsukuyomi", year: "antes de 1868", place: "Desenho do livro Shinbutsu zue, Biblioteca Nacional da Dieta, Tóquio",
+      alt: "Desenho a traço de um deus sentado, de manto largo, com um círculo atrás da cabeça e colunas de escrita japonesa dos dois lados.",
+      note: "Imagens do deus da lua são raras: ele quase não aparece em outras histórias.",
+      source: "https://commons.wikimedia.org/wiki/File:Tsukuyomi_shinbutsu-zue.jpg",
+    },
+    "amaterasu-na-caverna": {
+      w: 943, h: 458, artist: "Shunsai Toshimasa", title: "A Origem da Dança da Porta da Caverna", year: "1889", place: "Museu de Artes Aplicadas (MAK), Viena",
+      alt: "Amaterasu surge no alto, soltando raios de luz; no centro, Uzume dança sobre uma tina, cercada de deuses e de uma fogueira.",
+      note: "Procure o galo ao lado da tina: fazer os galos cantarem também era parte do plano.",
+      source: "https://commons.wikimedia.org/wiki/File:Origin_of_the_Cave_Door_Dance_(Amaterasu)_by_Shunsai_Toshimasa_1889.jpg",
+    },
+    "susanoo-e-yamata-no-orochi": {
+      w: 826, h: 409, artist: "Tsukioka Yoshitoshi", title: "Susanoo Mata Yamata no Orochi em Izumo", year: "1887", place: "Da série Nippon ryakushi; localização não informada",
+      alt: "De espada na mão e roupa branca, Susanoo está entre ondas escuras; à direita, uma serpente abre a boca, e à esquerda há uma moça de branco e vermelho.",
+      note: "Só uma das oito cabeças aparece. A moça à esquerda deve ser Kushinada-hime, que ele veio salvar.",
+      source: "https://commons.wikimedia.org/wiki/File:Susanoo-no-Mikoto-slays-Yamata-no-Orochi-in-Izumo-By-Tsukioka-Yoshitoshi.png",
+    },
+    "o-coelho-branco-de-inaba": {
+      w: 900, h: 992, artist: "Yashima Gakutei", title: "O Príncipe Ōkuni (?) e uma Lebre", year: "provavelmente 1819", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Um deus de coroa dourada e roupa florida está encostado numa rocha; no canto, uma lebre branca olha para ele.",
+      note: "O ponto de interrogação é do próprio museu, que não tem certeza de que o deus seja Ōkuninushi.",
+      source: "https://www.metmuseum.org/art/collection/search/54520",
+    },
+    "as-provacoes-de-okuninushi": {
+      w: 461, h: 690, print: true, artist: "Autor desconhecido", title: "Ōkuninushi e o Rato", year: "1923", place: "Ilustração de um livro japonês de história para crianças",
+      alt: "Desenho em preto e branco: entre fumaça e capim, Ōkuninushi foge olhando para trás; no canto de baixo, há um rato.",
+      note: "O salvador está no canto: é o rato que conhece o buraco debaixo do capim.",
+      source: "https://commons.wikimedia.org/wiki/File:Ōnamuji_(Ōkuninushi)_and_Mouse.jpg",
+    },
+    "a-descida-de-ninigi": {
+      w: 780, h: 1300, artist: "Ishii Rinkyō", title: "Ninigi e Sakuyahime", year: "1906", place: "Museu de Arte da Província de Chiba",
+      alt: "Ninigi, de roupa clara e botas, inclina-se para olhar uma jovem de flores no cabelo, blusa vermelha e saia branca, que baixa os olhos.",
+      note: "As flores no cabelo dela lembram o seu nome: a princesa das árvores em flor.",
+      source: "https://commons.wikimedia.org/wiki/File:Ninigi_and_Sakuyahime.jpg",
+    },
+    "umisachi-e-yamasachi": {
+      w: 700, h: 1838, artist: "Aoki Shigeru", title: "Paraíso no Fundo do Mar", year: "1907", place: "Museu Artizon, Tóquio",
+      alt: "Yamasachi está sentado numa árvore; embaixo, uma mulher de vermelho e outra de branco, com um jarro entre elas, olham para ele.",
+      note: "É o primeiro encontro no palácio do mar: a de vermelho é Toyotama-hime, e a de branco, sua criada.",
+      source: "https://commons.wikimedia.org/wiki/File:AOKI_Shigeru_-_Paradise_under_the_Sea.jpg",
+    },
+    "yamato-takeru": {
+      w: 871, h: 1300, artist: "Ogata Gekkō", title: "Yamato Takeru e a Espada Kusanagi", year: "1887", place: "Museu de Belas Artes de Boston",
+      alt: "De manto claro ao vento, Yamato Takeru ergue a espada em meio a chamas e fumaça; inimigos aparecem ao fundo.",
+      note: "A espada na mão dele está ganhando o nome: Kusanagi, a cortadora de capim.",
+      source: "https://commons.wikimedia.org/wiki/File:Yamato-Takeru-with-Sword-Kusanagi-no-Tsurugi-by-Ogata-Gekko.png",
+    },
+    "urashima-taro": {
+      w: 571, h: 1300, artist: "Kawanabe Kyōsai", title: "Urashima Tarō Montado numa Tartaruga", year: "depois de 1888", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Sentado no casco de uma tartaruga de cauda peluda, com a vara de pescar, Urashima olha para trás; no alto, um palácio surge na névoa.",
+      note: "A cauda comprida é sinal de idade: na arte japonesa, é assim a tartaruga que já viveu muitos séculos.",
+      source: "https://www.metmuseum.org/art/collection/search/50771",
+    },
+  },
+  hindu: {
+    "o-sacrificio-de-purusha": {
+      w: 847, h: 1171, artist: "Artista indiano desconhecido", title: "Vishnu Vishvarupa", year: "c. 1800–1820", place: "Museu Victoria e Albert, Londres",
+      alt: "Um deus azul de quatro braços, em pé, com o corpo coberto de pequenas figuras, sobre fundo preto e moldura vermelha.",
+      note: "Este é Vishnu, não Purusha, mas a ideia é a mesma: o universo inteiro dentro de um só corpo.",
+      source: "https://commons.wikimedia.org/wiki/File:Vishnu_Vishvarupa.jpg",
+    },
+    "o-lotus-do-umbigo-de-vishnu": {
+      w: 900, h: 1230, artist: "Artista indiano desconhecido", title: "O Repouso Eterno de Shri Sheshanarayana", year: "1880–85", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Vishnu, azul, repousa sobre uma serpente de muitas cabeças; Lakshmi está ao lado, e Brahma aparece sentado num lótus.",
+      note: "Siga o caule: ele sobe até a flor onde está Brahma.",
+      source: "https://www.metmuseum.org/art/collection/search/849519",
+    },
+    "indra-e-vritra": {
+      w: 900, h: 1028, artist: "Artista indiano desconhecido", title: "Indra Montado em Airavata", year: "c. 1820", place: "Museu Britânico, Londres",
+      alt: "Indra, de pele vermelha e quatro braços, monta um elefante branco enfeitado, com um servo à frente e outro atrás segurando um guarda-sol.",
+      note: "Numa das mãos direitas ele leva o raio, a arma que matou Vritra.",
+      source: "https://commons.wikimedia.org/wiki/File:Indra_deva.jpg",
+    },
+    "matsya-e-o-diluvio-de-manu": {
+      w: 807, h: 507, artist: "Artista indiano desconhecido", title: "Matsya e Manu", year: "c. 1840", place: "Pintura de Mewar; localização não informada",
+      alt: "Um barco vermelho com oito homens está preso ao chifre de um peixe; à direita, Vishnu sai da boca do peixe e luta com um demônio, e outros deuses olham da margem.",
+      note: "O peixe aparece duas vezes: puxando o barco, com a serpente Vasuki como corda, e revelando Vishnu.",
+      source: "https://commons.wikimedia.org/wiki/File:Matsya_and_Manu.jpg",
+    },
+    "o-batimento-do-oceano-de-leite": {
+      w: 1280, h: 1126, artist: "Artista indiano desconhecido", title: "O Batimento do Oceano de Leite", year: "c. 1780–90", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Uma serpente enrolada numa coluna, apoiada em uma tartaruga, é puxada dos dois lados; no alto, um deus azul num lótus, cercado de tesouros.",
+      note: "Em volta estão os presentes do oceano, entre eles o cavalo, o elefante branco, a lua e a árvore.",
+      source: "https://www.metmuseum.org/art/collection/search/37989",
+    },
+    "narasimha-e-prahlada": {
+      w: 900, h: 1192, artist: "Artista indiano desconhecido", title: "Narasimha Mata o Rei Hiranyakashipu", year: "1886", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Um deus com cabeça de leão segura um rei deitado no colo e abre sua barriga com as mãos; um menino e uma mulher observam de mãos unidas.",
+      note: "A espada caída no chão não serviu para nada: a morte veio das garras.",
+      source: "https://www.metmuseum.org/art/collection/search/786764",
+    },
+    "vamana-e-os-tres-passos": {
+      w: 527, h: 730, artist: "Calcutta Art Studio", title: "O Avatar Vamana", year: "década de 1880", place: "Gravura colorida impressa em Kolkata",
+      alt: "Um menino de cabeça raspada, com um guarda-sol de palha, estende a mão a um rei sentado em almofadas, ao lado da rainha.",
+      note: "Aqui o pedido acaba de ser feito, e o anão ainda cabe na sala.",
+      source: "https://commons.wikimedia.org/wiki/File:Vamana_Avatar_-_Calcutta_Art_Studio,_calcutta_(Kolkata)_c1880's.jpg",
+    },
+    "sati-e-o-sacrificio-de-daksha": {
+      w: 808, h: 1300, artist: "Artista indiano desconhecido", title: "Shiva Carrega o Corpo de Sati", year: "c. 1865–75", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Shiva, de pele cinza e saia de tigre, caminha de cabeça baixa com o corpo de uma mulher jogado sobre os ombros.",
+      note: "É uma pintura de Kalighat, feita em poucas linhas para os peregrinos que visitavam o templo, em Kolkata.",
+      source: "https://www.metmuseum.org/art/collection/search/55034",
+    },
+    "ganesha-e-a-cabeca-de-elefante": {
+      w: 748, h: 1300, artist: "Artista indiano desconhecido", title: "Ganesha", year: "século XII", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Escultura de metal escuro de Ganesha em pé, com cabeça de elefante, coroa alta e quatro braços.",
+      note: "Tem uns 65 cm. Imagens de metal como esta saíam do templo em procissão, nos dias de festa.",
+      source: "https://www.metmuseum.org/art/collection/search/37397",
+    },
+    "a-descida-do-ganges": {
+      w: 582, h: 800, artist: "Raja Ravi Varma", title: "A Descida de Ganga", year: "impressão de c. 1910", place: "Gravura colorida; localização não informada",
+      alt: "Ganga, em forma de mulher, desce do céu com as águas; Shiva a espera de cabelos soltos, com um touro, uma mulher e um homem por perto.",
+      note: "O homem de vermelho, à direita, é Bhagiratha, que pediu a descida do rio.",
+      source: "https://commons.wikimedia.org/wiki/File:Ravi_Varma-Descent_of_Ganga.jpg",
+    },
+    "durga-e-mahishasura": {
+      w: 769, h: 1300, artist: "Artista indiano desconhecido", title: "A Deusa Durga Mata o Demônio Búfalo", year: "c. século XI", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Relevo de pedra escura: a deusa de muitos braços domina um homem que sai do corpo de um búfalo.",
+      note: "A cabeça do búfalo já está no chão, e Mahishasura tenta escapar em forma de homem: é o fim da luta.",
+      source: "https://www.metmuseum.org/art/collection/search/38130",
+    },
+    "rama-e-o-resgate-de-sita": {
+      w: 921, h: 529, artist: "Sahibdin", title: "Batalha em Lanka", year: "1649–1653", place: "Biblioteca Britânica, Londres",
+      alt: "Pintura cheia de figuras: macacos e demônios lutam por toda parte, entre elefantes brancos e corpos caídos.",
+      note: "Rama é o de pele azul, no alto à esquerda, ao lado do irmão. A pintura junta vários momentos da batalha.",
+      source: "https://commons.wikimedia.org/wiki/File:Battle_at_Lanka,_Ramayana,_Udaipur,_1649-53.jpg",
+    },
+    "krishna-ergue-o-govardhana": {
+      w: 720, h: 1052, artist: "Atribuído a Miskin", title: "Krishna Ergue o Monte Govardhana (detalhe)", year: "c. 1590–95", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Krishna, de pele azul e roupa amarela, com uma longa guirlanda de flores, sustenta uma rocha com o braço esquerdo erguido.",
+      note: "A outra mão descansa na cintura: para ele, a montanha não pesa.",
+      source: "https://commons.wikimedia.org/wiki/File:Krishna_Holds_Up_Mount_Govardhan_(MET_70694)_cropped.png",
+    },
+    "savitri-e-yama": {
+      w: 900, h: 1189, artist: "Artista indiano desconhecido", title: "Savitri e Satyavan", year: "c. 1885–90", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Numa floresta escura, Yama, de pele esverdeada e coroa, olha para Savitri, que implora de mãos erguidas junto ao corpo de Satyavan.",
+      note: "A conversa está só começando: Yama ainda não sabe que vai perder.",
+      source: "https://www.metmuseum.org/art/collection/search/838323",
     },
   },
 };
