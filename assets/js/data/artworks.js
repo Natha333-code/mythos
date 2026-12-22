@@ -1,7 +1,8 @@
-/* Uma obra de arte em domínio público para cada história (por enquanto, só a tradição greco-romana).
+/* Uma obra de arte em domínio público para cada história (por enquanto: greco-romana, nórdica e egípcia).
    A imagem fica em assets/img/obras/<tradição>/<história>.jpg; w e h são o tamanho dela em pixels.
    alt descreve a cena para quem não vê; note diz o que reparar, sobretudo onde a obra difere do texto;
-   source é a página de onde a imagem veio, com a licença. round recorta em círculo (o escudo da Medusa). */
+   source é a página de onde a imagem veio, com a licença. round recorta em círculo (o escudo da Medusa);
+   print marca gravuras em preto e branco, que recebem o tom do papel. */
 window.MYTHOS_DATA.artworks = {
   greek: {
     "caixa-de-pandora": {
@@ -93,6 +94,184 @@ window.MYTHOS_DATA.artworks = {
       alt: "No ateliê, o escultor beija a estátua, que se inclina para abraçá-lo; o corpo já tem cor de pele e as pernas ainda são brancas.",
       note: "A estátua ganha vida de cima para baixo: as pernas ainda são de pedra. O nome Galateia é moderno.",
       source: "https://www.metmuseum.org/art/collection/search/436483",
+    },
+  },
+  norse: {
+    "criacao-do-mundo": {
+      w: 1280, h: 1047, artist: "Nicolai Abildgaard", title: "Ymir Mama na Vaca Audhumla", year: "1777", place: "Museu Nacional de Arte da Dinamarca, Copenhague",
+      alt: "Deitado no chão rochoso, o gigante Ymir bebe o leite de uma vaca enorme, sob um céu cortado de vermelho.",
+      note: "Enquanto Ymir mama, a vaca lambe o gelo salgado, de onde Buri vai aparecer.",
+      source: "https://commons.wikimedia.org/wiki/File:Nicolai_Abildgaard,_Ymer_dier_koen_Ødhumbla,_KMS3397,_Statens_Museum_for_Kunst.jpg",
+    },
+    "yggdrasil-e-os-nove-mundos": {
+      w: 515, h: 1600, artist: "Autor islandês desconhecido", title: "Yggdrasil", year: "século XVII", place: "Manuscrito AM 738 4to, Instituto Árni Magnússon, Reykjavik",
+      alt: "Desenho colorido e comprido de uma árvore com folhas verdes, animais entre os galhos e uma serpente junto às raízes.",
+      note: "Os bichos do texto estão todos aqui: a águia no topo, a serpente embaixo e o esquilo no caminho.",
+      source: "https://commons.wikimedia.org/wiki/File:AM_738_4to_Yggdrasill.png",
+    },
+    "odin-e-o-olho-na-fonte-de-mimir": {
+      w: 781, h: 1037, artist: "Robert Engels", title: "Odin na Fonte da Sabedoria", year: "1903", place: "Ilustração do livro Deutsche Götter- und Heldensagen, Leipzig",
+      alt: "Curvado e de chapéu, Odin bebe de uma tigela aos pés de Mimir, que o observa sentado.",
+      note: "O gole já foi pago: quem observa é Mimir, o guardião da fonte.",
+      source: "https://commons.wikimedia.org/wiki/File:Odin_am_Brunnen_der_Weisheit.jpg",
+    },
+    "odin-se-enforca-por-runas": {
+      w: 538, h: 1088, print: true, artist: "Lorenz Frølich", title: "O Sacrifício de Odin", year: "1895", place: "Ilustração do livro Den ældre Eddas Gudesange, Copenhague",
+      alt: "Gravura: Odin pende de um galho de Yggdrasil, com animais em volta do tronco e dos galhos.",
+      note: "A árvore é Yggdrasil, com os animais que vivem nela.",
+      source: "https://commons.wikimedia.org/wiki/File:The_Sacrifice_of_Odin_by_Frølich.jpg",
+    },
+    "a-morte-de-baldur": {
+      w: 900, h: 1126, artist: "Jakob Sigurðsson", title: "A Morte de Baldur", year: "1765–1766", place: "Manuscrito SÁM 66, Instituto Árni Magnússon, Reykjavik",
+      alt: "Desenho colorido: um homem de olhos fechados atravessa Baldur com um ramo, enquanto outro homem fala junto ao seu rosto.",
+      note: "Höðr está de olhos fechados porque é cego; Loki, colado a ele, guia o golpe.",
+      source: "https://commons.wikimedia.org/wiki/File:SÁM_66,_75v,_death_of_Baldr.jpg",
+    },
+    "acorrentamento-de-fenrir": {
+      w: 738, h: 1200, artist: "George Wright", title: "O Acorrentamento de Fenrir", year: "1908", place: "Ilustração do livro Norse Stories Retold from the Eddas, Nova York",
+      alt: "Guerreiros cercam um lobo gigante amarrado por uma fita fina; um deles, de túnica laranja, está junto à boca do animal.",
+      note: "A fita quase não aparece: é Gleipnir, fina como seda e impossível de romper.",
+      source: "https://commons.wikimedia.org/wiki/File:The_binding_of_Fenrir_by_George_Wright.jpg",
+    },
+    "thor-pesca-a-serpente-de-midgard": {
+      w: 849, h: 1200, artist: "Henry Fuseli", title: "Thor Golpeia a Serpente de Midgard", year: "1790", place: "Academia Real de Artes, Londres",
+      alt: "De pé num barco, Thor ergue o martelo e puxa a serpente do mar; atrás dele, um velho se encolhe de medo.",
+      note: "O velho encolhido no barco é Hymir, prestes a cortar a linha.",
+      source: "https://commons.wikimedia.org/wiki/File:Johann_Heinrich_Fussli-Tor_and_Jormundgandr.jpg",
+    },
+    "thor-disfarcado-de-noiva": {
+      w: 1280, h: 1002, print: true, artist: "Mårten Eskil Winge", title: "Thor É Vestido de Noiva", year: "1865", place: "Litografiskt Allehanda, Estocolmo",
+      alt: "Gravura: Thor, sentado e de cara fechada, recebe véu e joias de várias mulheres, diante dos outros deuses.",
+      note: "O colar que põem em Thor é o Brísingamen, emprestado de Freyja.",
+      source: "https://commons.wikimedia.org/wiki/File:Hammar-hämtningen_II._Thor_klädes_till_brud.jpg",
+    },
+    "o-mead-da-poesia": {
+      w: 705, h: 594, print: true, artist: "Johannes Gehrts", title: "Odin com Gunnlöd", year: "1883", place: "Ilustração do livro Walhall, de Felix e Therese Dahn",
+      alt: "Gravura: sentado num salão, Odin segura um chifre de beber; Gunnlöd se apoia nele e alcança um caldeirão.",
+      note: "O hidromel já está na mão de Odin, e Gunnlöd ainda não desconfia da fuga.",
+      source: "https://commons.wikimedia.org/wiki/File:Odin_with_Gunnlöd_by_Johannes_Gehrts.jpg",
+    },
+    "loki-e-a-muralha-de-asgard": {
+      w: 469, h: 675, print: true, artist: "Robert Engels", title: "O Construtor da Muralha", year: "1919", place: "Ilustração do livro Germaniens Götter, Leipzig",
+      alt: "Gravura: um gigante carrega nas costas um bloco de pedra enorme; ao lado dele, um cavalo.",
+      note: "O cavalo é Svaðilfari, o verdadeiro segredo da obra.",
+      source: "https://commons.wikimedia.org/wiki/File:Master_builder_by_Robert_Engels.jpg",
+    },
+    "ragnarok": {
+      w: 1280, h: 1011, artist: "Emil Doepler", title: "Ragnarök", year: "c. 1905", place: "Ilustração do livro Walhall, die Götterwelt der Germanen, Berlim",
+      alt: "Uma fortaleza no alto de um rochedo arde em chamas, sob um céu inteiro laranja.",
+      note: "É Asgard em chamas, depois que os deuses já caíram.",
+      source: "https://commons.wikimedia.org/wiki/File:Ragnarök_by_Doepler.jpg",
+    },
+    "freyja-e-o-brisingamen": {
+      w: 607, h: 1024, artist: "James Doyle Penrose", title: "Freyja e o Colar", year: "1890", place: "Localização não informada",
+      alt: "Num jardim de íris, Freyja, de vestido claro e cabelos ruivos, prende um colar no pescoço.",
+      note: "O pintor deixou de fora o preço do colar e mostrou só a alegria de usá-lo.",
+      source: "https://commons.wikimedia.org/wiki/File:Freyja_and_the_Necklace_by_James_Doyle_Penrose,_1890.jpg",
+    },
+    "tyr-perde-a-mao": {
+      w: 715, h: 450, artist: "John Bauer", title: "Tyr e Fenrir", year: "1911", place: "Ilustração do livro Fädernas gudasaga, de Viktor Rydberg, Estocolmo",
+      alt: "De pé e imóvel, Tyr tem a mão dentro da boca de um lobo negro muito maior do que ele.",
+      note: "Bauer escolheu o silêncio antes da mordida: Tyr já sabe o que vai acontecer.",
+      source: "https://commons.wikimedia.org/wiki/File:Tyr_and_Fenrir-John_Bauer_(cropped).jpg",
+    },
+    "a-punicao-de-loki": {
+      w: 472, h: 600, artist: "Mårten Eskil Winge", title: "Loki e Sigyn", year: "1863", place: "Museu Nacional, Estocolmo",
+      alt: "Loki está acorrentado às pedras; de pé, Sigyn ergue uma tigela sob a serpente que pinga veneno.",
+      note: "A tigela é tudo o que separa Loki do veneno. Quando Sigyn sai para esvaziá-la, a terra treme.",
+      source: "https://commons.wikimedia.org/wiki/File:Loki,_by_Mårten_Eskil_Winge_1890.jpg",
+    },
+    "skadi-e-njord": {
+      w: 708, h: 702, print: true, artist: "F. W. Heine, a partir de W. Engelhard", title: "Njord e Skadi a Caminho de Noatun", year: "1882", place: "Ilustração do livro Nordisch-germanische Götter und Helden, Leipzig",
+      alt: "Gravura: Skadi, com lança, arco e um cachorro, está ao lado de Njord, que aponta para o mar.",
+      note: "Cada um leva o seu mundo: ela, as armas de caça; ele, o braço estendido para o mar.",
+      source: "https://commons.wikimedia.org/wiki/File:Niorder_und_Skadi_auf_dem_Wege_nach_Noatun_after_an_original_by_W_Engelhard_by_F_W_Heine.jpg",
+    },
+  },
+  egyptian: {
+    "a-colina-primordial": {
+      w: 893, h: 1200, artist: "Escriba egípcio desconhecido", title: "Nun Ergue a Barca do Sol, no Papiro de Anhai", year: "c. 1050 a.C.", place: "Museu Britânico, Londres",
+      alt: "Pintura em papiro: das águas, um deus ergue nos braços uma barca com um escaravelho e o disco do sol.",
+      note: "A figura que ergue a barca é Nun, o oceano de onde tudo saiu.",
+      source: "https://commons.wikimedia.org/wiki/File:Nun_Raises_the_Sun.jpg",
+    },
+    "ptah-cria-pela-palavra": {
+      w: 692, h: 1200, artist: "Artesão egípcio desconhecido", title: "Imagem de Culto do Deus Ptah", year: "c. 945–600 a.C.", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Estatueta azul de Ptah, em pé, de barba, gorro justo e corpo envolto num manto.",
+      note: "É de lápis-lazúli e tem só 5 centímetros: cabia na palma da mão.",
+      source: "https://www.metmuseum.org/art/collection/search/549169",
+    },
+    "khnum-e-o-torno-de-oleiro": {
+      w: 682, h: 1200, artist: "Artesão egípcio desconhecido", title: "Amuleto de Khnum", year: "332–30 a.C.", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Pequeno amuleto de faiança: um homem em pé com cabeça de carneiro.",
+      note: "Tem menos de 4 centímetros. Era usado junto ao corpo, como proteção.",
+      source: "https://www.metmuseum.org/art/collection/search/551325",
+    },
+    "os-cinco-dias-roubados": {
+      w: 1280, h: 853, artist: "Artesão egípcio desconhecido", title: "Caixa de Jogo de Taia e Sua Família", year: "c. 1396–1347 a.C.", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Caixa comprida de madeira com peças verdes em cima e uma gaveta aberta na ponta.",
+      note: "Um jogo de tabuleiro de verdade, como os que faziam os egípcios imaginar deuses apostando. A gaveta guarda as peças.",
+      source: "https://www.metmuseum.org/art/collection/search/548482",
+    },
+    "o-assassinato-de-osiris": {
+      w: 810, h: 1200, artist: "Artesão egípcio desconhecido", title: "Estatueta de Osíris", year: "664–332 a.C.", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Estatueta de bronze de Osíris em pé, com coroa alta, corpo de múmia e os braços cruzados no peito.",
+      note: "Osíris já aparece como rei dos mortos: corpo de múmia, coroa, cajado e mangual.",
+      source: "https://www.metmuseum.org/art/collection/search/553010",
+    },
+    "isis-reune-osiris": {
+      w: 747, h: 1200, artist: "Artesão egípcio desconhecido", title: "Ísis de Luto", year: "332–30 a.C.", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Estatueta pintada de Ísis ajoelhada, com um trono na cabeça e a mão erguida diante do rosto.",
+      note: "A mão diante do rosto é o gesto de luto. O trono na cabeça é o hieróglifo do nome de Ísis.",
+      source: "https://www.metmuseum.org/art/collection/search/566487",
+    },
+    "isis-e-os-sete-escorpioes": {
+      w: 753, h: 1200, artist: "Artesão egípcio desconhecido", title: "Estela Mágica com Hórus Menino", year: "360–343 a.C.", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Placa de pedra escura, alta, coberta de hieróglifos, com o menino Hórus esculpido no centro.",
+      note: "Conhecida como Estela de Metternich, ela traz gravada esta própria história.",
+      source: "https://www.metmuseum.org/art/collection/search/546037",
+    },
+    "horus-contra-set": {
+      w: 900, h: 1200, artist: "Escultor egípcio desconhecido", title: "Hórus Falcão Protege o Rei Nectanebo II", year: "360–343 a.C.", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Estátua de pedra escura de um falcão coroado, com um rei pequenino em pé entre as patas.",
+      note: "O rei minúsculo entre as patas é Nectanebo II: todo faraó governava sob a proteção de Hórus.",
+      source: "https://www.metmuseum.org/art/collection/search/544887",
+    },
+    "o-nome-secreto-de-ra": {
+      w: 900, h: 1081, artist: "Pintor da tumba de Nefertari", title: "Rá-Horakhty e a Deusa do Ocidente", year: "c. 1298–1235 a.C.", place: "Tumba da rainha Nefertari, Vale das Rainhas",
+      alt: "Pintura mural: Rá, com cabeça de falcão e um grande disco vermelho, está sentado no trono, com uma deusa atrás dele.",
+      note: "Rá no auge do poder, com o disco do sol na cabeça. Na história, ele já está velho.",
+      source: "https://commons.wikimedia.org/wiki/File:Maler_der_Grabkammer_der_Nefertari_001.jpg",
+    },
+    "sekhmet-e-a-cerveja-vermelha": {
+      w: 830, h: 1200, artist: "Escultor egípcio desconhecido", title: "Estátua da Deusa Sekhmet", year: "c. 1386–1347 a.C.", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Estátua de pedra escura de uma mulher sentada, com cabeça de leoa e o disco do sol.",
+      note: "Tem mais de 2 metros. O faraó Amenófis III mandou fazer centenas delas.",
+      source: "https://www.metmuseum.org/art/collection/search/544485",
+    },
+    "a-deusa-distante": {
+      w: 876, h: 1200, artist: "Artesão egípcio desconhecido", title: "Bastet com Cabeça de Gata", year: "664–30 a.C.", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Estatueta de metal de uma mulher em pé, de vestido longo e cabeça de gata.",
+      note: "É a deusa depois da volta: a leoa do deserto virou gata.",
+      source: "https://www.metmuseum.org/art/collection/search/558306",
+    },
+    "a-viagem-noturna-de-ra": {
+      w: 1280, h: 731, artist: "Charles K. Wilkinson, cópia de pintura da tumba de Sennedjem", title: "Gato Mata uma Serpente", year: "original de c. 1300–1224 a.C.; cópia de 1920–1921", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Pintura: um gato pintado segura uma faca e corta uma grande serpente, ao lado de uma árvore.",
+      note: "O gato é Rá, e a serpente é Apófis: outra maneira de contar a mesma luta de toda noite.",
+      source: "https://www.metmuseum.org/art/collection/search/548564",
+    },
+    "a-pesagem-do-coracao": {
+      w: 1280, h: 582, artist: "Escriba egípcio desconhecido", title: "O Julgamento de Hunefer, no Livro dos Mortos", year: "c. 1275 a.C.", place: "Museu Britânico, Londres",
+      alt: "Papiro pintado: Anúbis conduz um homem de branco até a balança; ao lado, um monstro espera e Thoth anota; à direita, Osíris está no trono.",
+      note: "Leia da esquerda para a direita: a chegada, a balança com Ammit à espera e, no fim, Osíris.",
+      source: "https://commons.wikimedia.org/wiki/File:The_judgement_of_the_dead_in_the_presence_of_Osiris.jpg",
+    },
+    "o-conto-do-naufrago": {
+      w: 1280, h: 807, artist: "Artesão egípcio desconhecido", title: "Modelo de Barco da Tumba de Meketre", year: "c. 1981–1975 a.C.", place: "Museu Metropolitano de Arte, Nova York",
+      alt: "Modelo de madeira de um barco verde de pontas curvas, cheio de remadores.",
+      note: "É da mesma época do conto, o Império Médio, e foi feito para levar o dono pelo outro mundo.",
+      source: "https://www.metmuseum.org/art/collection/search/544211",
     },
   },
 };

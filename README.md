@@ -13,7 +13,7 @@ Site interativo com um repositório das principais mitologias do mundo: panteõe
 - **Cartões de compartilhamento** — cada história e divindade tem endereço próprio (`historia/…`, `divindade/…`), com título, frase e imagem. Depois de mudar textos ou o `index.html`, rode `node tools/gen_pages.js`; as imagens (`assets/img/`) são refeitas com `node tools/gen_share.js`.
 - **História do dia** — na página inicial, escolhida pela data; passa pelas 141 histórias alternando as tradições (`assets/js/daily.js`).
 - **Páginas das divindades** — 51 páginas (`#/mitologia/greek/divindade/zeus`) com quem é, culto, família, histórias, fontes e figuras parecidas em outras tradições (`assets/js/data/deities.js`).
-- **Obras de arte** — pinturas e peças em domínio público nas histórias greco-romanas, com legenda e origem (`assets/js/data/artworks.js`, imagens em `assets/img/obras/`).
+- **Obras de arte** — pinturas e peças em domínio público nas histórias greco-romanas, nórdicas e egípcias, com legenda e origem (`assets/js/data/artworks.js`, imagens em `assets/img/obras/`).
 - **Busca global** (`Ctrl+K` ou `/`) — tradições, divindades, histórias, arquétipos e glossário, sem diferença de acentos, com navegação por teclado.
 - **Links compartilháveis** — botão de compartilhar em cada história e título de aba por página.
 - **Glossário** com quase 100 termos, com busca, e **comparador** lado a lado entre quaisquer duas tradições.

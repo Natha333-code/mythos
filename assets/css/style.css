@@ -305,6 +305,8 @@ main { flex: 1; }
 .obra a:hover { color: var(--verdete); border-color: currentColor; }
 .obra.is-tall { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: end; }
 .obra.is-tall figcaption { margin-top: 0; }
+.obra.is-slim { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.obra.is-print img { filter: sepia(.45) brightness(.92); }
 .obra.is-round img { aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 
 .lp-sources { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border-strong); }
@@ -794,6 +796,7 @@ body.search-open { overflow: hidden; }
 @media (max-width: 640px) {
   .detail-header h1 { font-size: min(48px, 11.5vw); }
   .obra.is-tall { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .obra.is-slim img { width: 62%; }
   /* fila única que rola de lado, como na linha do tempo; vai até a borda da tela */
   .gl-tools input { flex: 1 1 100%; min-width: 0; }
   .gl-filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -22px; padding: 0 22px 6px; width: calc(100% + 44px); }

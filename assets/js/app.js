@@ -234,7 +234,7 @@
     const a = ((DATA.artworks || {})[mythSlug] || {})[storySlug];
     if (!a) return "";
     return `
-      <figure class="obra${a.w > a.h ? "" : " is-tall"}${a.round ? " is-round" : ""}">
+      <figure class="obra${a.w > a.h ? "" : " is-tall"}${a.h > a.w * 2.2 ? " is-slim" : ""}${a.round ? " is-round" : ""}${a.print ? " is-print" : ""}">
         <img src="${ROOT}assets/img/obras/${mythSlug}/${storySlug}.jpg" width="${a.w}" height="${a.h}" alt="${esc(a.alt)}" loading="lazy" decoding="async">
         <figcaption>
           <cite>${esc(a.title)}</cite>
@@ -872,7 +872,7 @@
           <section class="lp-sources"><h2>Créditos</h2>
             <ul>
               <li>Letras: Bodoni Moda e Literata, pelo Google Fonts</li>
-              <li>Obras de arte: todas em domínio público, com imagens do Museu Metropolitano de Arte e do Wikimedia Commons. A origem de cada uma está na legenda. Por enquanto, só as histórias greco-romanas têm obra</li>
+              <li>Obras de arte: todas em domínio público, com imagens do Museu Metropolitano de Arte e do Wikimedia Commons. A origem de cada uma está na legenda. Por enquanto, têm obra as histórias greco-romanas, nórdicas e egípcias</li>
               <li>Globo: D3 e world-atlas, com mapas do Natural Earth</li>
             </ul>
           </section>
