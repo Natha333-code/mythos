@@ -89,10 +89,10 @@ window.MYTHOS_DATA.sources = {
   hindu: {
     "o-sacrificio-de-purusha": ["*Rig Veda*, 10.90 (*Purusha Sukta*)"],
     "o-lotus-do-umbigo-de-vishnu": ["*Bhagavata Purana*, 3.8", "*Vishnu Purana*, 1.3 (a duração do dia de Brahma)"],
-    "indra-e-vritra": ["*Rig Veda*, 1.32"],
+    "indra-e-vritra": ["*Rig Veda*, 1.32", "*Mahabharata*, livro 5 (*Udyoga Parva*), com a criação de Vritra e a espuma do mar"],
     "matsya-e-o-diluvio-de-manu": { from: ["*Shatapatha Brahmana*, 1.8.1", "*Mahabharata*, livro 3 (*Vana Parva*)", "*Matsya Purana*, capítulos iniciais", "*Bhagavata Purana*, 8.24"], note: "Na versão mais antiga o peixe não é identificado com um deus; no *Mahabharata* ele se revela como Brahma. A identificação com Vishnu vem dos Puranas." },
     "o-batimento-do-oceano-de-leite": { from: ["*Mahabharata*, livro 1 (*Adi Parva*)", "*Bhagavata Purana*, 8.5–9", "*Vishnu Purana*, 1.9"], note: "O texto segue os Puranas. No *Mahabharata* não há maldição, o veneno só aparece no fim e a tartaruga que sustenta a montanha não é Vishnu." },
-    "narasimha-e-prahlada": ["*Bhagavata Purana*, 7.2–8"],
+    "narasimha-e-prahlada": { from: ["*Bhagavata Purana*, 7.2–10", "*Vishnu Purana*, 1.17–20"], note: "A história de Holika na fogueira pertence à tradição da festa de Holi: não está em nenhum dos dois." },
     "vamana-e-os-tres-passos": { from: ["*Bhagavata Purana*, 8.15–23", "*Rig Veda*, 1.154 (os três passos de Vishnu)"], note: "O *Rig Veda* já celebra os três passos, mas sem o anão nem Bali, que surgem em textos posteriores." },
     "sati-e-o-sacrificio-de-daksha": { from: ["*Bhagavata Purana*, 4.2–7", "*Shiva Purana*, *Rudra Samhita* (seção de Sati)", "*Kalika Purana* e *Devi Bhagavata Purana*"], note: "O corte do corpo de Sati e a origem dos santuários vêm dos textos dedicados à Deusa, não do *Bhagavata Purana*. Nele e no *Shiva Purana*, o corpo de Sati vira cinzas no próprio sacrifício." },
     "ganesha-e-a-cabeca-de-elefante": { from: ["*Shiva Purana*, *Rudra Samhita* (seção de Kumara)"], note: "Outros Puranas explicam a cabeça de elefante de maneiras diferentes." },
@@ -104,7 +104,7 @@ window.MYTHOS_DATA.sources = {
   },
   japanese: {
     "izanagi-e-izanami-criam-as-ilhas": ["*Kojiki* (712), livro I", "*Nihon Shoki* (720), livro I"],
-    "a-morte-de-izanami": ["*Kojiki* (712), livro I", "*Nihon Shoki* (720), livro I, em variantes"],
+    "a-morte-de-izanami": ["*Kojiki* (712), livro I", "*Nihon Shoki* (720), livro I, em variantes", "Ritual para acalmar o fogo, no *Engishiki* (927)"],
     "izanagi-desce-a-yomi": ["*Kojiki* (712), livro I", "*Nihon Shoki* (720), livro I, em variantes"],
     "o-nascimento-dos-tres-filhos-nobres": { from: ["*Kojiki* (712), livro I", "*Nihon Shoki* (720), livro I"], note: "Seguimos o *Kojiki*. No texto principal do *Nihon Shoki*, os três nascem de Izanagi e Izanami juntos." },
     "tsukuyomi-e-uke-mochi": { from: ["*Nihon Shoki* (720), livro I, numa das variantes"], note: "O *Kojiki* traz um mito muito parecido, mas com Susanoo e a deusa Ōgetsuhime." },
