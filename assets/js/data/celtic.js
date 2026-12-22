@@ -102,7 +102,7 @@ window.MYTHOS_DATA.mythologies.celtic = {
       tags: ["Heroísmo", "Juventude", "Honra"],
       body: [
         "O maior herói do Ulster nasceu com o nome de Sétanta, filho de Deichtine e, segundo a lenda, do próprio Lugh. Ainda criança, foi viver na corte do rei Conchobar, onde vencia sozinho dezenas de meninos nos jogos de hurling.",
-        "Certo dia, Conchobar foi a um banquete na casa de Culann, o ferreiro, e convidou o menino, que prometeu ir depois de terminar a partida. Esquecendo-se dele, o rei disse ao anfitrião que todos já tinham chegado, e Culann soltou seu cão de guarda, uma fera que nem cem homens conseguiam conter.",
+        "Certo dia, Conchobar foi a um banquete na casa de Culann, o ferreiro, e convidou o menino, que prometeu ir depois de terminar a partida. Esquecendo-se dele, o rei disse ao anfitrião que todos já tinham chegado, e Culann soltou seu cão de guarda, uma fera com a força de cem.",
         "Quando Sétanta chegou, o cão avançou sobre ele, e o menino o matou — lançando-lhe a bola de hurling na garganta, em algumas versões. Culann lamentou a perda do protetor de sua casa, e Sétanta se ofereceu para servir de cão de guarda até que um filhote fosse criado. Passou então a ser chamado Cú Chulainn, 'o Cão de Culann'.",
       ],
     },
@@ -123,7 +123,7 @@ window.MYTHOS_DATA.mythologies.celtic = {
       body: [
         "O Táin Bó Cúailnge, o grande épico irlandês, começa com uma discussão de travesseiro: a rainha Medb de Connacht e seu marido, Ailill, comparavam suas riquezas e descobriram que ele tinha um touro magnífico que ela não podia igualar. Medb decidiu então tomar à força o Donn Cúailnge, o Touro Marrom de Cooley, no Ulster.",
         "Por uma antiga maldição, os guerreiros do Ulster caíram numa fraqueza misteriosa justamente quando o exército de Medb invadiu. Só Cú Chulainn, de dezessete anos, não foi afetado. Sozinho, defendeu a fronteira por meses, exigindo combate singular nos vaus dos rios e vencendo campeão após campeão.",
-        "O duelo mais doloroso foi contra Ferdiad, seu irmão de criação, a quem Medb convenceu a lutar. Os dois combateram por três dias, curando um ao outro à noite, até que Cú Chulainn o matou e chorou sobre seu corpo. No fim, o touro marrom enfrentou o touro de Ailill, despedaçou-o e morreu de exaustão — e a guerra não deu a ninguém o que buscava.",
+        "O duelo mais doloroso foi contra Ferdiad, seu irmão de criação, a quem Medb convenceu a lutar. Nas primeiras noites, os dois ainda dividiam remédios e comida; na terceira, separaram-se em silêncio. No quarto dia, Cú Chulainn o matou e chorou sobre seu corpo. No fim, o touro marrom enfrentou o touro de Ailill, despedaçou-o, voltou para casa e morreu com o coração partido — e a guerra não deu a ninguém o que buscava.",
       ],
     },
     {

@@ -51,7 +51,7 @@ window.MYTHOS_DATA.mythologies.egyptian = {
       body: [
         "Khnum, deus com cabeça de carneiro venerado em Elefantina, junto à primeira catarata do Nilo, era imaginado como um oleiro divino. Sentado diante de seu torno, ele moldava do barro do rio os corpos dos seres humanos — e também o seu ka, a força vital que acompanha cada pessoa.",
         "Depois de moldada a figura, a deusa Heqet, com cabeça de rã, soprava-lhe a vida, e a criança era colocada no ventre da mãe. Por isso Khnum e Heqet eram invocados nos partos, e cenas de templos mostram o deus modelando faraós ainda antes do nascimento.",
-        "Khnum também guardava as cavernas de onde, se acreditava, brotavam as águas da cheia anual do Nilo. Numa inscrição tardia, a Estela da Fome, conta-se que uma seca de sete anos só terminou quando o faraó restaurou o templo de Khnum — e o deus, satisfeito, voltou a liberar a inundação.",
+        "Khnum também guardava as cavernas de onde, se acreditava, brotavam as águas da cheia anual do Nilo. Numa inscrição tardia, a Estela da Fome, conta-se que, depois de sete anos sem cheia, Khnum apareceu em sonho ao faraó Djoser, queixou-se de seus templos abandonados e prometeu soltar as águas. Ao acordar, o rei concedeu terras e rendas ao templo do deus.",
       ],
     },
     {
@@ -80,7 +80,7 @@ window.MYTHOS_DATA.mythologies.egyptian = {
       tags: ["Amor", "Ressurreição", "Magia"],
       body: [
         "Ísis percorreu o mundo em luto até descobrir a coluna em Biblos. Revelou-se à rainha local, recuperou o baú e o trouxe de volta ao Egito, escondendo-o nos pântanos do Delta. Mas Set, caçando à luz da lua, encontrou o corpo e, furioso, o retalhou em catorze pedaços, que espalhou por todo o país.",
-        "Ísis e sua irmã Néftis transformaram-se em aves e voaram pelo Egito recolhendo cada parte; em cada lugar onde encontravam um fragmento, ergueu-se mais tarde um santuário de Osíris. Com a ajuda de Anúbis, que envolveu o corpo em faixas de linho, elas o recompuseram — e assim nasceu a primeira múmia.",
+        "Ísis percorreu os pântanos num barco de papiro, recolhendo cada parte; em cada lugar onde encontravam um fragmento, ergueu-se mais tarde um santuário de Osíris. Nos textos egípcios, ela e a irmã Néftis choram o morto na forma de duas aves de rapina. Com a ajuda de Anúbis, que envolveu o corpo em faixas de linho, elas o recompuseram — e assim nasceu a primeira múmia.",
         "Com sua magia, Ísis devolveu a Osíris o sopro da vida por tempo suficiente para conceber um filho, Hórus. Mas Osíris não voltou a reinar entre os vivos: tornou-se o senhor do Duat, o mundo dos mortos, onde passou a acolher e julgar todos os que chegam depois dele.",
       ],
     },
@@ -89,7 +89,7 @@ window.MYTHOS_DATA.mythologies.egyptian = {
       hook: "Fugindo de Set com o filho recém-nascido, a deusa recebe uma porta fechada na cara — e uma lição sobre compaixão.",
       tags: ["Maternidade", "Cura", "Hospitalidade"],
       body: [
-        "Para proteger o pequeno Hórus de Set, Ísis vivia escondida nos pântanos de papiro do Delta. Quando precisava viajar, sete escorpiões a escoltavam: três à frente, dois aos lados e dois atrás. Certa noite, cansada, ela pediu abrigo na casa de uma mulher rica, que, vendo uma andarilha cercada de escorpiões, bateu-lhe a porta.",
+        "Set mantinha Ísis presa, mas, a conselho de Thoth, ela fugiu ao anoitecer para esconder o pequeno Hórus nos pântanos de papiro do Delta. Sete escorpiões a escoltavam: três à frente, dois aos lados e dois atrás. No caminho, ela procurou abrigo na casa de uma mulher rica, que, vendo uma andarilha cercada de escorpiões, bateu-lhe a porta.",
         "Uma pobre camponesa acolheu a deusa em sua casa humilde. Mas os escorpiões, ofendidos, juntaram seus venenos no ferrão de Tefen, que entrou por baixo da porta da mulher rica e picou seu filho. A casa pegou fogo e a mãe saiu correndo pelas ruas, gritando por socorro, sem que ninguém a ajudasse.",
         "Ísis, que não podia ver uma criança sofrer, impôs as mãos sobre o menino e chamou, um a um, os venenos pelo nome, ordenando que saíssem. A criança se salvou, e a mulher rica, arrependida, entregou seus bens à camponesa. Esse feitiço era gravado em estelas de cura, usadas por séculos contra picadas de escorpião e de serpente.",
       ],
@@ -121,7 +121,7 @@ window.MYTHOS_DATA.mythologies.egyptian = {
       body: [
         "Quando Rá envelheceu, os seres humanos começaram a conspirar contra ele. O deus convocou o conselho divino e, a conselho deles, enviou seu Olho para castigá-los, na forma da deusa Hathor. Ao chegar à terra, porém, ela se transformou em Sekhmet, uma leoa feroz, e passou a massacrar os homens sem parar.",
         "Rá viu que, se nada fosse feito, não restaria ninguém. Mandou então buscar ocre vermelho em Elefantina, mandou misturá-lo a sete mil jarros de cerveja e espalhou a bebida pelos campos durante a noite, até que a terra parecesse inundada de sangue.",
-        "Ao amanhecer, Sekhmet viu o líquido vermelho, achou que era sangue e bebeu até se embriagar. Adormeceu, esqueceu a matança e acordou de novo como a gentil Hathor. A humanidade foi salva, mas Rá, cansado, retirou-se para o céu nas costas de Nut, transformada em vaca. O episódio era lembrado numa festa anual com muita cerveja.",
+        "Ao amanhecer, Sekhmet viu o líquido vermelho, achou que era sangue e bebeu até se embriagar e já não reconheceu os homens que vinha matar. A humanidade foi salva, mas Rá, cansado, retirou-se para o céu nas costas de Nut, transformada em vaca. O episódio era lembrado numa festa anual com muita cerveja.",
       ],
     },
     {
@@ -161,7 +161,7 @@ window.MYTHOS_DATA.mythologies.egyptian = {
       body: [
         "Esta história do Império Médio, escrita há quase quatro mil anos, é contada por um marinheiro a um superior que voltava desanimado de uma missão. Ele relata que, certa vez, viajava para as minas do faraó num grande navio quando uma tempestade o afundou. Agarrado a um pedaço de madeira, foi o único a sobreviver e chegou a uma ilha cheia de frutas e peixes.",
         "Depois de três dias, ouviu um estrondo: diante dele surgiu uma serpente de trinta côvados, com escamas de ouro e sobrancelhas de lápis-lazúli. Ela o levou na boca até sua morada, sem feri-lo, e contou que também conhecera a dor: uma estrela caíra sobre a ilha e matara toda a sua família de setenta e cinco serpentes.",
-        "A serpente consolou o marinheiro e profetizou que um navio viria buscá-lo em quatro meses — o que aconteceu. Ao partir, ele recebeu presentes de mirra, incenso e marfim, e a ilha afundou no mar para nunca mais ser vista. A moral, dirigida ao ouvinte, é que quem sobrevive à desgraça e mantém a coragem volta a ver sua casa.",
+        "A serpente consolou o marinheiro e profetizou que um navio viria buscá-lo em quatro meses — o que aconteceu. Ao partir, ele recebeu presentes de mirra, incenso e marfim, e a ilha afundou no mar para nunca mais ser vista. O marinheiro quer animar o ouvinte com a lição: quem mantém a coragem na desgraça volta a ver sua casa. Mas o superior não se convence, e a história termina com sua resposta amarga: quem dá água, de madrugada, a uma ave que vai ser morta pela manhã?",
       ],
     },
   ],

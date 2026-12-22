@@ -824,7 +824,7 @@
 
           <section class="dv-section"><h2>De onde vêm os textos</h2>
             <p>No fim de cada história e de cada divindade há uma lista de fontes: obras antigas, registros da tradição oral e estudos modernos. Os textos são resumos escritos para este site, não traduções dessas obras.</p>
-            <p>A lista indica onde ler mais, mas a conferência ainda não terminou. Uma parte das referências já foi comparada com textos abertos na internet, sobretudo gregas, nórdicas, japonesas, chinesas, irlandesas, hindus e astecas, e os erros encontrados foram corrigidos. As egípcias e galesas ainda precisam dessa leitura, e a parte dos orixás depende de livros que não estão abertos. Pode haver erro de detalhe, de versão ou de capítulo. Para um trabalho escolar ou acadêmico, consulte a obra citada.</p></section>
+            <p>A lista indica onde ler mais, mas a conferência ainda não terminou. Uma parte das referências já foi comparada com textos abertos na internet, sobretudo gregas, nórdicas, japonesas, chinesas, celtas, egípcias, hindus e astecas, e os erros encontrados foram corrigidos. As páginas das divindades ainda precisam dessa leitura, e a parte dos orixás depende de livros que não estão abertos. Pode haver erro de detalhe, de versão ou de capítulo. Para um trabalho escolar ou acadêmico, consulte a obra citada.</p></section>
 
           <section class="dv-section"><h2>Tradições vivas</h2>
             <p>Várias destas tradições são praticadas hoje. Hinduísmo, xintoísmo, religiões chinesas, candomblé e a religião yorubá têm fiéis, templos e festas. Chamar suas histórias de mitos não quer dizer que sejam falsas: aqui a palavra significa uma narrativa sagrada, que explica o mundo para um povo.</p></section>
