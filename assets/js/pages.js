@@ -100,6 +100,9 @@
           <section class="dv-section"><h2>Sobre as semelhanças</h2>
             <p>Quando o atlas aproxima dois deuses ou duas histórias, aponta uma semelhança de papel ou de enredo. Isso não prova que um povo aprendeu com o outro. Às vezes houve contato; muitas vezes, perguntas parecidas levaram a respostas parecidas.</p></section>
 
+          <section class="dv-section"><h2>Privacidade</h2>
+            <p>O atlas não tem cadastro nem anúncios e não usa cookies próprios. Para saber quais páginas são lidas, conta as visitas com o Cloudflare Web Analytics, que não identifica os visitantes. As letras vêm do Google Fonts e o mapa do globo, do jsDelivr; como em qualquer site, esses serviços recebem o endereço IP de quem abre a página.</p></section>
+
           <section class="dv-section"><h2>Encontrou um erro?</h2>
             <p>Correções são bem-vindas, sobretudo de quem estuda ou vive uma destas tradições. <a class="story-link" href="https://github.com/Natha333-code/mythos/issues/new" target="_blank" rel="noopener">Avise no GitHub</a>, dizendo qual é a página e, se puder, a fonte. É preciso ter uma conta gratuita, e a mensagem fica pública.</p></section>
 
