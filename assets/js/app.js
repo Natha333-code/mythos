@@ -4,6 +4,22 @@
   const DATA = window.MYTHOS_DATA;
   const app = document.getElementById("app-main");
 
+  // Endereço da pasta do site, seja qual for a página aberta (…/mythos/ ou …/mythos/historia/…/).
+  const ROOT = new URL("../../", document.currentScript.src).href;
+  // As páginas geradas por tools/gen_pages.js trazem a rota pronta; daqui em diante vale o endereço com "#".
+  // Só pode acontecer aqui, no último script: os anteriores usam caminhos relativos à página gerada.
+  const rotaPronta = document.documentElement.dataset.rota;
+  if (rotaPronta) history.replaceState(history.state, "", ROOT + (location.hash || rotaPronta));
+
+  // Endereço próprio da história ou divindade aberta (o que mostra cartão ao ser compartilhado), ou null.
+  function ownUrl(parts) {
+    const m = parts[0] === "mitologia" && DATA.mythologies[parts[1]];
+    if (!m) return null;
+    if (parts[2] === "divindade") return window.MythosDeities.find(DATA, parts[1], parts[3]) ? `${ROOT}divindade/${parts[1]}/${parts[3]}/` : null;
+    return m.stories.some((s) => s.slug === parts[2]) ? `${ROOT}historia/${parts[1]}/${parts[2]}/` : null;
+  }
+  const routeParts = () => (location.hash || "#/").replace(/^#\//, "").split("/").filter(Boolean);
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
@@ -842,7 +858,7 @@
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest("[data-share]");
     if (!btn) return;
-    const url = location.href;
+    const url = ownUrl(routeParts()) || location.href;
     if (navigator.share) {
       try { await navigator.share({ title: btn.dataset.shareTitle, text: btn.dataset.shareText, url }); } catch (_) { /* cancelado */ }
       return;
@@ -1041,8 +1057,7 @@
     saveView(); // a página anterior ainda está na tela
     const view = enterView();
     setMenu(false);
-    const hash = location.hash || "#/";
-    const parts = hash.replace(/^#\//, "").split("/").filter(Boolean);
+    const parts = routeParts();
 
     if (window.__mythosSphere && parts.length !== 0) {
       window.__mythosSphere.destroy();
@@ -1072,6 +1087,8 @@
     }
     updateNav();
     document.title = pageTitle(parts);
+    // o menu "compartilhar" do celular usa este endereço
+    document.querySelector('link[rel="canonical"]').href = ownUrl(parts) || ROOT;
     if (view) { restoreView(view); return; }
     window.scrollTo({ top: 0, behavior: "instant" }); // instantâneo: não compete com a rolagem até a estrela
     if (parts[0] === "mitologia" && parts[2] === "estrela") focusStar(parts[3]);

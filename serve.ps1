@@ -15,7 +15,7 @@ while ($listener.IsListening) {
   $req = $ctx.Request
   $res = $ctx.Response
   $path = $req.Url.LocalPath
-  if ($path -eq "/") { $path = "/index.html" }
+  if ($path.EndsWith("/")) { $path += "index.html" }
   $file = Join-Path $root ($path.TrimStart("/"))
   if (Test-Path $file -PathType Leaf) {
     $ext = [System.IO.Path]::GetExtension($file)

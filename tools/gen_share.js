@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-/* Gera assets/img/compartilhar.jpg (1200×630) a partir de tools/share-image.html, com o Chrome sem janela.
+/* Gera as imagens de compartilhamento (1200×630) com o Chrome sem janela: a capa do site (share-image.html)
+   e um cartão por tradição e por divindade (share-card.html), em assets/img/.
    Uso: node tools/gen_share.js   (CHROME=caminho, se o Chrome não estiver no lugar padrão do Windows) */
 "use strict";
 const http = require("http"), fs = require("fs"), os = require("os"), path = require("path");
 const { spawn } = require("child_process");
 
-const root = path.join(__dirname, "..");
-const out = path.join(root, "assets/img/compartilhar.jpg");
+const { root, load } = require("./site.js");
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -37,16 +37,39 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
     await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
     await send("Page.navigate", { url: `http://127.0.0.1:${server.address().port}/tools/share-image.html` });
+    const save = async (file) => {
+      const shot = await send("Page.captureScreenshot", { format: "jpeg", quality: 88 });
+      const out = path.join(root, file);
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, Buffer.from(shot.data, "base64"));
+    };
     let ready = false;
     for (let i = 0; i < 100 && !ready; i++) { await wait(200); ready = await evaluate("document.readyState === 'complete' && !!window.d3 && !!window.topojson"); }
     if (!ready) throw new Error("a página não carregou (sem internet?)");
     await evaluate("document.fonts.ready.then(() => 1)");
     if (!(await evaluate("document.fonts.check('98px \"Bodoni Moda\"') && document.fonts.size > 0"))) throw new Error("as fontes não carregaram");
     await wait(2000); // o contorno dos continentes chega depois das bibliotecas
-    const shot = await send("Page.captureScreenshot", { format: "jpeg", quality: 90 });
-    fs.mkdirSync(path.dirname(out), { recursive: true });
-    fs.writeFileSync(out, Buffer.from(shot.data, "base64"));
-    console.log(`${path.relative(root, out)}: ${Math.round(fs.statSync(out).size / 1024)} KB`);
+    await save("assets/img/compartilhar.jpg");
+
+    const { D, slugify } = load();
+    await send("Page.navigate", { url: `http://127.0.0.1:${server.address().port}/tools/share-card.html` });
+    ready = false;
+    for (let i = 0; i < 100 && !ready; i++) { await wait(200); ready = await evaluate("document.readyState === 'complete' && !!window.fill"); }
+    if (!ready) throw new Error("o molde dos cartões não carregou");
+    const cards = D.order.flatMap((slug) => {
+      const m = D.mythologies[slug], p = D.pantheon[slug];
+      return [
+        { file: slug, color: m.color, icon: p.emblem, above: "Mitologia", title: m.name, text: m.tagline },
+        ...p.deities.map((d) => ({ file: `${slug}-${slugify(d.name)}`, color: m.color, icon: d.icon, above: `Mitologia ${m.name}`, title: d.name, text: d.role })),
+      ];
+    });
+    for (const { file, ...card } of cards) {
+      // duas vezes: a primeira baixa as fontes, a segunda mede o título já com elas
+      await evaluate(`fill(${JSON.stringify(card)})`);
+      await evaluate(`fill(${JSON.stringify(card)})`);
+      await save(`assets/img/cartoes/${file}.jpg`);
+    }
+    console.log(`capa e ${cards.length} cartões`);
     ws.close();
   } finally {
     const closed = new Promise((r) => chrome.once("exit", r));

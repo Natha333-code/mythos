@@ -184,6 +184,23 @@ if (!D) {
   });
 }
 
+// Páginas geradas: precisam estar em dia com os textos e ter imagem.
+try {
+  const { build, onDisk } = require("../tools/gen_pages.js");
+  const files = build();
+  let old = 0;
+  files.forEach((content, f) => {
+    const file = path.join(root, f);
+    if (!fs.existsSync(file) || fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n") !== content) old++;
+    const img = (content.match(/og:image" content="[^"]*?\/(assets\/[^"]+)"/) || [])[1];
+    if (f !== "sitemap.xml" && !(img && fs.existsSync(path.join(root, img)))) err(f, `imagem do cartão ausente: ${img} (rode node tools/gen_share.js)`);
+  });
+  old += onDisk().filter((f) => !files.has(f)).length;
+  if (old) err("páginas geradas", `${old} fora de dia: rode node tools/gen_pages.js`);
+} catch (e) {
+  err("páginas geradas", e.message);
+}
+
 if (errors.length) {
   errors.forEach((e) => console.error(e));
   console.error(`FALHOU: ${errors.length} erro(s)`);
