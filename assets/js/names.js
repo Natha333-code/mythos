@@ -4,6 +4,7 @@
 (function () {
   "use strict";
   const NOMES = [
+    "MYTHOS", // o próprio site
     // iorubá
     "Exu", "Ogum", "Xangô", "Oxum", "Oxóssi", "Iemanjá", "Obatalá", "Oxalá", "Odudua", "Orunmilá", "Olodumare", "Olokun", "Nanã",
     "Obaluaê", "Omolu", "Oxumarê", "Oraniã", "Logunedé", "Oiá", "Iansã", "Ifá", "Axé", "Itã", "Odu", "Orí", "Ebó", "Orun", "Aiyê",

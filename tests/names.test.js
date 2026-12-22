@@ -26,5 +26,14 @@ test("toda divindade com página é protegida ou está entre as que o tradutor p
 
 test("todo nome da lista aparece nos textos do site", () => {
   const texto = JSON.stringify(D).normalize("NFC");
-  assert.deepEqual([...Names.NOMES].filter((n) => !texto.includes(n)), []);
+  assert.deepEqual([...Names.NOMES].filter((n) => n !== "MYTHOS" && !texto.includes(n)), []);
+});
+
+test("o nome do site não é traduzido em nenhuma página", () => {
+  for (const [f, html] of require("../tools/gen_pages.js").build()) {
+    if (!f.endsWith(".html")) continue;
+    assert.ok(html.includes('<a class="logo" translate="no"'), f);
+    const texto = html.slice(html.indexOf("<body")).replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, "").replaceAll(no("MYTHOS"), "").replace(/<[^>]*>/g, "");
+    assert.ok(!texto.includes("MYTHOS"), f);
+  }
 });
