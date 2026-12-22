@@ -39,7 +39,7 @@ window.MYTHOS_DATA.mythologies.mesoamerican = {
       tags: ["Asteca", "Sacrifício", "Sol e Lua"],
       body: [
         "Depois da destruição do quarto sol, o mundo estava escuro. Os deuses se reuniram em Teotihuacan e decidiram que um deles deveria se lançar numa grande fogueira para se transformar no novo sol. Tecciztécatl, rico e orgulhoso, ofereceu-se de imediato; os deuses escolheram também Nanahuatzin, pobre e coberto de feridas.",
-        "Durante quatro dias, os dois fizeram penitência. Tecciztécatl ofereceu penas preciosas, ouro e jade; Nanahuatzin, apenas juncos, espinhos de agave sujos do próprio sangue e cascas de feridas. Na hora do sacrifício, Tecciztécatl tentou saltar quatro vezes e recuou diante do calor. Nanahuatzin, sem hesitar, lançou-se nas chamas.",
+        "Durante quatro dias, os dois fizeram penitência. Tecciztécatl ofereceu penas preciosas, bolas de ouro e espinhos de pedras preciosas e coral; Nanahuatzin, apenas juncos, espinhos de agave sujos do próprio sangue e cascas de feridas. Na hora do sacrifício, Tecciztécatl tentou saltar quatro vezes e recuou diante do calor. Nanahuatzin, sem hesitar, lançou-se nas chamas.",
         "Envergonhado, Tecciztécatl saltou em seguida. Os dois surgiram no céu igualmente brilhantes, até que um deus atirou um coelho no rosto de Tecciztécatl, apagando seu brilho: ele virou a lua, e o coelho ainda pode ser visto nela. Mas o sol não se movia — e os deuses perceberam que também teriam de se sacrificar para pô-lo em movimento.",
       ],
     },
@@ -50,7 +50,7 @@ window.MYTHOS_DATA.mythologies.mesoamerican = {
       body: [
         "No Quinto Sol, os deuses precisavam de novos seres humanos. Quetzalcóatl desceu a Mictlán, o mundo dos mortos, para buscar os ossos preciosos das gerações anteriores. Mictlantecuhtli, o senhor do submundo, concordou em entregá-los se Quetzalcóatl desse quatro voltas ao redor de seu reino tocando uma concha — mas a concha não tinha furos.",
         "Quetzalcóatl chamou vermes para perfurá-la e abelhas para entrar nela e fazê-la soar. Mictlantecuhtli deixou-o levar os ossos, mas logo mudou de ideia e mandou cavar um buraco no caminho. Assustado por codornizes, Quetzalcóatl tropeçou, caiu e os ossos se partiram e foram bicados pelas aves.",
-        "Ele recolheu os fragmentos e os levou a Tamoanchan, onde a deusa Cihuacóatl os moeu. Quetzalcóatl derramou sobre o pó o sangue de seu próprio corpo, e os outros deuses fizeram o mesmo. Assim nasceram os humanos — e, como os ossos se quebraram em pedaços desiguais, as pessoas têm alturas diferentes. Desde então, elas têm uma dívida de sangue com os deuses.",
+        "Ele recolheu os fragmentos e os levou a Tamoanchan, onde a deusa Cihuacóatl os moeu. Quetzalcóatl derramou sobre o pó o sangue de seu próprio corpo, e os outros deuses fizeram o mesmo. Assim nasceram os humanos. Numa versão registrada pelo frade Mendieta, os ossos se quebraram em pedaços desiguais, e por isso as pessoas têm alturas diferentes. Desde então, elas têm uma dívida de sangue com os deuses.",
       ],
     },
     {
@@ -60,7 +60,7 @@ window.MYTHOS_DATA.mythologies.mesoamerican = {
       body: [
         "Recém-criados, os seres humanos precisavam de alimento. Quetzalcóatl viu uma formiga vermelha carregando um grão de milho e perguntou-lhe de onde vinha. Depois de muita insistência, ela revelou: do Tonacatépetl, a 'Montanha do Sustento', onde todos os grãos estavam guardados.",
         "Quetzalcóatl transformou-se numa formiga negra e seguiu a formiga vermelha pelos túneis estreitos até o interior da montanha. Lá, pegou alguns grãos de milho, levou-os a Tamoanchan, e os deuses os mastigaram e os colocaram na boca dos humanos, que se fortaleceram.",
-        "Para obter o resto do alimento, os deuses tentaram arrastar a montanha, sem sucesso. Por fim, Nanahuatzin a partiu com um raio, e os deuses da chuva, os tlaloques, espalharam o milho branco, preto, amarelo e vermelho, o feijão e as outras sementes. Desde então, os tlaloques podem dar ou negar as colheitas.",
+        "Para obter o resto do alimento, Quetzalcóatl amarrou a montanha com cordas e tentou carregá-la, sem sucesso. Os adivinhos Oxomoco e Cipactónal tiraram a sorte e disseram que só Nanahuatzin conseguiria abri-la. Ele a golpeou até soltar os grãos, mas os deuses da chuva, os tlaloques, arrebataram tudo: o milho branco, preto, amarelo e vermelho, o feijão e as outras sementes. Desde então, os tlaloques podem dar ou negar as colheitas.",
       ],
     },
     {
@@ -68,9 +68,9 @@ window.MYTHOS_DATA.mythologies.mesoamerican = {
       hook: "Dois deuses rivais se unem para despedaçar um monstro — e do corpo dele fazem o mundo.",
       tags: ["Asteca", "Criação", "Sacrifício"],
       body: [
-        "Antes de existir a terra firme, havia apenas água, sobre a qual nadava Tlaltecuhtli, um monstro gigantesco com bocas nas articulações, cheias de dentes, sempre faminto de carne. Quetzalcóatl e Tezcatlipoca, rivais eternos, decidiram se unir para dar forma ao mundo.",
-        "Os dois se transformaram em grandes serpentes, agarraram o monstro pelas mãos e pelos pés e puxaram até parti-lo ao meio. Uma metade foi erguida para formar o céu; a outra virou a terra. Em algumas versões, Tezcatlipoca perdeu o pé nessa luta, ao usá-lo como isca.",
-        "Os outros deuses, com pena de Tlaltecuhtli, determinaram que de seu corpo saísse tudo o que os humanos precisam: de seus cabelos, árvores e flores; da pele, ervas; dos olhos, fontes e poços; da boca, rios e cavernas; dos ombros, montanhas. Mas a terra às vezes chora à noite, faminta, e só se acalma quando é alimentada com oferendas.",
+        "Antes de existir a terra firme, havia apenas água, sobre a qual nadava Tlaltecuhtli, um monstro gigantesco com olhos e bocas em todas as articulações, que mordiam como feras. Quetzalcóatl e Tezcatlipoca, rivais eternos, decidiram se unir para dar forma ao mundo.",
+        "Os dois se transformaram em grandes serpentes, agarraram o monstro pelas mãos e pelos pés e o apertaram até parti-lo ao meio. Uma metade foi erguida para formar o céu; a outra virou a terra. Em algumas versões, Tezcatlipoca perdeu o pé nessa luta, ao usá-lo como isca.",
+        "Os outros deuses, com pena de Tlaltecuhtli, determinaram que de seu corpo saísse tudo o que os humanos precisam: de seus cabelos, árvores e flores; da pele, ervas; dos olhos, fontes e poços; da boca, rios e cavernas; do nariz, vales e montanhas. Mas a terra às vezes chorava à noite, querendo comer corações humanos, e só dava frutos quando era regada com sangue.",
       ],
     },
     {
@@ -85,22 +85,22 @@ window.MYTHOS_DATA.mythologies.mesoamerican = {
     },
     {
       slug: "a-fundacao-de-tenochtitlan", title: "A Fundação de Tenochtitlan",
-      hook: "Um povo errante procura por gerações um sinal: uma águia pousada num cacto, devorando uma serpente.",
+      hook: "Um povo errante procura por gerações um sinal: uma águia pousada num cacto, no meio de um lago.",
       tags: ["Asteca", "Profecia", "Origem"],
       body: [
         "Os mexicas contavam que vieram de Aztlán, uma terra ao norte cercada de água, de onde partiram guiados por Huitzilopochtli. O deus lhes prometera uma terra onde se tornariam grandes, e deu-lhes um sinal para reconhecê-la: uma águia pousada sobre um nopal, um cacto, em meio a um lago.",
         "A peregrinação durou gerações. Os mexicas eram tratados como intrusos pelos povos que já viviam no Vale do México, e foram expulsos de vários lugares. Segundo a tradição, a águia surgiu numa pequena ilha pantanosa do lago Texcoco — em muitas versões, devorando uma serpente.",
-        "Ali, por volta de 1325, fundaram Tenochtitlan. Sobre o pântano, construíram chinampas, canteiros flutuantes de cultivo, e a cidade cresceu até se tornar uma das maiores do mundo, com talvez mais de 200 mil habitantes quando os espanhóis chegaram. A águia sobre o cacto está hoje no centro da bandeira do México.",
+        "Ali, por volta de 1325, fundaram Tenochtitlan. Sobre o pântano, construíram chinampas, canteiros de cultivo erguidos com lama e plantas dentro da água rasa, e a cidade cresceu até se tornar uma das maiores do mundo, com talvez mais de 200 mil habitantes quando os espanhóis chegaram. A águia sobre o cacto está hoje no centro da bandeira do México.",
       ],
     },
     {
       slug: "a-queda-de-quetzalcoatl", title: "A Queda de Quetzalcóatl",
-      hook: "O sábio rei de Tula é enganado por um espelho e uma bebida — e parte para o oriente, prometendo voltar.",
+      hook: "O sábio rei de Tula é enganado por um espelho e uma bebida — e parte de sua cidade rumo ao oriente.",
       tags: ["Asteca", "Tolteca", "Exílio"],
       body: [
         "Em Tollan (Tula), a lendária capital dos toltecas, reinava o sacerdote-rei Quetzalcóatl, que ensinara ao povo a escrita, o calendário, as artes e a agricultura, e se opunha aos sacrifícios humanos, oferecendo apenas serpentes, pássaros e borboletas. Tezcatlipoca, seu rival, decidiu derrubá-lo.",
-        "Tezcatlipoca mostrou a Quetzalcóatl um espelho, no qual o rei se viu velho e enrugado e ficou aterrorizado. Depois lhe ofereceu pulque, a bebida fermentada do agave, dizendo que era um remédio. Quetzalcóatl bebeu até se embriagar e, esquecendo seus votos, passou a noite com sua irmã, Quetzalpétlatl.",
-        "Envergonhado ao acordar, Quetzalcóatl abandonou Tula e partiu para o leste. Em uma versão, chegou à beira do mar, ateou fogo a si mesmo e seu coração tornou-se a estrela da manhã; em outra, partiu numa jangada de serpentes, prometendo voltar. Fontes espanholas posteriores ligaram essa promessa à chegada de Cortés, mas muitos historiadores hoje consideram essa associação uma criação do período colonial.",
+        "Tezcatlipoca mostrou a Quetzalcóatl um espelho, no qual o rei viu o próprio rosto inchado e deformado e ficou aterrorizado. Depois, os aliados de Tezcatlipoca lhe levaram pulque, a bebida fermentada do agave. Quetzalcóatl recusou, provou uma gota e acabou por beber até se embriagar e, esquecendo seus votos, passou a noite com sua irmã, Quetzalpétlatl.",
+        "Envergonhado ao acordar, Quetzalcóatl abandonou Tula e partiu para o leste. Em uma versão, chegou à beira do mar, ateou fogo a si mesmo e seu coração tornou-se a estrela da manhã; em outra, partiu numa jangada de serpentes. No século XVI dizia-se que ele voltaria, e fontes espanholas ligaram essa espera à chegada de Cortés, mas muitos historiadores hoje consideram essa associação uma criação do período colonial.",
       ],
     },
     {
@@ -109,7 +109,7 @@ window.MYTHOS_DATA.mythologies.mesoamerican = {
       tags: ["Asteca", "Submundo", "Vida após a Morte"],
       body: [
         "Para os astecas, o destino depois da morte não dependia das ações em vida, mas da forma como se morria. Guerreiros mortos em combate ou no sacrifício e mulheres mortas no parto acompanhavam o sol em sua jornada diária. Os afogados e os atingidos por raios iam para Tlalocan, o paraíso verdejante de Tlaloc.",
-        "Todos os outros — a maioria — partiam numa jornada de quatro anos até Mictlán, o reino mais profundo, governado por Mictlantecuhtli e Mictecacihuatl. No caminho, a alma atravessava nove regiões: montanhas que se chocavam, um deserto de ventos cortantes como lâminas de obsidiana, rios, serpentes e um jaguar que devorava corações.",
+        "Todos os outros — a maioria — partiam numa jornada de quatro anos até Mictlán, o reino mais profundo, governado por Mictlantecuhtli e Mictecacihuatl. No caminho, a alma atravessava nove regiões: montanhas que se chocavam, um deserto de ventos cortantes como lâminas de obsidiana, rios, serpentes e um lugar onde uma fera devorava corações.",
         "Para atravessar o último rio, o morto precisava da ajuda de um cão, por isso às vezes um cachorro era enterrado junto com o dono. Ao fim, chegava diante dos senhores de Mictlán e lhes entregava oferendas. Muitas dessas ideias se misturaram ao catolicismo e ecoam no Dia dos Mortos mexicano.",
       ],
     },

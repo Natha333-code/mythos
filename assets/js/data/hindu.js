@@ -132,7 +132,7 @@ window.MYTHOS_DATA.mythologies.hindu = {
       body: [
         "Mahishasura, um asura capaz de assumir a forma de búfalo, recebera a bênção de não poder ser morto por nenhum homem ou deus. Confiante, derrotou os devas e tomou o céu. Os deuses, humilhados, reuniram-se diante de Brahma, Vishnu e Shiva, e de sua indignação coletiva brotou uma luz imensa.",
         "Dessa luz nasceu Durga, uma deusa radiante de muitos braços. Cada deus lhe deu sua arma: o tridente de Shiva, o disco de Vishnu, o raio de Indra; o Himalaia lhe deu um leão como montaria. Durga partiu para a batalha e destruiu os exércitos de Mahishasura.",
-        "Por nove dias e nove noites, o demônio mudou de forma — búfalo, leão, elefante, homem — mas Durga o acompanhou em cada transformação. No décimo dia, quando ele tentava sair do corpo de búfalo, ela o decapitou. A vitória é celebrada no festival de Navaratri e Durga Puja, um dos maiores da Índia.",
+        "Por nove dias e nove noites, o demônio mudou de forma — búfalo, leão, homem, elefante — mas Durga o acompanhou em cada transformação. No décimo dia, quando ele tentava sair do corpo de búfalo, ela o decapitou. A vitória é celebrada no festival de Navaratri e Durga Puja, um dos maiores da Índia.",
       ],
     },
     {
@@ -142,17 +142,17 @@ window.MYTHOS_DATA.mythologies.hindu = {
       body: [
         "O Ramayana, épico atribuído ao sábio Valmiki, narra a vida de Rama, príncipe de Ayodhya e sétimo avatar de Vishnu. Por uma intriga palaciana, ele é exilado por catorze anos na floresta, acompanhado de sua esposa Sita e de seu irmão Lakshmana.",
         "Na floresta, Ravana, o rei-demônio de dez cabeças que governava a ilha de Lanka, raptou Sita com um ardil e a levou em sua carruagem voadora. Rama procurou-a desesperadamente e encontrou aliados entre os vanaras, um povo de macacos. O mais fiel deles, Hanuman, saltou sobre o oceano até Lanka, encontrou Sita e incendiou a cidade com a própria cauda.",
-        "Os vanaras construíram uma ponte de pedras flutuantes até a ilha, e na grande batalha Rama matou Ravana com uma flecha divina. O retorno de Rama a Ayodhya, iluminado por fileiras de lamparinas, é lembrado no Diwali, o festival das luzes. O épico se espalhou por todo o Sudeste Asiático, em versões que vão da Tailândia à Indonésia.",
+        "Os vanaras construíram uma ponte de rochas e troncos até a ilha, e na grande batalha Rama matou Ravana com uma flecha divina. O retorno de Rama a Ayodhya, iluminado por fileiras de lamparinas, é lembrado no Diwali, o festival das luzes. O épico se espalhou por todo o Sudeste Asiático, em versões que vão da Tailândia à Indonésia.",
       ],
     },
     {
       slug: "krishna-ergue-o-govardhana", title: "Krishna Ergue o Monte Govardhana",
-      hook: "Para proteger sua aldeia da ira de Indra, um jovem pastor levanta uma montanha com um único dedo.",
+      hook: "Para proteger sua aldeia da ira de Indra, um jovem pastor levanta uma montanha com uma só mão.",
       tags: ["Avatar", "Proteção", "Devoção"],
       body: [
         "Krishna, oitavo avatar de Vishnu, passou a infância entre pastores de vacas na aldeia de Vrindavan, famoso por suas travessuras — como roubar manteiga das vizinhas. Todo ano, os aldeões faziam grandes oferendas a Indra, deus das chuvas, mas Krishna os convenceu a honrar, em vez disso, o monte Govardhana, que alimentava seu gado.",
         "Ofendido, Indra desencadeou uma tempestade colossal sobre Vrindavan: chuvas torrenciais caíram por dias, ameaçando afogar pessoas e animais. Os aldeões correram até Krishna, desesperados.",
-        "Calmamente, o menino ergueu o monte Govardhana inteiro com o dedo mínimo da mão esquerda e o manteve no alto como um guarda-chuva gigante durante sete dias, abrigando toda a aldeia. Indra reconheceu sua derrota e veio se curvar diante de Krishna. O episódio é celebrado até hoje no festival de Govardhan Puja, no dia seguinte ao Diwali.",
+        "Calmamente, o menino ergueu o monte Govardhana inteiro com uma só mão e o manteve no alto como um guarda-chuva gigante durante sete dias, abrigando toda a aldeia. Indra reconheceu sua derrota e veio se curvar diante de Krishna. O episódio é celebrado até hoje no festival de Govardhan Puja, no dia seguinte ao Diwali.",
       ],
     },
     {
