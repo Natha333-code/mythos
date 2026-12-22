@@ -229,6 +229,22 @@
       </section>`;
   }
 
+  // obra de arte ligada à história: as deitadas ocupam a coluna, as em pé levam a legenda ao lado
+  function artworkHtml(mythSlug, storySlug) {
+    const a = ((DATA.artworks || {})[mythSlug] || {})[storySlug];
+    if (!a) return "";
+    return `
+      <figure class="obra${a.w > a.h ? "" : " is-tall"}${a.round ? " is-round" : ""}">
+        <img src="${ROOT}assets/img/obras/${mythSlug}/${storySlug}.jpg" width="${a.w}" height="${a.h}" alt="${esc(a.alt)}" loading="lazy" decoding="async">
+        <figcaption>
+          <cite>${esc(a.title)}</cite>
+          <span>${esc(a.artist)}, ${esc(a.year)}<br>${esc(a.place)}</span>
+          <p>${esc(a.note)}</p>
+          <a href="${esc(a.source)}" target="_blank" rel="noopener">Ver a obra na origem</a>
+        </figcaption>
+      </figure>`;
+  }
+
   function renderStory(mythSlug, storySlug) {
     const m = mythBySlug(mythSlug);
     if (!m || !m.complete) return renderNotFound();
@@ -273,7 +289,7 @@
             Compartilhar
           </button>
         </aside>
-        <div class="lp-text story-text">${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}${sourcesHtml(((DATA.sources || {})[mythSlug] || {})[s.slug], "De onde vem esta história")}</div>
+        <div class="lp-text story-text">${s.body.map((p, i) => `<p>${esc(p)}</p>${i ? "" : artworkHtml(mythSlug, storySlug)}`).join("")}${sourcesHtml(((DATA.sources || {})[mythSlug] || {})[s.slug], "De onde vem esta história")}</div>
         <div class="lp-right">${notaParentes}</div>
         <nav class="lp-nav" aria-label="Outras histórias desta tradição">
           ${prev ? `<a class="prev" href="#/mitologia/${mythSlug}/${prev.slug}"><span>Anterior</span>${esc(prev.title)}</a>` : `<a class="prev" href="#/mitologia/${mythSlug}"><span>Início</span>${esc(m.name)}</a>`}
@@ -856,6 +872,7 @@
           <section class="lp-sources"><h2>Créditos</h2>
             <ul>
               <li>Letras: Bodoni Moda e Literata, pelo Google Fonts</li>
+              <li>Obras de arte: todas em domínio público, com imagens do Museu Metropolitano de Arte e do Wikimedia Commons. A origem de cada uma está na legenda. Por enquanto, só as histórias greco-romanas têm obra</li>
               <li>Globo: D3 e world-atlas, com mapas do Natural Earth</li>
             </ul>
           </section>

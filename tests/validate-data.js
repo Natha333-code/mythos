@@ -184,6 +184,34 @@ if (!D) {
   });
 }
 
+// Obras de arte: história existente, legenda completa, arquivo no lugar e com o tamanho declarado.
+const jpegSize = (b) => {
+  for (let i = 2; i < b.length;) {
+    if (b[i] !== 0xff) return null;
+    if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xc2) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  return null;
+};
+const artFiles = new Set();
+for (const [slug, works] of Object.entries((D && D.artworks) || {})) {
+  for (const [story, a] of Object.entries(works)) {
+    const scope = `obra:${slug}/${story}`;
+    if (!((D.mythologies[slug] || {}).stories || []).some((s) => s.slug === story)) err(scope, "história inexistente");
+    for (const f of ["artist", "title", "year", "place", "alt", "note"]) if (typeof a[f] !== "string" || !a[f].trim()) err(scope, `${f} ausente`);
+    if (!/^https:\/\//.test(a.source || "")) err(scope, "source precisa ser um endereço https");
+    const file = `${slug}/${story}.jpg`, full = path.join(root, "assets/img/obras", file);
+    artFiles.add(file);
+    if (!fs.existsSync(full)) { err(scope, "imagem ausente"); continue; }
+    const size = jpegSize(fs.readFileSync(full));
+    if (!size || size[0] !== a.w || size[1] !== a.h) err(scope, `tamanho declarado ${a.w}x${a.h}, arquivo ${size}`);
+  }
+}
+const artDir = path.join(root, "assets/img/obras");
+if (fs.existsSync(artDir)) for (const d of fs.readdirSync(artDir)) for (const f of fs.readdirSync(path.join(artDir, d))) {
+  if (!artFiles.has(`${d}/${f}`)) err(`obra:${d}/${f}`, "imagem sem história");
+}
+
 // Páginas geradas: precisam estar em dia com os textos e ter imagem.
 try {
   const { build, onDisk } = require("../tools/gen_pages.js");

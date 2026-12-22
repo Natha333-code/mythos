@@ -36,6 +36,10 @@ function build() {
     files.set(`${p.dir}/index.html`, s);
   }
 
+  const artwork = (myth, story) => {
+    const a = (D.artworks[myth] || {})[story];
+    return a ? `<figure class="obra"><img src="assets/img/obras/${myth}/${story}.jpg" width="${a.w}" height="${a.h}" alt="${esc(a.alt)}"><figcaption><cite>${esc(a.title)}</cite> <span>${esc(a.artist)}, ${esc(a.year)}. ${esc(a.place)}</span><p>${esc(a.note)}</p></figcaption></figure>` : "";
+  };
   const article = (m, title, hook, paragraphs, extra) => `
     <article class="leitura-pagina" style="--myth-color:${m.color}">
       <header class="lp-head"><p class="lp-crumb">${esc(m.name)}</p><h1>${esc(title)}</h1><p class="lp-hook">${esc(hook)}</p></header>
@@ -51,7 +55,7 @@ function build() {
         dir: `historia/${slug}/${s.slug}`, route: `#/mitologia/${slug}/${s.slug}`,
         title: `${s.title} · Mitologia ${m.name}`, description: s.hook,
         image: `assets/img/cartoes/${slug}.jpg`, imageAlt: `Emblema da mitologia ${m.name}: ${D.pantheon[slug].emblemNote}`,
-        body: article(m, s.title, s.hook, s.body, sources(e.from || e)),
+        body: article(m, s.title, s.hook, s.body, artwork(slug, s.slug) + sources(e.from || e)),
       });
     }
     for (const d of D.pantheon[slug].deities) {
