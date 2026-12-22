@@ -371,7 +371,7 @@
         <input type="search" id="glossary-input" placeholder="Procurar um termo" autocomplete="off" aria-label="Procurar um termo no glossário">
         <div class="gl-filters" role="toolbar" aria-label="Filtrar por tradição">
           <button class="gl-filter is-on" data-gl-myth="" aria-pressed="true">Todas</button>
-          ${DATA.order.map((slug) => `<button class="gl-filter" data-gl-myth="${slug}" style="--myth-color:${DATA.mythologies[slug].color}" aria-pressed="false" title="${esc(DATA.mythologies[slug].name)}">${mythosIcon(DATA.pantheon[slug].emblem)}<span>${esc(DATA.mythologies[slug].name)}</span></button>`).join("")}
+          ${DATA.order.map((slug) => `<button class="gl-filter" data-gl-myth="${slug}" style="--myth-color:${DATA.mythologies[slug].color}" aria-pressed="false">${mythosIcon(DATA.pantheon[slug].emblem)}<span>${esc(DATA.mythologies[slug].name)}</span></button>`).join("")}
         </div>
       </div>
       <nav class="gl-letters" id="gl-letters" aria-label="Letras"></nav>
@@ -423,6 +423,7 @@
         x.classList.toggle("is-on", on);
         x.setAttribute("aria-pressed", on ? "true" : "false");
       });
+      revealInRow(b);
       paint();
     });
     letters.addEventListener("click", (e) => {
@@ -522,6 +523,14 @@
   const rtYearLabel = (y) => (y < 0 ? `${-y} a.C.` : y === 0 ? "1 d.C." : `${y}`);
   let rtSelected = null;
 
+  // no celular os botões de tradição ficam numa fila que rola: traz o escolhido para a vista, sem mexer na página
+  function revealInRow(btn) {
+    const row = btn.parentElement;
+    if (row.scrollWidth <= row.clientWidth) return;
+    const b = btn.getBoundingClientRect(), r = row.getBoundingClientRect();
+    row.scrollLeft += b.left + b.width / 2 - (r.left + r.width / 2);
+  }
+
   function renderTimeline(selected) {
     rtSelected = DATA.mythologies[selected] ? selected : null;
     app.innerHTML = `
@@ -529,6 +538,7 @@
         <h1>Linha do tempo</h1>
         <p>Cada faixa é uma tradição, do período em que foi praticada até o seu fim ou até hoje; cada losango, um marco ou uma fonte escrita. A escala se alarga nos séculos com mais registros.</p>
       </div>
+      <div class="rt-names" id="rt-names" aria-hidden="true"></div>
       <div class="rt-heads" id="rt-heads" role="toolbar" aria-label="Escolher tradição"></div>
       <div class="rt-wrap"><div class="rt-chart" id="rt-chart"></div></div>`;
     rtLayout();
@@ -566,17 +576,25 @@
     heads.innerHTML = DATA.order.map((slug) => {
       const m = DATA.mythologies[slug];
       const on = rtSelected === slug;
-      return `<button class="rt-head${on ? " is-on" : ""}" data-rt-sel="${slug}" style="--myth-color:${m.color}" aria-pressed="${on}" title="${esc(m.name)}">
+      return `<button class="rt-head${on ? " is-on" : ""}" data-rt-sel="${slug}" style="--myth-color:${m.color}" aria-pressed="${on}"${narrow ? "" : ` title="${esc(m.name)}"`}>
         ${mythosIcon(DATA.pantheon[slug].emblem)}<span>${esc(m.name)}</span></button>`;
     }).join("") + (rtSelected ? `
       <div class="rt-info" style="--myth-color:${DATA.mythologies[rtSelected].color}">
         <b>${esc(DATA.mythologies[rtSelected].name)}</b>
         <a href="#/mitologia/${rtSelected}">Abrir mitologia</a>
         ${narrow ? "" : `<button type="button" data-rt-all>Ver todas</button>`}
-      </div>` : `<div class="rt-info"><span>Escolha um emblema para ler os marcos de uma tradição.</span></div>`);
+      </div>` : `<div class="rt-info"><span>Escolha uma tradição para ler os seus marcos.</span></div>`);
     heads.style.setProperty("--rt-g", `${G}px`);
     heads.style.setProperty("--rt-lane", `${LANE}px`);
     heads.classList.toggle("is-narrow", narrow);
+    if (narrow) revealInRow(heads.querySelector(".is-on"));
+
+    // nomes inclinados sobre as faixas; rolam com a página, só os emblemas ficam presos no topo
+    const names = document.getElementById("rt-names");
+    names.style.setProperty("--rt-g", `${G}px`);
+    names.style.setProperty("--rt-lane", `${LANE}px`);
+    names.innerHTML = narrow ? "" : DATA.order.map((slug) =>
+      `<span class="rt-name${rtSelected === slug ? " is-on" : ""}"><span data-rt-sel="${slug}">${esc(DATA.mythologies[slug].name)}</span></span>`).join("");
 
     const ticks = [];
     for (let y = from; y <= Math.min(to, 2000); y += 500) ticks.push(y);

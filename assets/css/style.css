@@ -377,14 +377,15 @@ main { flex: 1; }
 }
 .gl-tools input:focus { outline: none; border-color: var(--verdete); }
 .gl-tools input::placeholder { color: var(--text-muted); font-style: italic; }
-.gl-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.gl-filters { display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .gl-filter {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0; height: 40px; padding: 0 14px 0 8px;
   background: none; border: 1px solid transparent; border-radius: 999px; color: var(--myth-color, var(--text-secondary));
-  font-family: var(--serif); font-style: italic; font-size: 17px;
+  font-family: var(--sans); font-size: 16px; white-space: nowrap;
 }
 .gl-filter svg { width: 26px; height: 26px; opacity: .6; transition: opacity .2s; }
-.gl-filter span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.gl-filter span { color: var(--text-secondary); transition: color .2s; }
+.gl-filter:hover span, .gl-filter.is-on span { color: var(--text-primary); }
 .gl-filter:hover svg, .gl-filter.is-on svg { opacity: 1; }
 .gl-filter.is-on { border-color: var(--myth-color, var(--latao)); }
 .gl-filter[data-gl-myth=""] { padding: 0 16px; color: var(--text-secondary); }
@@ -472,9 +473,16 @@ a.gl-myth:hover { color: var(--text-primary); }
 /* ==========================================================================
    Linha do tempo — correntes da história (régua vertical)
    ========================================================================== */
+.rt-names { max-width: var(--container); margin: 24px auto 0; padding: 0 40px 0 calc(40px + var(--rt-g, 104px)); display: flex; }
+.rt-name { position: relative; width: var(--rt-lane, 34px); height: 136px; flex-shrink: 0; }
+.rt-name > span {
+  position: absolute; left: 50%; bottom: 0; transform: rotate(-50deg); transform-origin: 0 100%;
+  white-space: nowrap; line-height: 1; font-size: 15px; color: var(--text-secondary); cursor: pointer; transition: color .2s;
+}
+.rt-name > span:hover, .rt-name.is-on > span { color: var(--text-primary); }
 .rt-heads {
   position: sticky; top: 76px; z-index: 30;
-  max-width: var(--container); margin: 24px auto 0; padding: 12px 40px 12px calc(40px + var(--rt-g, 104px));
+  max-width: var(--container); margin: 0 auto; padding: 12px 40px 12px calc(40px + var(--rt-g, 104px));
   display: flex; background: rgba(14, 26, 51, 0.94); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -493,7 +501,9 @@ a.gl-myth:hover { color: var(--text-primary); }
 .rt-info button:hover { border-color: var(--latao); color: var(--text-primary); }
 .rt-heads.is-narrow .rt-info { display: none; }
 .rt-heads.is-narrow { padding-left: 22px; padding-right: 22px; gap: 4px; overflow-x: auto; }
-.rt-heads.is-narrow .rt-head { width: auto; padding: 6px; border-radius: 999px; border: 1px solid transparent; }
+.rt-heads.is-narrow .rt-head span { position: static; width: auto; height: auto; clip: auto; font-size: 15px; white-space: nowrap; color: var(--text-secondary); }
+.rt-heads.is-narrow .rt-head.is-on span { color: var(--text-primary); }
+.rt-heads.is-narrow .rt-head { width: auto; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid transparent; }
 .rt-heads.is-narrow .rt-head.is-on { border-color: var(--myth-color); }
 
 .rt-wrap { max-width: var(--container); margin: 0 auto 40px; padding: 0 40px; }
@@ -771,6 +781,9 @@ body.search-open { overflow: hidden; }
 }
 @media (max-width: 640px) {
   .detail-header h1 { font-size: min(48px, 11.5vw); }
+  /* fila única que rola de lado, como na linha do tempo; vai até a borda da tela */
+  .gl-tools input { flex: 1 1 100%; min-width: 0; }
+  .gl-filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -22px; padding: 0 22px 6px; width: calc(100% + 44px); }
   /* nomes longos ("Mesopotâmica") precisam caber em meia tela: seta embaixo do nome, letra proporcional */
   .cp-book { grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); }
   .cp-plate { padding-left: 4px; padding-right: 4px; }
