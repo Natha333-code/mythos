@@ -4825,7 +4825,8 @@ window.mythosIcon = function (key, cls) {
             <p>Quando o atlas aproxima dois deuses ou duas histórias, aponta uma semelhança de papel ou de enredo. Isso não prova que um povo aprendeu com o outro. Às vezes houve contato; muitas vezes, perguntas parecidas levaram a respostas parecidas.</p></section>
 
           <section class="dv-section"><h2>Privacidade</h2>
-            <p>O atlas não tem cadastro nem anúncios e não usa cookies próprios. Para saber quais páginas são lidas, conta as visitas com o Cloudflare Web Analytics, que não identifica os visitantes. Letras, imagens e mapa ficam no próprio site; fora a Cloudflare e o GitHub, que hospeda as páginas, nenhum outro serviço recebe dados de quem lê.</p></section>
+            <p>O responsável pelo atlas é Nrisson dos Santos. O site não tem cadastro nem anúncios e não usa cookies próprios. Para saber quais páginas são lidas, conta as visitas com o Cloudflare Web Analytics, que, segundo a empresa, não usa cookies nem identifica os visitantes.</p>
+            <p>As páginas ficam hospedadas no GitHub, que <a class="story-link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener">registra o endereço IP de quem visita</a>, por segurança. O atlas não tem acesso a esses registros. Letras, imagens e mapa ficam no próprio site, e nenhum outro serviço recebe dados de quem lê.</p></section>
 
           <section class="dv-section"><h2>Encontrou um erro?</h2>
             <p>Correções são bem-vindas, sobretudo de quem estuda ou vive uma destas tradições. <a class="story-link" href="https://github.com/Natha333-code/mythos/issues/new" target="_blank" rel="noopener">Avise no GitHub</a>, dizendo qual é a página e, se puder, a fonte. É preciso ter uma conta gratuita, e a mensagem fica pública.</p></section>
