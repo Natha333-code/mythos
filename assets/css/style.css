@@ -193,6 +193,7 @@ main { flex: 1; }
   font-size: clamp(48px, 7vw, 88px); line-height: 0.98; letter-spacing: -0.01em;
   margin: 0 0 14px; max-width: 14ch;
 }
+.junto { white-space: nowrap; }
 .detail-tagline { font-style: italic; color: var(--myth-color, var(--accent)); font-size: 21px; margin: 0 0 24px; }
 .detail-summary { color: var(--text-secondary); max-width: 62ch; font-size: 18px; line-height: 1.7; margin: 0 0 8px; }
 

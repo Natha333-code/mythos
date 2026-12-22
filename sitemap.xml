@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://natha333-code.github.io/mythos/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/mitologia/greek/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/greek/caixa-de-pandora/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/greek/voo-de-icaro/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/greek/rapto-de-persefone/</loc></url>
@@ -21,6 +22,7 @@
 <url><loc>https://natha333-code.github.io/mythos/divindade/greek/poseidon/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/greek/apolo/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/greek/hermes/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/mitologia/mesopotamian/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/mesopotamian/o-diluvio/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/mesopotamian/epopeia-de-gilgamesh/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/mesopotamian/floresta-de-cedros/</loc></url>
@@ -41,6 +43,7 @@
 <url><loc>https://natha333-code.github.io/mythos/divindade/mesopotamian/inanna-ishtar/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/mesopotamian/utu-shamash/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/mesopotamian/marduk/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/mitologia/norse/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/norse/criacao-do-mundo/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/norse/yggdrasil-e-os-nove-mundos/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/norse/odin-e-o-olho-na-fonte-de-mimir/</loc></url>
@@ -61,6 +64,7 @@
 <url><loc>https://natha333-code.github.io/mythos/divindade/norse/freyja/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/norse/tyr/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/norse/loki/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/mitologia/egyptian/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/egyptian/a-colina-primordial/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/egyptian/ptah-cria-pela-palavra/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/egyptian/khnum-e-o-torno-de-oleiro/</loc></url>
@@ -80,6 +84,7 @@
 <url><loc>https://natha333-code.github.io/mythos/divindade/egyptian/isis/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/egyptian/horus/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/egyptian/ma-at/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/mitologia/celtic/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/celtic/a-chegada-dos-tuatha-de-danann/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/celtic/nuada-e-a-mao-de-prata/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/celtic/lugh-nos-portoes-de-tara/</loc></url>
@@ -100,6 +105,7 @@
 <url><loc>https://natha333-code.github.io/mythos/divindade/celtic/morrigan/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/celtic/brigid/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/celtic/manannan-mac-lir/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/mitologia/hindu/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/hindu/o-sacrificio-de-purusha/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/hindu/o-lotus-do-umbigo-de-vishnu/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/hindu/indra-e-vritra/</loc></url>
@@ -119,6 +125,7 @@
 <url><loc>https://natha333-code.github.io/mythos/divindade/hindu/shiva/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/hindu/lakshmi/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/hindu/krishna/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/mitologia/japanese/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/japanese/izanagi-e-izanami-criam-as-ilhas/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/japanese/a-morte-de-izanami/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/japanese/izanagi-desce-a-yomi/</loc></url>
@@ -137,6 +144,7 @@
 <url><loc>https://natha333-code.github.io/mythos/divindade/japanese/tsukuyomi/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/japanese/izanagi-e-izanami/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/japanese/ninigi/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/mitologia/chinese/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/chinese/pangu-separa-o-ceu-e-a-terra/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/chinese/nuwa-cria-a-humanidade/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/chinese/gonggong-derruba-o-monte-buzhou/</loc></url>
@@ -156,6 +164,7 @@
 <url><loc>https://natha333-code.github.io/mythos/divindade/chinese/fuxi/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/chinese/imperador-de-jade/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/chinese/hou-yi/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/mitologia/african/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/african/a-criacao-da-terra-em-ife/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/african/obatala-molda-os-seres-humanos/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/african/ori-a-escolha-da-cabeca/</loc></url>
@@ -174,6 +183,7 @@
 <url><loc>https://natha333-code.github.io/mythos/divindade/african/oxum/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/african/oxossi/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/african/iemanja/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/mitologia/mesoamerican/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/mesoamerican/os-cinco-sois/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/mesoamerican/nanahuatzin-e-tecciztecatl/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/historia/mesoamerican/quetzalcoatl-desce-a-mictlan/</loc></url>
@@ -193,4 +203,23 @@
 <url><loc>https://natha333-code.github.io/mythos/divindade/mesoamerican/huitzilopochtli/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/mesoamerican/tlaloc/</loc></url>
 <url><loc>https://natha333-code.github.io/mythos/divindade/mesoamerican/hunahpu-e-xbalanque/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/diluvio/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/corpo-que-vira-mundo/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/humanos-do-barro/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/descida-ao-submundo/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/trapaceiro/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/eixo-do-mundo/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/dom-roubado/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/preco-da-sabedoria/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/serpente-do-caos/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/sol-e-lua/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/divindade-que-se-retira/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/proibicao-quebrada/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/tempo-do-outro-mundo/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/arquetipos/morte-e-renascimento/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/linha-do-tempo/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/comparar/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/glossario/</loc></url>
+<url><loc>https://natha333-code.github.io/mythos/sobre/</loc></url>
 </urlset>

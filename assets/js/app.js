@@ -6,19 +6,24 @@
 
   // Endereço da pasta do site, seja qual for a página aberta (…/mythos/ ou …/mythos/historia/…/).
   const ROOT = new URL("../../", document.currentScript.src).href;
-  // As páginas geradas por tools/gen_pages.js trazem a rota pronta; daqui em diante vale o endereço com "#".
-  // Só pode acontecer aqui, no último script: os anteriores usam caminhos relativos à página gerada.
-  const rotaPronta = document.documentElement.dataset.rota;
-  if (rotaPronta) history.replaceState(history.state, "", ROOT + (location.hash || rotaPronta));
+  const Pages = window.MythosPages;
+  // O menu e o rodapé têm endereços relativos à página que abriu o site; fixa-os antes que o endereço mude.
+  document.querySelectorAll("#app a[href]").forEach((el) => { el.href = el.href; });
+  const setHtml = (el, html) => { el.innerHTML = Pages.links(html, ROOT); };
+  const urlOf = (r) => ROOT + Pages.toPath(r);
 
-  // Endereço próprio da história ou divindade aberta (o que mostra cartão ao ser compartilhado), ou null.
-  function ownUrl(parts) {
-    const m = parts[0] === "mitologia" && DATA.mythologies[parts[1]];
-    if (!m) return null;
-    if (parts[2] === "divindade") return window.MythosDeities.find(DATA, parts[1], parts[3]) ? `${ROOT}divindade/${parts[1]}/${parts[3]}/` : null;
-    return m.stories.some((s) => s.slug === parts[2]) ? `${ROOT}historia/${parts[1]}/${parts[2]}/` : null;
+  // Links antigos (…/mythos/#/mitologia/greek) continuam valendo: viram o endereço atual da mesma página.
+  function upgradeOldLink() {
+    if (location.hash.startsWith("#/")) history.replaceState(history.state, "", urlOf(location.hash));
   }
-  const routeParts = () => (location.hash || "#/").replace(/^#\//, "").split("/").filter(Boolean);
+  const routeParts = () => Pages.toParts(new URL(location.href).pathname.slice(new URL(ROOT).pathname.length), location.hash);
+
+  // Abre uma página do site sem recarregar tudo.
+  function go(url) {
+    if (url === location.href) return;
+    history.pushState(null, "", url);
+    route();
+  }
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -42,7 +47,7 @@
     const md = DATA.mythologies[dia.myth];
     const dataPorExtenso = hoje.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
 
-    app.innerHTML = `
+    setHtml(app, `
       <section class="prancha">
         <div class="legenda">
           <h1>Mitologias <span>do Mundo</span></h1>
@@ -68,7 +73,7 @@
         <p>Em ordem de antiguidade, das cidades da Suméria às tradições que florescem até hoje.</p>
         <ul class="catalogo">${catalogo}</ul>
       </section>
-    `;
+    `);
 
     const canvas = document.getElementById("esfera");
     if (!canvas || !window.MythosArmillary) return;
@@ -89,7 +94,7 @@
         leitura.className = "leitura";
         leitura.innerHTML = `${mythosIcon(s.emblema)}<b>${esc(s.nome)}</b><small>${esc(s.regiao)} — ${esc(s.era)}</small>`;
       },
-      onPick(s) { location.hash = `#/mitologia/${s.slug}`; },
+      onPick(s) { go(urlOf(`#/mitologia/${s.slug}`)); },
     });
   }
 
@@ -177,7 +182,7 @@
         </div>`;
     }
 
-    app.innerHTML = `
+    setHtml(app, `
       <div class="breadcrumb page-enter"><a href="#/">Atlas</a> / ${esc(m.name)}</div>
       <div class="detail-header" style="--myth-color:${m.color}">
         ${pt ? `<span class="detail-emblem" title="${esc(pt.emblemNote)}">${mythosIcon(pt.emblem)}</span>` : ""}
@@ -185,7 +190,7 @@
           <div class="detail-badge">${m.code}</div>
           <div class="detail-meta"><b>${esc(m.region)}</b> — ${esc(m.era)}</div>
         </div>
-        <h1>${esc(m.name)}</h1>
+        <h1>Mitologia ${esc(m.name).replace(/\S+-\S+/g, '<span class="junto">$&</span>')}</h1>
         <p class="detail-tagline">${esc(m.tagline)}</p>
         <p class="detail-summary">${esc(m.summary)}</p>
       </div>
@@ -198,7 +203,7 @@
         <a class="btn" href="#/linha-do-tempo/${slug}">Ver na linha do tempo</a>
         <a class="btn" href="#/">&larr; Voltar ao atlas</a>
       </div>
-    `;
+    `);
     fitConstellation(true);
   }
 
@@ -272,7 +277,7 @@
 
     const presentes = window.MythosDeities.inStory(DATA, mythSlug, storySlug);
 
-    app.innerHTML = `
+    setHtml(app, `
       <article class="leitura-pagina page-enter" style="--myth-color:${m.color}">
         <header class="lp-head">
           <nav class="lp-crumb" aria-label="Você está em"><a href="#/">Atlas</a> / <a href="#/mitologia/${mythSlug}">${esc(m.name)}</a></nav>
@@ -296,7 +301,7 @@
           ${next ? `<a class="next" href="#/mitologia/${mythSlug}/${next.slug}"><span>Próxima</span>${esc(next.title)}</a>` : `<a class="next" href="#/mitologia/${mythSlug}"><span>Fim</span>Todas as histórias</a>`}
         </nav>
       </article>
-    `;
+    `);
   }
 
   // ---------------------------------------------------------- DIVINDADE
@@ -321,7 +326,7 @@
     const historias = page.stories.map((slug) => m.stories.find((s) => s.slug === slug));
     const parecidas = MD.kin(DATA, mythSlug, deitySlug);
 
-    app.innerHTML = `
+    setHtml(app, `
       <article class="leitura-pagina dv-pagina page-enter" style="--myth-color:${m.color}">
         <header class="lp-head">
           <nav class="lp-crumb" aria-label="Você está em"><a href="#/">Atlas</a> / <a href="#/mitologia/${mythSlug}">${esc(m.name)}</a></nav>
@@ -368,7 +373,7 @@
           ${next ? `<a class="next" href="${MD.url(mythSlug, next)}"><span>Próxima</span>${esc(next.name)}</a>` : `<a class="next" href="#/mitologia/${mythSlug}"><span>Fim</span>${esc(m.name)}</a>`}
         </nav>
       </article>
-    `;
+    `);
   }
 
   // ----------------------------------------------------------- GLOSSARY
@@ -378,7 +383,7 @@
     const norm = window.MythosSearch.norm;
     let filtro = null; // tradição escolhida (ou null = todas)
 
-    app.innerHTML = `
+    setHtml(app, `
       <div class="page-head page-enter">
         <h1>Glossário</h1>
         <p>Os termos que aparecem nas histórias, em ordem alfabética. Filtre por tradição ou procure uma palavra.</p>
@@ -392,7 +397,7 @@
       </div>
       <nav class="gl-letters" id="gl-letters" aria-label="Letras"></nav>
       <div class="gl-index" id="glossary-list"></div>
-    `;
+    `);
     const list = document.getElementById("glossary-list");
     const letters = document.getElementById("gl-letters");
     if (window.ResizeObserver) {
@@ -411,7 +416,7 @@
       const all = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
       letters.innerHTML = all.map((L) => groups.has(L)
         ? `<button data-gl-jump="${L}">${L}</button>` : `<span aria-hidden="true">${L}</span>`).join("");
-      list.innerHTML = items.length ? [...groups].map(([L, gs]) => `
+      setHtml(list, items.length ? [...groups].map(([L, gs]) => `
         <section class="gl-group" id="gl-${L}" aria-label="${L}">
           <div class="gl-letter" aria-hidden="true">${L}</div>
           <div class="gl-entries">
@@ -425,7 +430,7 @@
             }).join("")}
           </div>
         </section>`).join("")
-        : `<p class="glossary-empty">Nenhum termo encontrado para “${esc(input.value)}”${filtro ? " nesta tradição" : ""}. Tente outra palavra ou volte a “Todas”.</p>`;
+        : `<p class="glossary-empty">Nenhum termo encontrado para “${esc(input.value)}”${filtro ? " nesta tradição" : ""}. Tente outra palavra ou volte a “Todas”.</p>`);
     }
 
     input.value = start;
@@ -457,7 +462,7 @@
     let b = bSlug && DATA.mythologies[bSlug] ? bSlug : order.find((s) => s !== a);
     if (b === a) b = order.find((s) => s !== a);
     const ma = DATA.mythologies[a], mb = DATA.mythologies[b];
-    const go = (x, y) => { location.hash = `#/comparar/${x}/${y}`; };
+    const pick = (x, y) => go(urlOf(`#/comparar/${x}/${y}`));
 
     const options = (selected) => order.map((slug) =>
       `<option value="${slug}" ${slug === selected ? "selected" : ""}>${esc(DATA.mythologies[slug].name)}</option>`).join("");
@@ -485,7 +490,7 @@
         <div class="cp-val cp-b" style="--myth-color:${mb.color}">${vb}</div>
       </div>`;
 
-    app.innerHTML = `
+    setHtml(app, `
       <div class="page-head page-enter">
         <h1>Comparar</h1>
         <p>Duas tradições lado a lado, como as páginas de um livro aberto. Troque qualquer uma delas no título da página.</p>
@@ -513,12 +518,12 @@
           }).join("")}</div>` : `<p class="cp-none">Experimente outra dupla, ou veja todos os temas em <a href="#/arquetipos">Arquétipos</a>.</p>`}
         </div>
       </div>
-    `;
+    `);
 
     const selA = document.getElementById("sel-a"), selB = document.getElementById("sel-b");
-    selA.addEventListener("change", () => go(selA.value, selA.value === b ? a : b));
-    selB.addEventListener("change", () => go(selB.value === a ? b : a, selB.value));
-    document.getElementById("cp-swap").addEventListener("click", () => go(b, a));
+    selA.addEventListener("change", () => pick(selA.value, selA.value === b ? a : b));
+    selB.addEventListener("change", () => pick(selB.value === a ? b : a, selB.value));
+    document.getElementById("cp-swap").addEventListener("click", () => pick(b, a));
   }
 
   // ------------------------------------------------------------ TIMELINE
@@ -549,14 +554,14 @@
 
   function renderTimeline(selected) {
     rtSelected = DATA.mythologies[selected] ? selected : null;
-    app.innerHTML = `
+    setHtml(app, `
       <div class="page-head page-enter">
         <h1>Linha do tempo</h1>
         <p>Cada faixa é uma tradição, do período em que foi praticada até o seu fim ou até hoje; cada losango, um marco ou uma fonte escrita. A escala se alarga nos séculos com mais registros.</p>
       </div>
       <div class="rt-names" id="rt-names" aria-hidden="true"></div>
       <div class="rt-heads" id="rt-heads" role="toolbar" aria-label="Escolher tradição"></div>
-      <div class="rt-wrap"><div class="rt-chart" id="rt-chart"></div></div>`;
+      <div class="rt-wrap"><div class="rt-chart" id="rt-chart"></div></div>`);
     rtLayout();
     // as alturas das anotações dependem das fontes: refaz o arranjo quando elas carregarem
     if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => rtLayout());
@@ -589,7 +594,7 @@
     const H = Y(to) + 40;
     const laneX = (i) => G + i * LANE + LANE / 2;
 
-    heads.innerHTML = DATA.order.map((slug) => {
+    setHtml(heads, DATA.order.map((slug) => {
       const m = DATA.mythologies[slug];
       const on = rtSelected === slug;
       return `<button class="rt-head${on ? " is-on" : ""}" data-rt-sel="${slug}" style="--myth-color:${m.color}" aria-pressed="${on}"${narrow ? "" : ` title="${esc(m.name)}"`}>
@@ -599,7 +604,7 @@
         <b>${esc(DATA.mythologies[rtSelected].name)}</b>
         <a href="#/mitologia/${rtSelected}">Abrir mitologia</a>
         ${narrow ? "" : `<button type="button" data-rt-all>Ver todas</button>`}
-      </div>` : `<div class="rt-info"><span>Escolha uma tradição para ler os seus marcos.</span></div>`);
+      </div>` : `<div class="rt-info"><span>Escolha uma tradição para ler os seus marcos.</span></div>`));
     heads.style.setProperty("--rt-g", `${G}px`);
     heads.style.setProperty("--rt-lane", `${LANE}px`);
     heads.classList.toggle("is-narrow", narrow);
@@ -648,8 +653,8 @@
 
     chart.classList.toggle("is-narrow", narrow);
     chart.style.height = `${H}px`;
-    chart.innerHTML = `${tickHtml}${bars.join("")}<svg class="rt-leaders" width="${W}" height="${H}" aria-hidden="true"></svg>${dots.join("")}
-      <div class="rt-notes" style="left:${X0}px">${notes.map((n) => n.html).join("")}</div>`;
+    setHtml(chart, `${tickHtml}${bars.join("")}<svg class="rt-leaders" width="${W}" height="${H}" aria-hidden="true"></svg>${dots.join("")}
+      <div class="rt-notes" style="left:${X0}px">${notes.map((n) => n.html).join("")}</div>`);
 
     // posiciona as anotações sem sobreposição e desenha as linhas-guia
     const els = chart.querySelectorAll(".rt-note");
@@ -674,7 +679,7 @@
   function rtSelect(slug) {
     const narrow = (document.getElementById("rt-chart") || {}).clientWidth < 720;
     rtSelected = rtSelected === slug && !narrow ? null : slug;
-    history.replaceState(history.state, "", rtSelected ? `#/linha-do-tempo/${rtSelected}` : "#/linha-do-tempo");
+    history.replaceState(history.state, "", urlOf(`#/linha-do-tempo/${rtSelected || ""}`));
     rtLayout();
   }
 
@@ -683,7 +688,7 @@
     if (el) rtSelect(el.dataset.rtSel);
     if (e.target.closest("[data-rt-all]")) {
       rtSelected = null;
-      history.replaceState(history.state, "", "#/linha-do-tempo");
+      history.replaceState(history.state, "", urlOf("#/linha-do-tempo"));
       rtLayout();
     }
   });
@@ -761,7 +766,7 @@
   }
 
   function renderArchetypes(selected) {
-    app.innerHTML = `
+    setHtml(app, `
       <div class="page-head page-enter">
         <h1>Arquétipos</h1>
         <p>Povos que nunca se encontraram contaram histórias com a mesma estrutura. Escolha um tema para ver quais tradições o contam e comparar as versões.</p>
@@ -773,7 +778,7 @@
         </div>
         <div class="ar-side" id="ar-panel" aria-live="polite"></div>
       </div>
-    `;
+    `);
     const chart = document.getElementById("ar-chart");
     const hl = (attr, val) => {
       chart.classList.toggle("is-hover", !!val);
@@ -804,7 +809,7 @@
     }
     document.querySelectorAll(".ar-chip-btn").forEach((b) => b.classList.toggle("is-on", b.dataset.arSelect === slug));
     if (!slug) {
-      panel.innerHTML = `<p class="ar-empty">Escolha um tema. Aqui aparecem as tradições que o contam e as histórias de cada uma.</p>`;
+      setHtml(panel, `<p class="ar-empty">Escolha um tema. Aqui aparecem as tradições que o contam e as histórias de cada uma.</p>`);
       return;
     }
     const a = arBySlug(slug);
@@ -820,14 +825,15 @@
           <ul>${items}</ul>
         </div>`;
     }).join("");
-    panel.innerHTML = `
+    setHtml(panel, `
       <div class="ar-panel-head">
         <h2>${esc(a.name)}</h2>
         <p class="ar-summary">${esc(a.summary)}</p>
         <p class="ar-contrast"><b>O que muda entre as versões.</b> ${esc(a.contrast)}</p>
       </div>
-      <div class="ar-groups">${groups}</div>`;
-    history.replaceState(history.state, "", `#/arquetipos/${slug}`);
+      <div class="ar-groups">${groups}</div>`);
+    history.replaceState(history.state, "", urlOf(`#/arquetipos/${slug}`));
+    syncHead(routeParts());
     if (scroll && window.innerWidth < 900) {
       const target = (mythSlug && document.getElementById(`ar-group-${mythSlug}`)) || panel;
       target.scrollIntoView({ behavior: "smooth", block: mythSlug ? "center" : "start" });
@@ -841,51 +847,14 @@
   });
 
   // -------------------------------------------------------------- SOBRE
-  function renderAbout() {
-    const historias = DATA.order.reduce((n, s) => n + DATA.mythologies[s].stories.length, 0);
-    const divindades = DATA.order.reduce((n, s) => n + DATA.pantheon[s].deities.length, 0);
-    app.innerHTML = `
-      <article class="leitura-pagina sb-pagina page-enter">
-        <header class="lp-head">
-          <h1>Sobre o atlas</h1>
-          <p class="lp-hook">O que você encontra aqui, de onde vem e até onde dá para confiar.</p>
-        </header>
-        <div class="lp-text story-text">
-          <p>O MYTHOS reúne histórias de dez tradições num só lugar, em português, para quem quer conhecer um mito ou comparar vários. São ${historias} histórias, ${divindades} divindades com página própria, ${DATA.glossary.length} termos no glossário e ${DATA.archetypes.length} temas que se repetem de um povo a outro.</p>
-
-          <section class="dv-section"><h2>Como ler</h2>
-            <p>Cada texto é um resumo. Quase todo mito tem mais de uma versão, e aqui costuma aparecer uma das mais conhecidas, com as diferenças importantes anotadas. O recorte também é uma escolha: dez tradições não são o mundo inteiro, e nomes como “africana” ou “mesoamericana” cobrem povos muito diferentes. A parte africana, por exemplo, trata dos yorubás e de sua herança no Brasil.</p></section>
-
-          <section class="dv-section"><h2>De onde vêm os textos</h2>
-            <p>No fim de cada história e de cada divindade há uma lista de fontes: obras antigas, registros da tradição oral e estudos modernos. Os textos são resumos escritos para este site, não traduções dessas obras.</p>
-            <p>A lista indica onde ler mais, mas a conferência ainda não terminou. Uma parte das referências já foi comparada com textos abertos na internet, sobretudo gregas, nórdicas, japonesas, chinesas, celtas, egípcias, hindus e astecas, e os erros encontrados foram corrigidos. As páginas das divindades passaram por uma leitura mais rápida, só nos pontos que dava para verificar, e a dos orixás foi comparada só em parte, com artigos de Reginaldo Prandi e com estudos universitários que citam os livros dele e de Pierre Verger. Pode haver erro de detalhe, de versão ou de capítulo. Para um trabalho escolar ou acadêmico, consulte a obra citada.</p></section>
-
-          <section class="dv-section"><h2>Tradições vivas</h2>
-            <p>Várias destas tradições são praticadas hoje. Hinduísmo, xintoísmo, religiões chinesas, candomblé e a religião yorubá têm fiéis, templos e festas. Chamar suas histórias de mitos não quer dizer que sejam falsas: aqui a palavra significa uma narrativa sagrada, que explica o mundo para um povo.</p></section>
-
-          <section class="dv-section"><h2>Sobre as semelhanças</h2>
-            <p>Quando o atlas aproxima dois deuses ou duas histórias, aponta uma semelhança de papel ou de enredo. Isso não prova que um povo aprendeu com o outro. Às vezes houve contato; muitas vezes, perguntas parecidas levaram a respostas parecidas.</p></section>
-
-          <section class="dv-section"><h2>Encontrou um erro?</h2>
-            <p>Correções são bem-vindas, sobretudo de quem estuda ou vive uma destas tradições. <a class="story-link" href="https://github.com/Natha333-code/mythos/issues/new" target="_blank" rel="noopener">Avise no GitHub</a>, dizendo qual é a página e, se puder, a fonte. É preciso ter uma conta gratuita, e a mensagem fica pública.</p></section>
-
-          <section class="lp-sources"><h2>Créditos</h2>
-            <ul>
-              <li>Letras: Bodoni Moda e Literata, pelo Google Fonts</li>
-              <li>Obras de arte: todas em domínio público, com imagens do Museu Metropolitano de Arte, do Museu de Arte de Cleveland, do Wikimedia Commons, do Projeto Gutenberg e do Internet Archive. A origem de cada uma está na legenda. Cada uma das 141 histórias tem a sua</li>
-              <li>Globo: D3 e world-atlas, com mapas do Natural Earth</li>
-            </ul>
-          </section>
-        </div>
-      </article>`;
-  }
+  function renderAbout() { setHtml(app, Pages.about(DATA)); }
 
   function renderNotFound() {
-    app.innerHTML = `
+    setHtml(app, `
       <div class="page-head page-enter">
         <h1>Página não encontrada</h1>
         <p><a href="#/">Voltar ao atlas</a></p>
-      </div>`;
+      </div>`);
   }
 
   // Leva o leitor à estrela de quem só aparece na constelação.
@@ -897,22 +866,13 @@
   }
 
   // ------------------------------------------------------------ TÍTULOS
-  function pageTitle(parts) {
-    const SITE = "MYTHOS";
-    const m = parts[1] && DATA.mythologies[parts[1]];
-    if (!parts.length) return `${SITE} — Mitologias do Mundo`;
-    if (parts[0] === "mitologia" && m) {
-      if (parts[2] === "divindade") {
-        const pd = window.MythosDeities.find(DATA, parts[1], parts[3]);
-        return pd ? `${pd.name} · ${m.name} — ${SITE}` : SITE;
-      }
-      const st = parts[2] && m.stories.find((x) => x.slug === parts[2]);
-      return st ? `${st.title} · ${m.name} — ${SITE}` : `Mitologia ${m.name} — ${SITE}`;
-    }
-    const a = parts[0] === "arquetipos" && parts[1] && DATA.archetypes.find((x) => x.slug === parts[1]);
-    if (a) return `${a.name} · Arquétipos — ${SITE}`;
-    const names = { glossario: "Glossário", comparar: "Comparar mitologias", "linha-do-tempo": "Linha do tempo", arquetipos: "Mapa de arquétipos", sobre: "Sobre o atlas" };
-    return names[parts[0]] ? `${names[parts[0]]} — ${SITE}` : SITE;
+  function syncHead(parts) {
+    const page = Pages.meta(DATA, parts);
+    document.title = page ? page.tab : `Página não encontrada — ${Pages.SITE}`;
+    if (!page) return;
+    document.querySelector('meta[name="description"]').content = page.description;
+    // o menu "compartilhar" do celular usa este endereço
+    document.querySelector('link[rel="canonical"]').href = location.href.split("#")[0];
   }
 
   // -------------------------------------------------------- COMPARTILHAR
@@ -932,7 +892,7 @@
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest("[data-share]");
     if (!btn) return;
-    const url = ownUrl(routeParts()) || location.href;
+    const url = location.href;
     if (navigator.share) {
       try { await navigator.share({ title: btn.dataset.shareTitle, text: btn.dataset.shareText, url }); } catch (_) { /* cancelado */ }
       return;
@@ -975,7 +935,7 @@
 
   let searchLeftFrom = "";
   function openSearch() {
-    searchLeftFrom = location.hash || "#/";
+    searchLeftFrom = location.href;
     if (!searchIndex) searchIndex = window.MythosSearch.buildIndex(DATA);
     const { ov, input } = searchEls();
     ov.hidden = false;
@@ -992,7 +952,7 @@
     document.body.classList.remove("search-open");
     // Se fechou sem navegar (Esc, clique fora), devolve o foco ao botão que abriu a busca.
     const trigger = document.getElementById("search-trigger");
-    if (trigger && (location.hash || "#/") === searchLeftFrom) trigger.focus();
+    if (trigger && location.href === searchLeftFrom) trigger.focus();
   }
 
   function paintSearch(q) {
@@ -1000,17 +960,17 @@
     searchActive = 0;
     if (!q.trim()) {
       const ideas = ["dilúvio", "Thor", "serpente", "Oxum", "submundo", "lua", "Quetzalcóatl"];
-      results.innerHTML = `<p class="search-hint">Experimente: ${ideas.map((i) => `<button class="search-idea" data-search-idea="${i}">${i}</button>`).join(" ")}</p>`;
+      setHtml(results, `<p class="search-hint">Experimente: ${ideas.map((i) => `<button class="search-idea" data-search-idea="${i}">${i}</button>`).join(" ")}</p>`);
       return;
     }
     const groups = window.MythosSearch.search(searchIndex, q, 6);
     if (!groups.length) {
       const s = window.MythosSearch.suggest(searchIndex, q);
-      results.innerHTML = `<p class="search-hint">Nada encontrado para “${esc(q)}”.${s ? ` Você quis dizer <button class="search-idea" data-search-idea="${esc(s)}">${esc(s)}</button>?` : ""}</p>`;
+      setHtml(results, `<p class="search-hint">Nada encontrado para “${esc(q)}”.${s ? ` Você quis dizer <button class="search-idea" data-search-idea="${esc(s)}">${esc(s)}</button>?` : ""}</p>`);
       return;
     }
     let optId = 0;
-    results.innerHTML = groups.map((g) => `
+    setHtml(results, groups.map((g) => `
       <div class="search-group">
         <div class="search-group-title">${SEARCH_LABELS[g.type]}${g.total > g.items.length ? ` <span>${g.items.length} de ${g.total}</span>` : ""}</div>
         ${g.items.map((it) => `
@@ -1018,7 +978,7 @@
             <span class="search-item-title">${esc(it.title)} <small>${esc(it.sub)}</small></span>
             <span class="search-item-snippet">${it.snippet}</span>
           </a>`).join("")}
-      </div>`).join("");
+      </div>`).join(""));
     markActive();
   }
 
@@ -1054,7 +1014,7 @@
     if (e.key === "Escape") { e.preventDefault(); closeSearch(); }
     else if (e.key === "ArrowDown" && items.length) { e.preventDefault(); searchActive = (searchActive + 1) % items.length; markActive(); }
     else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); searchActive = (searchActive - 1 + items.length) % items.length; markActive(); }
-    else if (e.key === "Enter" && items[searchActive] && document.activeElement && document.activeElement.id === "search-input") { e.preventDefault(); location.hash = items[searchActive].getAttribute("href"); closeSearch(); }
+    else if (e.key === "Enter" && items[searchActive] && document.activeElement && document.activeElement.id === "search-input") { e.preventDefault(); const url = items[searchActive].href; closeSearch(); go(url); }
   });
 
   document.addEventListener("click", (e) => {
@@ -1066,11 +1026,8 @@
 
   // -------------------------------------------------------------- ROUTER
   function updateNav() {
-    const hash = location.hash || "#/";
-    document.querySelectorAll(".site-nav a").forEach((a) => {
-      a.classList.toggle("active", a.dataset.route === "home" && (hash === "#/" || hash === "") ||
-        (a.dataset.route && hash.indexOf(a.dataset.route) === 0));
-    });
+    const here = routeParts()[0] || "";
+    document.querySelectorAll(".site-nav a").forEach((a) => a.classList.toggle("active", a.dataset.route === here));
   }
 
   // Guarda, para cada entrada do histórico, onde o leitor estava, e devolve ao voltar ou recarregar.
@@ -1129,6 +1086,7 @@
 
   function route() {
     saveView(); // a página anterior ainda está na tela
+    upgradeOldLink();
     const view = enterView();
     setMenu(false);
     const parts = routeParts();
@@ -1162,9 +1120,7 @@
       renderNotFound();
     }
     updateNav();
-    document.title = pageTitle(parts);
-    // o menu "compartilhar" do celular usa este endereço
-    document.querySelector('link[rel="canonical"]').href = ownUrl(parts) || ROOT;
+    syncHead(parts);
     if (view) { restoreView(view); return; }
     window.scrollTo({ top: 0, behavior: "instant" }); // instantâneo: não compete com a rolagem até a estrela
     if (parts[0] === "mitologia" && parts[2] === "estrela") focusStar(parts[3]);
@@ -1203,6 +1159,15 @@
     });
   });
 
-  window.addEventListener("hashchange", route);
+  window.addEventListener("popstate", route); // voltar, avançar e mudanças depois do "#"
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a[href]");
+    if (!a || a.getAttribute("target")) return;
+    const url = new URL(a.getAttribute("href"), location.href); // na constelação os links são SVG, sem a.href em texto
+    if (!url.href.startsWith(ROOT) || !url.pathname.endsWith("/")) return;
+    e.preventDefault();
+    go(url.href);
+  });
   document.addEventListener("DOMContentLoaded", route);
 })();

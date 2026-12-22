@@ -10,9 +10,9 @@ Site interativo com um repositório das principais mitologias do mundo: panteõe
 - **Linha do tempo comparativa** — de 3500 a.C. até hoje, com o período de cada tradição e os marcos e fontes escritas, ligados às histórias.
 - **Mapa de arquétipos** — 14 temas (dilúvio, trapaceiro, descida ao submundo, corpo que vira mundo…) cruzados com as 10 tradições, com as histórias de cada versão.
 - **Emblemas em traço (SVG)** — 59 ícones desenhados no código: o atributo de cada divindade principal (raio de Zeus, Mjölnir, wedjat, oxé de Xangô…) e um emblema por tradição.
-- **Cartões de compartilhamento** — cada história e divindade tem endereço próprio (`historia/…`, `divindade/…`), com título, frase e imagem. Depois de mudar textos ou o `index.html`, rode `node tools/gen_pages.js`; as imagens (`assets/img/`) são refeitas com `node tools/gen_share.js`.
+- **Endereços reais e SEO** — cada página (`mitologia/…`, `historia/…`, `divindade/…`, `arquetipos/…` e as seções) tem HTML próprio, com título, descrição, imagem, links e dados estruturados, além de `sitemap.xml`, `robots.txt` e `404.html`. Depois de mudar textos ou o `index.html`, rode `node tools/gen_pages.js`; para mudar de domínio, troque antes o `<link rel="canonical">` do `index.html`. Nas páginas de história e divindade, as imagens (`assets/img/`) são refeitas com `node tools/gen_share.js`.
 - **História do dia** — na página inicial, escolhida pela data; passa pelas 141 histórias alternando as tradições (`assets/js/daily.js`).
-- **Páginas das divindades** — 51 páginas (`#/mitologia/greek/divindade/zeus`) com quem é, culto, família, histórias, fontes e figuras parecidas em outras tradições (`assets/js/data/deities.js`).
+- **Páginas das divindades** — 51 páginas (`divindade/greek/zeus/`) com quem é, culto, família, histórias, fontes e figuras parecidas em outras tradições (`assets/js/data/deities.js`).
 - **Obras de arte** — pinturas e peças em domínio público nas 141 histórias, com legenda e origem (`assets/js/data/artworks.js`, imagens em `assets/img/obras/`).
 - **Busca global** (`Ctrl+K` ou `/`) — tradições, divindades, histórias, arquétipos e glossário, sem diferença de acentos, com navegação por teclado.
 - **Links compartilháveis** — botão de compartilhar em cada história e título de aba por página.
@@ -20,7 +20,7 @@ Site interativo com um repositório das principais mitologias do mundo: panteõe
 
 ## Stack
 
-HTML, CSS e JavaScript puros (sem build step), com d3 e topojson via CDN para desenhar a Terra na esfera armilar. Roteamento client-side via hash (`#/...`), sem necessidade de servidor além de arquivos estáticos.
+HTML, CSS e JavaScript puros (sem build step), com d3 e topojson via CDN para desenhar a Terra na esfera armilar. A navegação usa a History API sobre páginas estáticas geradas; os links antigos com `#/…` continuam funcionando (`assets/js/pages.js`).
 
 ## Rodando localmente
 
