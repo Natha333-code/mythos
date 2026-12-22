@@ -96,6 +96,7 @@
           <h2>Constelação da tradição</h2>
           <p class="cs-caption">Cada família é uma constelação própria; as gerações descem de cima para baixo.</p>
           ${window.MythosConstellation ? window.MythosConstellation.legend(m.genealogy) : ""}
+          <p class="cs-hint" hidden>Arraste para os lados para ver a constelação inteira.</p>
           <div class="cs-scroll">${consteSvg}</div>
           <details class="cs-list">
             <summary>Ver a genealogia em lista</summary>
@@ -113,15 +114,15 @@
         <div class="detail-section"><h2>Histórias marcantes</h2></div>
         <div class="story-list">
           ${m.stories.map((s) => `
-            <div class="story-item" data-slug="${s.slug}">
+            <div class="story-item" data-slug="${s.slug}" style="--myth-color:${m.color}">
               <div class="story-summary">
                 <div>
-                  <h3>${esc(s.title)}</h3>
+                  <h3><button type="button" class="story-open" aria-expanded="false" aria-controls="historia-${s.slug}">${esc(s.title)}</button></h3>
                   <p>${esc(s.hook)}</p>
                 </div>
-                <span class="story-toggle">+</span>
+                <span class="story-toggle" aria-hidden="true">+</span>
               </div>
-              <div class="story-body">
+              <div class="story-body" id="historia-${s.slug}">
                 <div class="story-tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
                 ${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}
                 <a class="story-link" href="#/mitologia/${slug}/${s.slug}">Ler como página completa &rarr;</a>
@@ -166,7 +167,22 @@
         <a class="btn" href="#/">&larr; Voltar ao atlas</a>
       </div>
     `;
+    fitConstellation(true);
   }
+
+  // Em telas estreitas a constelação rola para os lados: avisa e começa pela divindade principal.
+  function fitConstellation(center) {
+    const box = document.querySelector(".cs-scroll");
+    if (!box) return;
+    const overflow = box.scrollWidth > box.clientWidth + 1;
+    document.querySelector(".cs-hint").hidden = !overflow;
+    if (!center || !overflow) return;
+    const target = box.querySelector(".cs-star.is-main .cs-shape") || box.querySelector(".cs-star .cs-shape");
+    if (!target) return;
+    const t = target.getBoundingClientRect(), b = box.getBoundingClientRect();
+    box.scrollLeft += t.left + t.width / 2 - (b.left + b.width / 2);
+  }
+  window.addEventListener("resize", () => fitConstellation(false));
 
   // -------------------------------------------------------------- STORY
   function renderStory(mythSlug, storySlug) {
@@ -416,7 +432,16 @@
     const lanesW = lanes.length * LANE;
     const X0 = G + lanesW + (narrow ? 22 : 44); // início das anotações
     const NOTE_W = Math.max(160, W - X0);
-    const H = rtY(RT_END) + 40;
+    // com uma tradição escolhida, a régua cobre só o período dela (sem séculos vazios antes ou depois)
+    let from = -3500, to = RT_END;
+    if (rtSelected) {
+      const t = DATA.timeline[rtSelected];
+      const years = [t.span.from, t.span.to, ...t.events.map((e) => e.year)];
+      from = Math.max(-3500, Math.floor(Math.min(...years) / 500) * 500);
+      to = Math.min(RT_END, Math.ceil(Math.max(...years) / 500) * 500);
+    }
+    const Y = (year) => rtY(year) - rtY(from) + 24;
+    const H = Y(to) + 40;
     const laneX = (i) => G + i * LANE + LANE / 2;
 
     heads.innerHTML = DATA.order.map((slug) => {
@@ -435,10 +460,10 @@
     heads.classList.toggle("is-narrow", narrow);
 
     const ticks = [];
-    for (let y = -3500; y <= 2000; y += 500) ticks.push(y);
+    for (let y = from; y <= Math.min(to, 2000); y += 500) ticks.push(y);
     const tickHtml = ticks.map((y) => `
-      <div class="rt-tick" style="top:${rtY(y)}px;width:${G + lanesW}px"><span>${rtYearLabel(y)}</span></div>`).join("")
-      + `<div class="rt-tick rt-today" style="top:${rtY(RT_END)}px;width:${G + lanesW}px"><span>hoje</span></div>`;
+      <div class="rt-tick" style="top:${Y(y)}px;width:${G + lanesW}px"><span>${rtYearLabel(y)}</span></div>`).join("")
+      + (to === RT_END ? `<div class="rt-tick rt-today" style="top:${Y(RT_END)}px;width:${G + lanesW}px"><span>hoje</span></div>` : "");
 
     const bars = [], dots = [], notes = [];
     lanes.forEach((slug, i) => {
@@ -446,14 +471,16 @@
       const t = DATA.timeline[slug];
       const x = laneX(i);
       const dim = rtSelected && rtSelected !== slug ? " is-dim" : "";
-      bars.push(`<button class="rt-bar${t.span.living ? " is-living" : ""}${t.span.fuzzyStart ? " is-fuzzy" : ""}${dim}"
-        data-rt-sel="${slug}" style="--myth-color:${m.color};left:${x - 4}px;top:${rtY(t.span.from)}px;height:${rtY(t.span.to) - rtY(t.span.from)}px"
+      const b0 = Math.max(t.span.from, from), b1 = Math.min(t.span.to, to); // trecho da faixa dentro da régua
+      if (b1 > b0) bars.push(`<button class="rt-bar${t.span.living ? " is-living" : ""}${t.span.fuzzyStart ? " is-fuzzy" : ""}${dim}"
+        data-rt-sel="${slug}" style="--myth-color:${m.color};left:${x - 4}px;top:${Y(b0)}px;height:${Y(b1) - Y(b0)}px"
         aria-label="${esc(m.name)}: ${esc(t.span.fromLabel)} até ${esc(t.span.toLabel)}"></button>`);
-      t.events.forEach((e, k) => {
+      t.events.forEach((e) => {
+        if (e.year < from || e.year > to) return;
         const st = e.story && m.stories.find((x2) => x2.slug === e.story);
-        dots.push(`<span class="rt-dot${dim}" style="--myth-color:${m.color};left:${x}px;top:${rtY(e.year)}px"></span>`);
+        dots.push(`<span class="rt-dot${dim}" style="--myth-color:${m.color};left:${x}px;top:${Y(e.year)}px"></span>`);
         if (dim) return; // com uma tradição escolhida, só as anotações dela
-        notes.push({ slug, x, y: rtY(e.year), dim, html: compact ? `
+        notes.push({ slug, x, y: Y(e.year), dim, html: compact ? `
           <button class="rt-note is-compact" style="--myth-color:${m.color};width:${NOTE_W}px" data-rt-sel="${slug}"
             title="${esc(m.name)}, ${esc(e.when)}: ${esc(e.text)}">
             <span class="rt-when">${esc(e.when)}</span><span class="rt-short">${esc(e.text)}</span>
@@ -494,7 +521,7 @@
   function rtSelect(slug) {
     const narrow = (document.getElementById("rt-chart") || {}).clientWidth < 720;
     rtSelected = rtSelected === slug && !narrow ? null : slug;
-    history.replaceState(null, "", rtSelected ? `#/linha-do-tempo/${rtSelected}` : "#/linha-do-tempo");
+    history.replaceState(history.state, "", rtSelected ? `#/linha-do-tempo/${rtSelected}` : "#/linha-do-tempo");
     rtLayout();
   }
 
@@ -503,7 +530,7 @@
     if (el) rtSelect(el.dataset.rtSel);
     if (e.target.closest("[data-rt-all]")) {
       rtSelected = null;
-      history.replaceState(null, "", "#/linha-do-tempo");
+      history.replaceState(history.state, "", "#/linha-do-tempo");
       rtLayout();
     }
   });
@@ -624,7 +651,7 @@
     }
     document.querySelectorAll(".ar-chip-btn").forEach((b) => b.classList.toggle("is-on", b.dataset.arSelect === slug));
     if (!slug) {
-      panel.innerHTML = `<p class="ar-empty">Escolha um tema na borda da carta. As linhas mostram quais tradições o contam; aqui aparecem as histórias de cada uma.</p>`;
+      panel.innerHTML = `<p class="ar-empty">Escolha um tema. Aqui aparecem as tradições que o contam e as histórias de cada uma.</p>`;
       return;
     }
     const a = arBySlug(slug);
@@ -647,7 +674,7 @@
         <p class="ar-contrast"><b>O que muda entre as versões.</b> ${esc(a.contrast)}</p>
       </div>
       <div class="ar-groups">${groups}</div>`;
-    history.replaceState(null, "", `#/arquetipos/${slug}`);
+    history.replaceState(history.state, "", `#/arquetipos/${slug}`);
     if (scroll && window.innerWidth < 900) {
       const target = (mythSlug && document.getElementById(`ar-group-${mythSlug}`)) || panel;
       target.scrollIntoView({ behavior: "smooth", block: mythSlug ? "center" : "start" });
@@ -786,7 +813,8 @@
     }
     const groups = window.MythosSearch.search(searchIndex, q, 6);
     if (!groups.length) {
-      results.innerHTML = `<p class="search-hint">Nada encontrado para “${esc(q)}”.</p>`;
+      const s = window.MythosSearch.suggest(searchIndex, q);
+      results.innerHTML = `<p class="search-hint">Nada encontrado para “${esc(q)}”.${s ? ` Você quis dizer <button class="search-idea" data-search-idea="${esc(s)}">${esc(s)}</button>?` : ""}</p>`;
       return;
     }
     let optId = 0;
@@ -853,7 +881,64 @@
     });
   }
 
+  // Guarda, para cada entrada do histórico, onde o leitor estava, e devolve ao voltar ou recarregar.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const VIEW_PREFIX = "mythos-view-";
+  let viewKey = null;
+
+  function saveView() {
+    if (!viewKey) return;
+    const input = document.getElementById("glossary-input");
+    const filter = document.querySelector(".gl-filter.is-on");
+    const view = {
+      y: window.scrollY,
+      open: Array.from(document.querySelectorAll(".story-item.open"), (el) => el.dataset.slug),
+      term: input ? input.value : null,
+      filter: filter ? filter.dataset.glMyth : "",
+    };
+    try { sessionStorage.setItem(VIEW_PREFIX + viewKey, JSON.stringify(view)); } catch (_) { /* sem armazenamento */ }
+  }
+
+  // Devolve a posição salva se esta entrada já foi visitada; senão, marca a entrada como nova.
+  function enterView() {
+    const known = history.state && history.state.view;
+    viewKey = known || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    if (!known) { history.replaceState({ view: viewKey }, ""); return null; }
+    try { return JSON.parse(sessionStorage.getItem(VIEW_PREFIX + viewKey)); } catch (_) { return null; }
+  }
+
+  function restoreView(view) {
+    view.open.forEach((slug) => {
+      const item = document.querySelector(`.story-item[data-slug="${slug}"]`);
+      if (item) setStoryOpen(item, true);
+    });
+    const input = document.getElementById("glossary-input");
+    if (input && view.term !== null) {
+      input.value = view.term;
+      const filter = document.querySelector(`.gl-filter[data-gl-myth="${view.filter}"]`);
+      if (filter) filter.click(); // repinta a lista com o termo e o filtro
+    }
+    const go = () => window.scrollTo({ top: view.y, behavior: "instant" });
+    go();
+    // ao recarregar, a altura da página só se acerta quando as fontes chegam
+    if (document.fonts && document.fonts.status !== "loaded") {
+      const key = viewKey, at = window.scrollY;
+      document.fonts.ready.then(() => { if (viewKey === key && Math.abs(window.scrollY - at) < 4) go(); });
+    }
+  }
+  window.addEventListener("pagehide", saveView);
+
+  function setMenu(open) {
+    document.getElementById("site-nav").classList.toggle("open", open);
+    const btn = document.getElementById("nav-toggle");
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  }
+
   function route() {
+    saveView(); // a página anterior ainda está na tela
+    const view = enterView();
+    setMenu(false);
     const hash = location.hash || "#/";
     const parts = hash.replace(/^#\//, "").split("/").filter(Boolean);
 
@@ -883,25 +968,33 @@
     }
     updateNav();
     document.title = pageTitle(parts);
+    if (view) { restoreView(view); return; }
     window.scrollTo({ top: 0, behavior: "instant" }); // instantâneo: não compete com a rolagem até a divindade
     if (parts[0] === "mitologia" && parts[2] === "divindade") focusDeity(parts[3]);
   }
 
   // story accordion (event delegation)
+  function setStoryOpen(item, open) {
+    item.classList.toggle("open", open);
+    item.querySelector(".story-toggle").textContent = open ? "−" : "+";
+    item.querySelector(".story-open").setAttribute("aria-expanded", String(open));
+  }
   document.addEventListener("click", (e) => {
     const summary = e.target.closest(".story-summary");
-    if (summary) {
-      summary.parentElement.classList.toggle("open");
-      const toggle = summary.querySelector(".story-toggle");
-      if (toggle) toggle.textContent = summary.parentElement.classList.contains("open") ? "−" : "+";
-    }
+    if (summary) setStoryOpen(summary.parentElement, !summary.parentElement.classList.contains("open"));
   });
 
   // mobile nav toggle
   document.addEventListener("DOMContentLoaded", () => {
     const btn = document.getElementById("nav-toggle");
     const nav = document.getElementById("site-nav");
-    if (btn && nav) btn.addEventListener("click", () => nav.classList.toggle("open"));
+    btn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    document.addEventListener("click", (e) => {
+      if (nav.classList.contains("open") && !btn.contains(e.target) && (!nav.contains(e.target) || e.target.closest("a"))) setMenu(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); btn.focus(); }
+    });
 
     const header = document.getElementById("site-header");
     // altura real do cabeçalho fixo, para as barras fixas abaixo dele (ex.: letras do glossário)

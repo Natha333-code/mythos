@@ -72,3 +72,26 @@ test("letras nórdicas (ð, æ, ø, þ, ö) são equivalentes às latinas", () =
   assert.ok(all(find("aesir")).some((r) => r.title === "Æsir"));
   assert.ok(all(find("svadilfari")).length > 0);
 });
+
+test("todo nome alternativo leva a algum resultado", () => {
+  Object.entries(S.ALIASES).forEach(([alias, name]) => {
+    assert.ok(all(find(name)).length > 0, `${alias} → ${name} não existe no site`);
+    assert.ok(all(find(alias)).length > 0, alias);
+  });
+});
+
+test("nomes romanos e variantes encontram o nome usado no site", () => {
+  assert.equal(find("Hércules").find((g) => g.type === "story").items[0].url, "#/mitologia/greek/hercules-e-os-12-trabalhos");
+  assert.ok(all(find("hercul")).length > 0); // ainda digitando
+  assert.ok(all(find("tor")).some((r) => r.title === "Thor"));
+  assert.match(all(find("Hércules")).map((r) => r.snippet).join(" "), /<mark>Héracles<\/mark>/);
+  assert.ok(!all(find("Juno")).some((r) => /<mark>Hera<\/mark>cles/.test(r.snippet)));
+});
+
+test("erro de digitação gera sugestão, sem inventar para termos distantes", () => {
+  assert.equal(S.suggest(index, "Zeuz"), "Zeus");
+  assert.equal(S.suggest(index, "poseidom"), "Poseidon");
+  assert.ok(all(find(S.suggest(index, "herculis"))).length > 0);
+  assert.equal(S.suggest(index, "lobisomem"), null);
+  assert.equal(S.suggest(index, ""), null);
+});
