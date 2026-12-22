@@ -122,7 +122,7 @@ window.MYTHOS_DATA.deities = {
     "thor": {
       names: "Donar entre os germanos do sul. A quinta-feira inglesa, Thursday, é o dia dele.",
       body: [
-        "Enquanto Odin trama, Thor resolve. Atravessa o céu num carro puxado por dois bodes, e o trovão é o ruído das rodas. Pode comer os bodes no jantar e ressuscitá-los pela manhã com o martelo, desde que ninguém quebre os ossos. Usa um cinto que dobra sua força e luvas de ferro para segurar Mjölnir.",
+        "Enquanto Odin trama, Thor resolve. Viaja num carro puxado por dois bodes; nos poemas, as montanhas racham e a terra arde à sua passagem, e o folclore posterior fez do trovão o ruído das rodas. Pode comer os bodes no jantar e ressuscitá-los pela manhã com o martelo, desde que ninguém quebre os ossos. Usa um cinto que dobra sua força e luvas de ferro para segurar Mjölnir.",
         "Seu trabalho é manter os gigantes longe do mundo dos homens. Os poemas riem com ele: Thor come um boi inteiro vestido de noiva e, no salão de Útgarða-Loki, perde uma luta para uma velha que era a própria Velhice. No Ragnarök, matará a serpente do mundo e cairá depois de nove passos, vencido pelo veneno.",
       ],
       cult: "Talvez o deus mais popular da Era Viking. Pingentes em forma de martelo foram encontrados em toda a Escandinávia, e seu nome aparece em muitas pessoas e lugares.",
@@ -344,7 +344,7 @@ window.MYTHOS_DATA.deities = {
     "fuxi": {
       names: "Também Paoxi. A tradição o coloca entre os Três Soberanos.",
       body: [
-        "Fuxi pertence ao tempo em que os homens ainda precisavam aprender tudo. Observando uma teia, teria inventado a rede de pesca; olhando o céu, os animais e o próprio corpo, desenhou os oito trigramas, capazes de resumir em três linhas qualquer situação do mundo.",
+        "Fuxi pertence ao tempo em que os homens ainda precisavam aprender tudo. Inventou as redes de caça e de pesca, segundo uma tradição ao observar as aranhas; olhando o céu, os animais e o próprio corpo, desenhou os oito trigramas, capazes de resumir em três linhas qualquer situação do mundo.",
         "Muitas histórias o fazem irmão e marido de Nüwa. Numa delas, os dois são os únicos sobreviventes de uma grande inundação e perguntam ao céu se podem se casar para repovoar a terra. Ele fica entre o deus e o ancestral: tem corpo de serpente, mas as crônicas lhe dão uma capital e um lugar na lista dos reis.",
       ],
       cult: "Em Huaiyang, na província de Henan, onde se mostra seu túmulo e se faz uma grande feira em sua honra no segundo mês lunar.",
@@ -364,7 +364,7 @@ window.MYTHOS_DATA.deities = {
     "hou-yi": {
       names: "Também Yi, o Arqueiro.",
       body: [
-        "Hou Yi salva o mundo e é castigado por isso. Derruba nove dos dez sóis que queimavam a terra, mata os monstros que atacavam as pessoas, e o pai dos sóis o condena a viver como mortal. O elixir que poderia salvá-lo acaba levando sua esposa, Chang'e, para a lua.",
+        "Hou Yi salva o mundo e é castigado por isso. Derruba nove dos dez sóis que queimavam a terra, mata os monstros que atacavam as pessoas, e, nos recontos mais conhecidos, o pai dos sóis o condena a viver como mortal. O elixir que poderia salvá-lo acaba levando sua esposa, Chang'e, para a lua.",
         "O fim também é amargo. Pang Meng, seu aluno, aprendeu tudo o que ele sabia e percebeu que só havia no mundo um arqueiro melhor. Matou o mestre para ser o primeiro. O filósofo Mêncio discutia o caso no século IV a.C. e concluía que o próprio Yi tinha parte da culpa, por ter escolhido mal o discípulo.",
       ],
       cult: "É lembrado no Festival do Meio do Outono, junto com Chang'e, quando as famílias se reúnem para ver a lua cheia.",
@@ -377,7 +377,7 @@ window.MYTHOS_DATA.deities = {
     "dagda": {
       names: "In Dagda, “o bom deus”. Também Eochaid Ollathair, “pai de todos”.",
       body: [
-        "O Dagda é enorme em tudo. Sua clava mata com uma ponta e devolve a vida com a outra; o caldeirão alimenta quem chegar; a harpa, quando toca, põe as estações em ordem. “Bom”, no nome dele, quer dizer capaz de fazer bem qualquer coisa, e não bondoso.",
+        "O Dagda é enorme em tudo. Sua clava mata com uma ponta e devolve a vida com a outra; o caldeirão alimenta quem chegar; a harpa só toca quando ele a chama, com palavras que evocam o verão e o inverno. “Bom”, no nome dele, quer dizer capaz de fazer bem qualquer coisa, e não bondoso.",
         "Os textos medievais também se divertem com ele: túnica curta demais, barriga cheia de mingau, a clava tão pesada que deixa um sulco no chão. Depois da batalha contra os fomorianos, ele recupera a harpa roubada, chama-a pelo nome e toca três melodias: uma faz chorar, outra faz rir e a última adormece os inimigos.",
       ],
       cult: "Não há descrição de seu culto. As histórias o ligam a Brú na Bóinne, o monumento de Newgrange, que ele perde para o filho Aengus por um jogo de palavras.",
@@ -422,7 +422,7 @@ window.MYTHOS_DATA.deities = {
       ],
       cult: "A Ilha de Man guarda seu nome e a lenda de que ele a esconde na neblina. Lá, uma tradição lhe atribui um tributo anual de juncos no meio do verão.",
       stories: [],
-      from: ["*Immram Brain* (*A Viagem de Bran*)", "*Serglige Con Culainn* (*A Doença de Cú Chulainn*)"],
+      from: ["*Immram Brain* (*A Viagem de Bran*)", "*Serglige Con Culainn* (*A Doença de Cú Chulainn*)", "*Echtra Cormaic* (*A Aventura de Cormac*), sobre os porcos"],
     },
   },
 
@@ -514,7 +514,7 @@ window.MYTHOS_DATA.deities = {
       names: "Em náuatle, o nome reúne “beija-flor” e “esquerda”, o lado que os mexicas ligavam ao sul.",
       body: [
         "Huitzilopochtli é o deus de um povo em particular. Era dos mexicas quando estes ainda vagavam sem terra: falava aos sacerdotes, marcava as paradas e prometia um lugar. Quando Tenochtitlan se tornou poderosa, ele cresceu com ela e passou a dividir o alto do maior templo com Tlaloc.",
-        "Nasceu armado, para defender a mãe. O combate no monte Coatepec foi lido como o do sol que vence a noite, e a guerra, como o dever de alimentá-lo. Os guerreiros mortos acompanhavam o sol por quatro anos e depois, dizia-se, voltavam como beija-flores.",
+        "Nasceu armado, para defender a mãe. O combate no monte Coatepec foi lido como o do sol que vence a noite, e a guerra, como o dever de alimentá-lo. Os guerreiros mortos acompanhavam o sol por quatro anos e depois, dizia-se, viravam aves de penas ricas, que sugavam as flores como os beija-flores.",
       ],
       cult: "No Templo Mayor, no centro da atual Cidade do México. Na festa de Panquetzaliztli, os mexicas encenavam seu nascimento e comiam uma imagem do deus feita de massa de sementes.",
       stories: ["o-nascimento-de-huitzilopochtli", "a-fundacao-de-tenochtitlan"],
