@@ -4826,10 +4826,11 @@ window.mythosIcon = function (key, cls) {
 
           <section class="dv-section"><h2>Privacidade</h2>
             <p>O responsável pelo atlas é Nrisson dos Santos. O site não tem cadastro nem anúncios e não usa cookies próprios. Para saber quais páginas são lidas, conta as visitas com o Cloudflare Web Analytics, que, segundo a empresa, não usa cookies nem identifica os visitantes.</p>
-            <p>As páginas ficam hospedadas no GitHub, que <a class="story-link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener">registra o endereço IP de quem visita</a>, por segurança. O atlas não tem acesso a esses registros. Letras, imagens e mapa ficam no próprio site, e nenhum outro serviço recebe dados de quem lê.</p></section>
+            <p>As páginas ficam hospedadas no GitHub, que <a class="story-link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener">registra o endereço IP de quem visita</a>, por segurança. O atlas não tem acesso a esses registros. Letras, imagens e mapa ficam no próprio site, e nenhum outro serviço recebe dados de quem lê.</p>
+            <p>A Lei Geral de Proteção de Dados (LGPD, art. 18) dá a você o direito de saber se um site trata dados seus, de acessá-los e de pedir correção ou exclusão, entre outros. Para isso, ou para qualquer dúvida sobre privacidade, escreva para <a class="story-link" href="mailto:contato.atlasdosmitos@gmail.com">contato.atlasdosmitos@gmail.com</a>. Se você escrever, seu endereço e sua mensagem serão usados só para responder.</p></section>
 
           <section class="dv-section"><h2>Encontrou um erro?</h2>
-            <p>Correções são bem-vindas, sobretudo de quem estuda ou vive uma destas tradições. <a class="story-link" href="https://github.com/Natha333-code/mythos/issues/new" target="_blank" rel="noopener">Avise no GitHub</a>, dizendo qual é a página e, se puder, a fonte. É preciso ter uma conta gratuita, e a mensagem fica pública.</p></section>
+            <p>Correções são bem-vindas, sobretudo de quem estuda ou vive uma destas tradições. <a class="story-link" href="https://github.com/Natha333-code/mythos/issues/new" target="_blank" rel="noopener">Avise no GitHub</a>, dizendo qual é a página e, se puder, a fonte. É preciso ter uma conta gratuita, e a mensagem fica pública. Se preferir, escreva para <a class="story-link" href="mailto:contato.atlasdosmitos@gmail.com">contato.atlasdosmitos@gmail.com</a>.</p></section>
 
           <section class="lp-sources"><h2>Créditos</h2>
             <ul>
