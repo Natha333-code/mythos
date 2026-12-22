@@ -9,12 +9,13 @@ const vm = require("vm");
 
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-const srcs = [...html.matchAll(/<script\s+src="(assets\/js\/(?:data[^"]*|icons)\.js)"/g)].map((m) => m[1]);
+const { scripts } = require("../tools/site.js");
+const srcs = scripts.filter((s) => /js\/(data.*|icons)\.js$/.test(s));
 
 const errors = [];
 const err = (scope, msg) => errors.push(`[${scope}] ${msg}`);
 
-if (srcs[0] !== "assets/js/data.js") err("index.html", "assets/js/data.js deve ser o primeiro script de dados");
+if (srcs[0] !== "assets/js/data.js") err("tools/site.js", "assets/js/data.js deve ser o primeiro script de dados");
 
 const shareImage = (html.match(/property="og:image" content="https:\/\/[^"]*?\/(assets\/[^"]+)"/) || [])[1];
 if (!shareImage || !fs.existsSync(path.join(root, shareImage))) err("index.html", "og:image ausente ou aponta para arquivo inexistente");

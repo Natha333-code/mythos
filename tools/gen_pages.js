@@ -7,16 +7,23 @@
    Uso: node tools/gen_pages.js   (rode depois de mudar textos ou o index.html; tests/validate-data.js confere) */
 "use strict";
 const fs = require("fs"), path = require("path");
-const { root, load } = require("./site.js");
+const crypto = require("crypto");
+const { root, read, scripts, load } = require("./site.js");
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const rich = (s) => esc(s).replace(/\*([^*]+)\*/g, "<cite>$1</cite>");
 const COVER = { image: "assets/img/compartilhar.jpg", imageAlt: "Mitologias do Mundo: uma esfera armilar dourada com a Terra no centro e os emblemas das tradições no anel." };
 
+// ?v= muda com o conteúdo: depois de uma publicação ninguém mistura página nova com código antigo guardado.
+const versao = (s) => crypto.createHash("sha256").update(s).digest("hex").slice(0, 10);
+
 function build() {
-  const { html, D, slugify, Pages, Deities, icon } = load();
-  const BASE = html.match(/<link rel="canonical" href="([^"]+)">/)[1];
+  const { html: molde, D, slugify, Pages, Deities, icon } = load();
+  const BASE = molde.match(/<link rel="canonical" href="([^"]+)">/)[1];
   const files = new Map(), urls = [];
+  const codigo = `/* Gerado por tools/gen_pages.js a partir dos arquivos desta pasta: edite lá, não aqui. */\n${scripts.map((f) => `/* ${f} */\n${read(f)}`).join("\n;\n")}`;
+  files.set("assets/js/mythos.js", codigo);
+  const html = molde.replace(/(assets\/js\/mythos\.js)\?v=\w*/, `$1?v=${versao(codigo)}`).replace(/(assets\/css\/style\.css)\?v=\w*/, `$1?v=${versao(read("assets/css/style.css"))}`);
 
   // Troca exatamente um trecho do index.html; se ele mudou de forma, melhor falhar do que gerar página errada.
   const swap = (s, re, to) => {

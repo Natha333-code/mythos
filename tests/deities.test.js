@@ -7,9 +7,9 @@ const path = require("path");
 const vm = require("vm");
 
 const root = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const { scripts } = require("../tools/site.js");
 const ctx = vm.createContext({ window: {} });
-for (const m of html.matchAll(/<script\s+src="(assets\/js\/(?:data[^"]*|icons|search|deities|constellation)\.js)"/g)) {
+for (const m of scripts.map((s) => s.match(/^(assets\/js\/(?:data.*|icons|search|deities|constellation)\.js)$/)).filter(Boolean)) {
   vm.runInContext(fs.readFileSync(path.join(root, m[1]), "utf8"), ctx, { filename: m[1] });
 }
 const D = ctx.window.MYTHOS_DATA, MD = ctx.window.MythosDeities, S = ctx.window.MythosSearch;

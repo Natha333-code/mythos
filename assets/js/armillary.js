@@ -9,7 +9,9 @@
   const OBLIQ = 23.44 * RAD;
   let terraPromise = null;
 
-  // O D3 só serve para desenhar os continentes: é baixado depois, sem segurar a página.
+  // Bibliotecas e mapa ficam em assets/terra/ (d3-array 3.2.4, d3-geo 3.1.1, topojson-client 3.1.0, world-atlas 2.0.2).
+  // Só servem para desenhar os continentes: são baixados depois, sem segurar a página.
+  const PASTA = new URL("../terra/", document.currentScript.src).href;
   const script = (src) => new Promise((ok, falha) => {
     const el = document.createElement("script");
     el.src = src; el.onload = ok; el.onerror = falha;
@@ -18,10 +20,9 @@
   function carregarTerra() {
     if (!terraPromise) {
       terraPromise = Promise.all([
-        script("https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"),
-        script("https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"),
-        fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json").then((r) => r.json()),
-      ]).then(([, , t]) => ({ terra: topojson.feature(t, t.objects.land), grade: d3.geoGraticule10() }));
+        script(`${PASTA}terra.js`),
+        fetch(`${PASTA}land-110m.json`).then((r) => r.json()),
+      ]).then(([, t]) => ({ terra: topojson.feature(t, t.objects.land), grade: d3.geoGraticule10() }));
       terraPromise.catch(() => { terraPromise = null; }); // sem rede: a esfera segue sem continentes
     }
     return terraPromise;

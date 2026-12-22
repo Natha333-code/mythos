@@ -20,7 +20,7 @@ Site interativo com um repositório das principais mitologias do mundo: panteõe
 
 ## Stack
 
-HTML, CSS e JavaScript puros (sem build step), com d3 e topojson via CDN para desenhar a Terra na esfera armilar. A navegação usa a History API sobre páginas estáticas geradas; os links antigos com `#/…` continuam funcionando (`assets/js/pages.js`).
+HTML, CSS e JavaScript puros e só um passo de geração (`node tools/gen_pages.js`), que monta as páginas e junta os scripts em `assets/js/mythos.js` (a lista e a ordem ficam em `tools/site.js`). Letras (`assets/fonts/`), d3-geo e o mapa (`assets/terra/`) são servidos pelo próprio site, e uma Content-Security-Policy no `index.html` limita o que o navegador pode carregar. A navegação usa a History API sobre páginas estáticas geradas; os links antigos com `#/…` continuam funcionando (`assets/js/pages.js`).
 
 ## Rodando localmente
 
