@@ -134,7 +134,7 @@ main { flex: 1; }
 .legenda p { font-size: 20px; line-height: 1.6; color: var(--text-muted); max-width: 30ch; margin: 0 0 36px; }
 .leitura {
   display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center;
-  min-height: 72px; max-width: 34ch; padding-top: 18px; border-top: 1px solid var(--border-strong);
+  min-height: 104px; max-width: 34ch; padding-top: 18px; border-top: 1px solid var(--border-strong);
 }
 .leitura svg { grid-row: span 2; width: 44px; height: 44px; color: var(--latao); }
 .leitura b { font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 1.1; }

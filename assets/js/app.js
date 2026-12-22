@@ -80,7 +80,8 @@
     const leitura = document.getElementById("leitura");
     const itens = DATA.order.map((slug) => {
       const m = DATA.mythologies[slug];
-      return { slug, nome: m.name, regiao: m.region, era: m.era, emblema: DATA.pantheon[slug].emblem, lat: m.lat, lon: m.lon };
+      return { slug, nome: m.name, regiao: m.region, era: m.era, emblema: DATA.pantheon[slug].emblem, lat: m.lat, lon: m.lon,
+        rotulo: m.name.split(/ \/ | e | \(/)[0] };
     });
     if (window.__mythosSphere) window.__mythosSphere.destroy();
     window.__mythosSphere = window.MythosArmillary.init(canvas, itens, {
@@ -92,7 +93,7 @@
           return;
         }
         leitura.className = "leitura";
-        leitura.innerHTML = `${mythosIcon(s.emblema)}<b>${esc(s.nome)}</b><small>${esc(s.regiao)} — ${esc(s.era)}</small>`;
+        setHtml(leitura, `${mythosIcon(s.emblema)}<b><a href="#/mitologia/${s.slug}">${esc(s.nome)}</a></b><small>${esc(s.regiao)} — ${esc(s.era)}</small>`);
       },
       onPick(s) { go(urlOf(`#/mitologia/${s.slug}`)); },
     });
