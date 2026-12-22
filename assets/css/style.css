@@ -144,6 +144,18 @@ main { flex: 1; }
 .esfera-moldura canvas.arrastando { cursor: grabbing; }
 .esfera-moldura canvas.sobre { cursor: pointer; }
 
+/* história do dia */
+.do-dia { max-width: 1160px; margin: 0 auto 32px; padding: 40px 0; display: grid; grid-template-columns: 132px 1fr; gap: 40px; align-items: center; border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); }
+.do-dia-emblema { width: 132px; height: 132px; color: var(--myth-color); }
+.do-dia p { margin: 0; }
+.do-dia-data { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--latao); }
+.do-dia h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4.4vw, 52px); line-height: 1.08; margin: 6px 0 10px; }
+.do-dia h2 a { transition: color .25s; }
+.do-dia h2 a:hover { color: var(--verdete); }
+.do-dia .do-dia-hook { font-size: 20px; line-height: 1.5; color: var(--text-secondary); max-width: 56ch; }
+.do-dia .do-dia-origem { margin-top: 14px; font-size: 16px; color: var(--text-muted); }
+.do-dia-origem a { color: var(--myth-color); border-bottom: 1px solid currentColor; }
+
 .indice { max-width: 1240px; margin: 0 auto; padding: 40px 40px 40px; }
 .indice h2 { font-family: var(--serif); font-weight: 500; font-size: 42px; line-height: 1.1; margin: 0 0 8px; }
 .indice > p { color: var(--text-muted); margin: 0 0 40px; max-width: 60ch; }
@@ -698,6 +710,8 @@ body.search-open { overflow: hidden; }
   .esfera-moldura { order: -1; justify-self: center; max-width: 520px; }
   .legenda p { max-width: none; }
   .indice { padding: 24px 22px 40px; }
+  .do-dia { margin: 0 22px 16px; padding: 28px 0; grid-template-columns: 56px 1fr; gap: 18px; align-items: start; }
+  .do-dia-emblema { width: 56px; height: 56px; }
   .catalogo { columns: 1; }
   .catalogo strong { font-size: 24px; }
   .catalogo a { grid-template-columns: 48px 1fr; gap: 4px 16px; }

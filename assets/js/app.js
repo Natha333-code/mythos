@@ -21,6 +21,11 @@
         <span class="conta">${m.stories.length} histórias</span></a></li>`;
     }).join("");
 
+    const hoje = new Date();
+    const dia = window.MythosDaily.storyOfDay(DATA, hoje);
+    const md = DATA.mythologies[dia.myth];
+    const dataPorExtenso = hoje.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
+
     app.innerHTML = `
       <section class="prancha">
         <div class="legenda">
@@ -30,6 +35,16 @@
         </div>
         <div class="esfera-moldura">
           <canvas id="esfera" role="img" aria-label="Esfera armilar: a Terra no centro e os emblemas das dez tradições no anel da eclíptica. A lista das tradições está logo abaixo."></canvas>
+        </div>
+      </section>
+      <section class="do-dia" aria-labelledby="do-dia-titulo" style="--myth-color:${md.color}">
+        ${mythosIcon(DATA.pantheon[dia.myth].emblem, "do-dia-emblema")}
+        <div>
+          <p class="do-dia-data" id="do-dia-titulo">História do dia, ${esc(dataPorExtenso)}</p>
+          <h2><a href="#/mitologia/${dia.myth}/${dia.story.slug}">${esc(dia.story.title)}</a></h2>
+          <p class="do-dia-hook">${esc(dia.story.hook)}</p>
+          <a class="story-link" href="#/mitologia/${dia.myth}/${dia.story.slug}">Ler a história &rarr;</a>
+          <p class="do-dia-origem">Da tradição <a href="#/mitologia/${dia.myth}">${esc(md.name)}</a>. Amanhã, uma história de outro lugar.</p>
         </div>
       </section>
       <section class="indice" aria-labelledby="indice-titulo">
