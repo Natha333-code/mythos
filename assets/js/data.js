@@ -45,7 +45,7 @@ window.MYTHOS_DATA = {
           hook: "Um pai e um filho fogem do labirinto de Creta com asas de pena e cera — mas a liberdade tem um preço.",
           tags: ["Hybris", "Tragédia", "Voo"],
           body: [
-            "Dédalo, o engenhoso arquiteto que construíra o Labirinto de Creta para aprisionar o Minotauro, acabou preso na própria criação junto com seu filho Ícaro, por ordem do rei Minos. Para escapar pelos ares, construiu duas pares de asas com penas presas por cera de abelha.",
+            "Dédalo, o engenhoso arquiteto que construíra o Labirinto de Creta para aprisionar o Minotauro, acabou preso na própria criação junto com seu filho Ícaro, por ordem do rei Minos. Para escapar pelos ares, construiu dois pares de asas com penas presas por cera de abelha.",
             "Antes de alçar voo, avisou o filho: não voasse baixo demais, pois a umidade do mar pesaria as penas; nem alto demais, pois o calor do sol derreteria a cera. Ícaro, tomado pela euforia inédita de voar, esqueceu o aviso.",
             "Subiu cada vez mais alto, até que o sol amoleceu a cera e as penas se desprenderam uma a uma. Caiu no mar que, desde então, os gregos chamam de Mar Icário — lembrança eterna de que a liberdade recém-conquistada exige limites.",
           ],
@@ -352,7 +352,7 @@ window.MYTHOS_DATA = {
           tags: ["Poder", "Herói"],
           body: [
             "Segundo uma lenda registrada séculos depois de sua morte, a mãe de Sargão — uma sacerdotisa que não podia revelar publicamente a gravidez — colocou o recém-nascido dentro de um cesto de junco vedado com betume e o lançou nas águas do rio Eufrates.",
-            "A criança foi encontrada e criada por Akki, um simples jardineiro a serviço do rei de Kish. Anos mais tarde, favorecido pela deusa Ishtar, Sargão ascenderia ao poder e fundaria o Império Acádio, unificando pela primeira vez boa parte da Mesopotâmia sob um único governo.",
+            "A criança foi encontrada e criada por Akki, um simples carregador de água, que fez dele seu jardineiro. Anos mais tarde, favorecido pela deusa Ishtar, Sargão ascenderia ao poder e fundaria o Império Acádio, unificando pela primeira vez boa parte da Mesopotâmia sob um único governo.",
             "A história guarda paralelos notáveis com narrativas de nascimento de outros líderes lendários em tradições posteriores — um lembrete de como certos mitos fundadores se repetem, com variações, através das civilizações.",
           ],
         },
@@ -397,7 +397,7 @@ window.MYTHOS_DATA = {
           hook: "Uma única árvore gigantesca sustenta todo o cosmos nórdico.",
           tags: ["Criação", "Sabedoria"],
           body: [
-            "No centro do universo nórdico ergue-se Yggdrasil, uma freixo colossal cujos galhos e raízes conectam nove mundos distintos: Asgard, lar dos deuses Æsir; Vanaheim, dos deuses Vanir; Midgard, dos humanos; Jötunheim, dos gigantes; e outros reinos de elfos, anões, fogo, gelo e dos mortos.",
+            "No centro do universo nórdico ergue-se Yggdrasil, um freixo colossal cujos galhos e raízes conectam nove mundos distintos: Asgard, lar dos deuses Æsir; Vanaheim, dos deuses Vanir; Midgard, dos humanos; Jötunheim, dos gigantes; e outros reinos de elfos, anões, fogo, gelo e dos mortos.",
             "Uma águia habita seu topo, uma serpente (Nídhogg) rói suas raízes, e um esquilo corre entre as duas trocando insultos. Junto às raízes ficam os três poços sagrados, entre eles o poço de Mimir, guardião do conhecimento, e o poço das Nornas, que regam a árvore diariamente para mantê-la viva.",
             "Yggdrasil é ao mesmo tempo eixo do mundo e relógio de seu fim: sabe-se que, no Ragnarök, ela tremerá até as raízes, mas também que sobreviverá para abrigar dois humanos que repovoarão a Terra depois do fim de tudo.",
           ],
@@ -458,7 +458,7 @@ window.MYTHOS_DATA = {
           tags: ["Astúcia", "Humor"],
           body: [
             "Certa manhã, Thor acordou para descobrir que seu martelo Mjölnir, sua principal arma contra os gigantes, havia sido roubado. O ladrão, o gigante Thrym, exigiu a deusa Freyja como noiva em troca de devolvê-lo.",
-            "Freyja recusou-se veementemente, e coube a Loki propor um plano ousado: disfarçar o próprio Thor de noiva, com véu, joias e vestido, para que ele fosse entregue a Thrym no lugar dela. Loki o acompanharia disfarçado de dama de companhia.",
+            "Freyja recusou-se veementemente, e coube ao deus Heimdall propor um plano ousado: disfarçar o próprio Thor de noiva, com véu, joias e vestido, para que ele fosse entregue a Thrym no lugar dela. Loki o acompanharia disfarçado de dama de companhia.",
             "Durante o banquete de casamento, Thrym estranhou o apetite voraz e o olhar fulminante da 'noiva', mas Loki inventava desculpas a cada pergunta. Quando finalmente trouxeram Mjölnir para abençoar a união, conforme o costume, Thor o agarrou e massacrou todos os gigantes presentes — recuperando sua arma através do disfarce menos esperado de toda a mitologia nórdica.",
           ],
         },
@@ -487,7 +487,7 @@ window.MYTHOS_DATA = {
           hook: "Os deuses sabem exatamente como e quando o mundo vai acabar — e marcham para a batalha final mesmo assim.",
           tags: ["Fim do Mundo", "Destino"],
           body: [
-            "Segundo as profecias das Nornas, chegará um inverno de três anos sem verão entre eles — o Fimbulwinter —, seguido pela libertação de Fenrir e Jörmungandr de suas prisões. Um navio feito de unhas de mortos, o Naglfar, zarpará carregando um exército de gigantes rumo a Asgard.",
+            "Segundo a profecia de uma vidente, chegará um inverno de três anos sem verão entre eles — o Fimbulwinter —, seguido pela libertação de Fenrir e Jörmungandr de suas prisões. Um navio feito de unhas de mortos, o Naglfar, zarpará carregando um exército de gigantes rumo a Asgard.",
             "Na batalha final, Odin enfrentará Fenrir e será devorado por ele; Thor matará Jörmungandr, mas morrerá em seguida envenenado por seu bafo mortal; Tyr e o cão Garm se matarão mutuamente; Loki e Heimdall se enfrentarão até a morte de ambos. O próprio Yggdrasil tremerá até as raízes, e o mundo será engolido pelo fogo e afundará no mar.",
             "Mas o Ragnarök não é apenas um fim: das águas emergirá uma nova terra, verde e fértil; os poucos deuses sobreviventes (entre eles filhos de Thor e de Odin) se reencontrarão, e dois humanos que se esconderam dentro do próprio Yggdrasil durante a catástrofe emergirão para repovoar o mundo — um ciclo de destruição e renascimento no coração da cosmologia nórdica.",
           ],

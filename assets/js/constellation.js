@@ -221,7 +221,7 @@
     const edges = g.edges.map((e) => `<path d="${e.d}" class="cs-${e.kind}"/>`).join("");
     const stars = g.nodes.map((n) => {
       const isMain = n.main;
-      return `<g class="cs-star${isMain ? " is-main" : ""}"><title>${esc(n.title)}</title>
+      return `<g class="cs-star${isMain ? " is-main" : ""}" data-nome="${esc(n.label)}"><title>${esc(n.title)}</title>
         ${isMain ? `<circle cx="${f(n.x)}" cy="${f(n.y)}" r="13" class="cs-halo"/>` : ""}
         <path d="${star(n.x, n.y, isMain ? 10 : 6)}" class="cs-shape"/>
         <text x="${f(n.x)}" y="${f(n.y + (isMain ? 32 : 24))}" text-anchor="middle">${esc(n.label)}</text></g>`;

@@ -125,6 +125,19 @@ if (!D) {
     });
   }
 
+  const SRC = D.sources || {};
+  for (const slug of D.order) {
+    const src = SRC[slug] || {};
+    const stories = new Set(((D.mythologies[slug] || {}).stories || []).map((s) => s.slug));
+    stories.forEach((id) => {
+      const e = src[id];
+      const from = e && (e.from || e);
+      if (!Array.isArray(from) || !from.length || !from.every(nonEmpty)) { err(`sources:${slug}`, `${id}: sem fontes`); return; }
+      [...from, e.note || ""].forEach((t) => { if ((t.match(/\*/g) || []).length % 2) err(`sources:${slug}`, `${id}: asterisco sem par em "${t}"`); });
+    });
+    Object.keys(src).forEach((id) => { if (!stories.has(id)) err(`sources:${slug}`, `história inexistente: ${id}`); });
+  }
+
   const terms = new Set();
   D.glossary.forEach((t) => {
     if (t.myth !== null && !D.mythologies[t.myth]) err("glossary", `${t.term}: myth inexistente "${t.myth}"`);

@@ -8,6 +8,24 @@
   const OBLIQ = 23.44 * RAD;
   let terraPromise = null;
 
+  // O D3 só serve para desenhar os continentes: é baixado depois, sem segurar a página.
+  const script = (src) => new Promise((ok, falha) => {
+    const el = document.createElement("script");
+    el.src = src; el.onload = ok; el.onerror = falha;
+    document.head.appendChild(el);
+  });
+  function carregarTerra() {
+    if (!terraPromise) {
+      terraPromise = Promise.all([
+        script("https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"),
+        script("https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"),
+        fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json").then((r) => r.json()),
+      ]).then(([, , t]) => ({ terra: topojson.feature(t, t.objects.land), grade: d3.geoGraticule10() }));
+      terraPromise.catch(() => { terraPromise = null; }); // sem rede: a esfera segue sem continentes
+    }
+    return terraPromise;
+  }
+
   function init(canvas, itens, opts) {
   opts = opts || {};
   const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -99,25 +117,21 @@
   }
 
   // ---------- Terra (d3, ortográfica)
-  let terra = null;
-  if (window.d3 && window.topojson) {
-    terraPromise = terraPromise || fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json").then((r) => r.json())
-      .then((t) => topojson.feature(t, t.objects.land));
-    terraPromise.then((f) => { terra = f; }).catch(() => {});
-  }
-  const grade = window.d3 ? d3.geoGraticule10() : null;
+  let mapa = null;
+  carregarTerra().then((m) => { mapa = m; }).catch(() => {});
   function desenharTerra(alpha) {
-    if (!window.d3) return;
     const r = R * 0.34;
-    const p = d3.geoOrthographic().scale(r).translate([cx, cy]).clipAngle(90)
-      .rotate([-yaw / RAD - 20, -pitch / RAD]);
-    const path = d3.geoPath(p, ctx);
     ctx.globalAlpha = alpha;
     const g = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.1, cx, cy, r);
     g.addColorStop(0, "#22386a"); g.addColorStop(1, "#0b1530");
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
-    ctx.beginPath(); path(grade); ctx.strokeStyle = "rgba(201,168,106,0.18)"; ctx.lineWidth = 0.6; ctx.stroke();
-    if (terra) { ctx.beginPath(); path(terra); ctx.strokeStyle = "rgba(237,227,204,0.75)"; ctx.lineWidth = 0.8; ctx.stroke(); }
+    ctx.strokeStyle = LATAO; ctx.lineWidth = 1.2; ctx.stroke();
+    if (!mapa) { ctx.globalAlpha = 1; return; }
+    const p = d3.geoOrthographic().scale(r).translate([cx, cy]).clipAngle(90)
+      .rotate([-yaw / RAD - 20, -pitch / RAD]);
+    const path = d3.geoPath(p, ctx);
+    ctx.beginPath(); path(mapa.grade); ctx.strokeStyle = "rgba(201,168,106,0.18)"; ctx.lineWidth = 0.6; ctx.stroke();
+    ctx.beginPath(); path(mapa.terra); ctx.strokeStyle = "rgba(237,227,204,0.75)"; ctx.lineWidth = 0.8; ctx.stroke();
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.strokeStyle = LATAO; ctx.lineWidth = 1.2; ctx.stroke();
     // pinos das tradições
     signos.forEach((s) => {

@@ -125,7 +125,7 @@
               <div class="story-body" id="historia-${s.slug}">
                 <div class="story-tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
                 ${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}
-                <a class="story-link" href="#/mitologia/${slug}/${s.slug}">Ler como página completa &rarr;</a>
+                <a class="story-link" href="#/mitologia/${slug}/${s.slug}">Ver as fontes e histórias parentes &rarr;</a>
               </div>
             </div>`).join("")}
         </div>`;
@@ -185,6 +185,18 @@
   window.addEventListener("resize", () => fitConstellation(false));
 
   // -------------------------------------------------------------- STORY
+  function sourcesHtml(mythSlug, storySlug) {
+    const e = ((DATA.sources || {})[mythSlug] || {})[storySlug];
+    if (!e) return "";
+    const rich = (t) => esc(t).replace(/\*([^*]+)\*/g, "<cite>$1</cite>"); // *título* → itálico
+    return `
+      <section class="lp-sources" aria-labelledby="fontes-titulo">
+        <h2 id="fontes-titulo">De onde vem esta história</h2>
+        <ul>${(e.from || e).map((t) => `<li>${rich(t)}</li>`).join("")}</ul>
+        ${e.note ? `<p>${rich(e.note)}</p>` : ""}
+      </section>`;
+  }
+
   function renderStory(mythSlug, storySlug) {
     const m = mythBySlug(mythSlug);
     if (!m || !m.complete) return renderNotFound();
@@ -226,7 +238,7 @@
             Compartilhar
           </button>
         </aside>
-        <div class="lp-text story-text">${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+        <div class="lp-text story-text">${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}${sourcesHtml(mythSlug, s.slug)}</div>
         <div class="lp-right">${notaParentes}</div>
         <nav class="lp-nav" aria-label="Outras histórias desta tradição">
           ${prev ? `<a class="prev" href="#/mitologia/${mythSlug}/${prev.slug}"><span>Anterior</span>${esc(prev.title)}</a>` : `<a class="prev" href="#/mitologia/${mythSlug}"><span>Início</span>${esc(m.name)}</a>`}
@@ -704,6 +716,14 @@
     setTimeout(() => card.classList.remove("is-highlight"), 2400);
   }
 
+  // O mesmo, para quem só aparece na constelação.
+  function focusStar(starSlug) {
+    const star = [...document.querySelectorAll(".cs-star[data-nome]")].find((g) => window.MythosSearch.slugify(g.dataset.nome) === starSlug);
+    if (!star) return;
+    star.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+    star.classList.add("is-found");
+  }
+
   // ------------------------------------------------------------ TÍTULOS
   function pageTitle(parts) {
     const SITE = "MYTHOS";
@@ -754,7 +774,7 @@
   });
 
   // --------------------------------------------------------------- BUSCA
-  const SEARCH_LABELS = { myth: "Tradições", deity: "Divindades", story: "Histórias", archetype: "Arquétipos", glossary: "Glossário" };
+  const SEARCH_LABELS = { myth: "Tradições", deity: "Divindades", kin: "Na constelação", story: "Histórias", archetype: "Arquétipos", glossary: "Glossário" };
   let searchIndex = null;
   let searchActive = 0;
 
@@ -951,7 +971,7 @@
       renderHome();
     } else if (parts[0] === "mitologia" && parts[1] && !parts[2]) {
       renderMythology(parts[1]);
-    } else if (parts[0] === "mitologia" && parts[1] && parts[2] === "divindade") {
+    } else if (parts[0] === "mitologia" && parts[1] && (parts[2] === "divindade" || parts[2] === "estrela")) {
       renderMythology(parts[1]);
     } else if (parts[0] === "mitologia" && parts[1] && parts[2]) {
       renderStory(parts[1], parts[2]);
@@ -971,6 +991,7 @@
     if (view) { restoreView(view); return; }
     window.scrollTo({ top: 0, behavior: "instant" }); // instantâneo: não compete com a rolagem até a divindade
     if (parts[0] === "mitologia" && parts[2] === "divindade") focusDeity(parts[3]);
+    if (parts[0] === "mitologia" && parts[2] === "estrela") focusStar(parts[3]);
   }
 
   // story accordion (event delegation)

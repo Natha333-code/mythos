@@ -42,7 +42,7 @@ test("título pesa mais que corpo do texto", () => {
 
 test("agrupa por tipo, na ordem fixa, respeitando o limite", () => {
   const groups = find("sol");
-  const order = ["myth", "deity", "story", "archetype", "glossary"];
+  const order = ["myth", "deity", "kin", "story", "archetype", "glossary"];
   const types = Array.from(groups, (g) => g.type); // array do contexto principal (os dados vêm de um vm)
   assert.deepEqual(types, order.filter((t) => types.includes(t)));
   groups.forEach((g) => assert.ok(g.items.length <= 6));
@@ -94,4 +94,28 @@ test("erro de digitação gera sugestão, sem inventar para termos distantes", (
   assert.ok(all(find(S.suggest(index, "herculis"))).length > 0);
   assert.equal(S.suggest(index, "lobisomem"), null);
   assert.equal(S.suggest(index, ""), null);
+});
+
+test("encontra quem só aparece na constelação, sem repetir as divindades principais", () => {
+  const cronos = find("Cronos").find((g) => g.type === "kin").items[0];
+  assert.equal(cronos.url, "#/mitologia/greek/estrela/cronos");
+  assert.match(cronos.snippet, /Zeus/);
+  assert.ok(!find("Zeus").some((g) => g.type === "kin"));
+});
+
+test("a busca alcança as fontes das histórias", () => {
+  assert.ok(find("Ovídio").find((g) => g.type === "story").total >= 5);
+});
+
+test("todo resultado da constelação aponta para uma estrela que existe no desenho", () => {
+  vm.runInContext(fs.readFileSync(path.join(root, "assets/js/constellation.js"), "utf8"), ctx);
+  const D = ctx.window.MYTHOS_DATA;
+  const kin = index.filter((e) => e.type === "kin");
+  assert.ok(kin.length > 50);
+  kin.forEach((e) => {
+    const [, , myth, , star] = e.url.split("/");
+    const svg = ctx.window.MythosConstellation.svg(D.mythologies[myth].genealogy, {});
+    const drawn = [...svg.matchAll(/data-nome="([^"]*)"/g)].map((m) => S.slugify(m[1].replace(/&#39;/g, "'")));
+    assert.ok(drawn.includes(star), e.url);
+  });
 });

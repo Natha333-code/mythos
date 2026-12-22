@@ -217,6 +217,8 @@ main { flex: 1; }
 .cs-star.is-main .cs-shape { fill: var(--myth-color); }
 .cs-star.is-main .cs-halo { fill: none; stroke: var(--myth-color); stroke-width: 1; opacity: .5; }
 .cs-star.is-main text { font-family: var(--serif); font-size: 20px; font-weight: 500; fill: var(--text-primary); }
+.cs-star.is-found .cs-shape { fill: var(--verdete); }
+.cs-star.is-found text { fill: var(--verdete); font-weight: 600; }
 .cs-list { margin-top: 12px; }
 .cs-list summary { cursor: pointer; color: var(--text-muted); font-style: italic; font-size: 15px; padding: 6px 0; }
 .cs-list summary:hover { color: var(--text-primary); }
@@ -278,6 +280,13 @@ main { flex: 1; }
   font-family: var(--serif); font-weight: 500; font-size: 4.6em; float: left; line-height: 0.82;
   padding: 8px 12px 0 0; color: var(--myth-color);
 }
+
+.lp-sources { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border-strong); }
+.lp-sources h2 { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: 21px; color: var(--latao); margin: 0 0 12px; }
+.lp-sources ul { list-style: none; margin: 0; padding: 0; }
+.lp-sources li { font-size: 16px; line-height: 1.5; color: var(--text-secondary); padding: 4px 0; }
+.lp-sources cite { font-style: italic; }
+.lp-text .lp-sources p { font-size: 16px; line-height: 1.65; color: var(--text-muted); margin: 14px 0 0; }
 
 .lp-left { text-align: right; position: sticky; top: 100px; align-self: start; }
 .lp-emblem { display: inline-block; width: 64px; height: 64px; color: var(--myth-color); opacity: .85; }
@@ -701,7 +710,8 @@ body.search-open { overflow: hidden; }
   .detail-emblem { position: static; display: block; width: 72px; height: 72px; margin-bottom: 14px; opacity: .8; }
   .detail-badge { display: none; }
 }
-@media (max-width: 640px) {
+/* até a largura de tablet o menu não cabe ao lado do logo */
+@media (max-width: 900px) {
   .site-nav { display: none; }
   .site-nav.open {
     display: flex; position: absolute; top: 100%; left: 0; right: 0;
@@ -709,6 +719,9 @@ body.search-open { overflow: hidden; }
     margin: 0; padding: 16px 22px; gap: 16px;
   }
   .nav-toggle { display: block; }
+  .search-trigger { margin-right: 14px; margin-left: auto; }
+}
+@media (max-width: 640px) {
   .detail-header h1 { font-size: min(48px, 11.5vw); }
   /* nomes longos ("Mesopotâmica") precisam caber em meia tela: seta embaixo do nome, letra proporcional */
   .cp-book { grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); }
@@ -716,7 +729,7 @@ body.search-open { overflow: hidden; }
   .cp-name { font-size: min(20px, 4.5vw); padding: 0 0 20px; background-position: right 0 bottom 0; }
   .cp-b .cp-name { background-position: left 0 bottom 0; }
   .search-trigger span, .search-trigger kbd { display: none; }
-  .search-trigger { padding: 8px; margin-right: 14px; margin-left: auto; }
+  .search-trigger { padding: 8px; }
   .search-foot { display: none; }
   .search-overlay { padding-top: 12px; }
   .detail-actions { flex-direction: column; }

@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const GROUPS = ["myth", "deity", "story", "archetype", "glossary"];
+  const GROUPS = ["myth", "deity", "kin", "story", "archetype", "glossary"];
 
   // Minúsculas, sem acentos, e letras nórdicas/latinas especiais desdobradas (æ→ae, þ→th, ð→d, ø→o…).
   // `fold` devolve também, para cada caractere normalizado, a posição dele no texto original,
@@ -41,7 +41,7 @@
   const ALIASES = {
     hercules: "heracles", jupiter: "zeus", juno: "hera", netuno: "poseidon", minerva: "atena", venus: "afrodite",
     marte: "ares", mercurio: "hermes", diana: "artemis", vulcano: "hefesto", plutao: "hades", baco: "dioniso",
-    ceres: "demeter", proserpina: "persefone",
+    ceres: "demeter", proserpina: "persefone", saturno: "cronos",
     ishtar: "inanna", shamash: "utu", ea: "enki", tamuz: "dumuzi", tor: "thor", wotan: "odin",
     iansa: "oia", omolu: "obaluae", oxala: "obatala", ogun: "ogum", eshu: "exu", elegbara: "exu", shango: "xango",
     oshun: "oxum", yemanja: "iemanja", yemoja: "iemanja", oshosi: "oxossi",
@@ -52,6 +52,10 @@
     return [{ t: term }, ...[...new Set(names.map((k) => ALIASES[k]))].map((t) => ({ t, whole: true }))];
   }
   const hits = (text, v) => positions(text, v.t).filter((p) => !v.whole || !isWordChar(text[p + v.t.length]));
+
+  // "Atum (Rá-Atum)" → "Atum": o mesmo rótulo usado na constelação.
+  const starName = (s) => String(s).split(/\s*(?:,|\(|—)\s*/)[0].trim();
+  const names = (s) => starName(s).split(/ \/ | e /).map(norm);
 
   function buildIndex(D) {
     const entries = [];
@@ -68,10 +72,30 @@
           { text: d.name, w: 10, title: true }, { text: d.role, w: 4 }, { text: d.symbol, w: 3 },
         ]);
       });
+      // quem só aparece na constelação da genealogia (Cronos, Reia…)
+      const known = new Set((((D.pantheon || {})[slug] || {}).deities || []).flatMap((d) => names(d.name)));
+      const kin = new Map();
+      (m.genealogy || []).forEach((row) => {
+        const parents = row.parents.split(/\s*&\s*/), children = row.children.flatMap((c) => c.split(/\s*&\s*/));
+        const note = (full, text) => {
+          const label = starName(full);
+          if (names(label).some((n) => known.has(n))) return;
+          if (!kin.has(label)) kin.set(label, { full, notes: [] });
+          kin.get(label).notes.push(text);
+        };
+        parents.forEach((p) => note(p, `Origina ${children.map(starName).join(", ")}`));
+        children.forEach((c) => note(c, `Descende de ${parents.map(starName).join(" e ")}`));
+      });
+      kin.forEach(({ full, notes }, label) => add("kin", label, m.name, `#/mitologia/${slug}/estrela/${slugify(label)}`, m.color, [
+        { text: label, w: 10, title: true }, { text: full, w: 4, title: true },
+        { text: notes.join(". ") + ".", w: 0 }, // só para o trecho exibido
+      ]));
       (m.stories || []).forEach((s) => {
+        const src = ((D.sources || {})[slug] || {})[s.slug];
         add("story", s.title, m.name, `#/mitologia/${slug}/${s.slug}`, m.color, [
           { text: s.title, w: 10, title: true }, { text: s.hook, w: 4 }, { text: s.tags.join(" · "), w: 3 },
           ...s.body.map((p) => ({ text: p, w: 1 })),
+          { text: src ? `Fontes: ${(src.from || src).join("; ").replace(/\*/g, "")}` : "", w: 1 },
         ]);
       });
     });
