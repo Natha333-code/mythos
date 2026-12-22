@@ -156,8 +156,8 @@
               </div>
               <div class="story-body" id="historia-${s.slug}">
                 <div class="story-tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-                ${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}
-                <a class="story-link" href="#/mitologia/${slug}/${s.slug}">Ver as fontes e histórias parentes &rarr;</a>
+                ${(s.body.length > 3 ? s.body.slice(0, 2) : s.body).map((p) => `<p>${esc(p)}</p>`).join("")}
+                <a class="story-link" href="#/mitologia/${slug}/${s.slug}">${s.body.length > 3 ? "Continuar a leitura" : "Ver as fontes e histórias parentes"} &rarr;</a>
               </div>
             </div>`).join("")}
         </div>`;

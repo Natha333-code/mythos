@@ -61,7 +61,7 @@ if (!D) {
       seen.add(s.slug);
       if (!nonEmpty(s.title) || !nonEmpty(s.hook)) err(slug, `${id}: title/hook ausente`);
       if (!Array.isArray(s.tags) || !s.tags.length) err(slug, `${id}: sem tags`);
-      if (!Array.isArray(s.body) || s.body.length !== 3 || !s.body.every(nonEmpty)) err(slug, `${id}: body deve ter 3 parágrafos`);
+      if (!Array.isArray(s.body) || s.body.length < 3 || s.body.length > 8 || !s.body.every(nonEmpty)) err(slug, `${id}: body deve ter de 3 a 8 parágrafos`);
     });
   }
   for (const key of Object.keys(D.mythologies)) if (!D.order.includes(key)) err(key, "existe em mythologies mas não está em order");
